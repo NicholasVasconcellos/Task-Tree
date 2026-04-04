@@ -27,6 +27,10 @@ CHANGES: Wrote tests/015_test.sh with 38 assertions covering: required file exis
 ISSUES: None.
 NEXT: implement.
 
+=== Task 014 | Phase: review | Status: complete | 2026-04-04 ===
+CHANGES: Planner Page & Scoring Framework — 10 files. Shared: scoring.ts (computePriority formula with impact×urgency÷effort, urgencyToFactor map, deadlineUrgency from due_date proximity, getPriorityTier, DEFAULT_WEIGHTS, ScoredItem/ScoringWeights types) + exported from shared index.ts. Web components: QuickView, DetailView, PriorityList (color-coded by tier), ScoringBreakdown (table), WeightSliders (range sliders + localStorage persistence), DeadlineTimeline (chronological), BlockedItems (linked deps). Planner page: client component with view toggle, fetches tasks+projects, filters active items, computes scores with adjustable weights. Review: fixed test line 248 (grep -qE \| → | for ERE alternation), fixed all deep-path imports (@task-tree/shared/src/lib/scoring → @task-tree/shared), added scoring export to shared index, fixed empty catch block (no-empty ESLint), ran Prettier. All 57 tests pass.
+ISSUES: Pre-existing: mobile TS failure (004_test, expo-notifications/expo-device) + 019_test shared compile assertion is inverted (passes when errors exist) — neither introduced by this task.
+
 === Task 012 | Phase: spec | Status: complete | 2026-04-04 ===
 CHANGES: Wrote tests/012_test.sh with 37 assertions covering: required file existence (7 files), activity-logger utility (logActivity export, params, calls createActivityLogEntry, no-read guard), activity-log query (global feed with actor/object_type/pagination filters), ActivityFeed (renders ActivityEntry + ActivityFilters, pagination), ActivityEntry (timestamp, actor badge, object link, DiffViewer), ActivityFilters (actor/object_type/action/date filters), DiffViewer (before/after, expandable, diff prop), /activity page, per-object log on project/task detail, TypeScript compilation.
 ISSUES: None.

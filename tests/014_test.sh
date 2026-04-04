@@ -245,7 +245,7 @@ assert "BlockedItems shows blocked tasks" \
   "grep -qE 'blocked|block' '$BI'"
 
 assert "BlockedItems shows blocking task link or info" \
-  "grep -qE 'blockedBy\|blocked_by\|blocking\|dependency\|dependenc' '$BI'"
+  "grep -qE 'blockedBy|blocked_by|blocking|dependency|dependenc' '$BI'"
 
 assert "BlockedItems renders links to blocking tasks" \
   "grep -qE 'href|Link|router' '$BI'"
