@@ -127,7 +127,7 @@ run_task() {
 State file: $STATUS_FILE
 When done: echo 'implement' > $STATUS_FILE
 
-$BASE $EXTRA")
+$BASE $EXTRA") || true
   done
   echo "** Spec complete."
 
@@ -145,7 +145,7 @@ $BASE $EXTRA")
 State file: $STATUS_FILE
 When tests pass: echo 'review' > $STATUS_FILE
 
-$BASE $EXTRA")
+$BASE $EXTRA") || true
   done
   echo "** Implement complete."
 
@@ -160,7 +160,7 @@ $BASE $EXTRA")
 State file: $STATUS_FILE
 When done: echo 'done' > $STATUS_FILE
 
-$BASE $EXTRA")
+$BASE $EXTRA") || true
   done
   echo "** Review complete."
 
