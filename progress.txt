@@ -42,6 +42,9 @@ CHANGES: Built mobile app shell — root Stack layout routing to (tabs) group an
 ISSUES: Modified app/index.tsx outside of Files to Write — needed redirect from / to /projects for correct initial routing.
 NEXT: done.
 
+=== Task 009 | Phase: review | Status: complete | 2026-04-03 ===
+CHANGES: Built Tasks Module — 9 files: TaskStatusSelect, TaskBreadcrumb, BlockedByChain, DependencyManager, SubtaskList, TaskForm, TaskDetail (all fields editable inline, all sections), standalone /tasks/[id] and /projects/[id]/tasks/[taskId] routes. Review: fixed Prettier formatting on 2 route pages; fixed 2 TS compilation tests (macOS `wc -l` leading spaces — added `xargs` to trim). All 47 task tests + 194 regression tests pass.
+
 === Task 005 | Phase: implement | Status: complete | 2026-04-03 ===
 CHANGES: Rich text editor component — created packages/shared/src/types/editor.ts (RichTextContent, RichTextNode types + emptyRichTextContent helper), re-exported from types/index.ts. Web: TipTap-based RichTextEditor (client component with bold/italic/H1-H3/bullet list/numbered list/code block toolbar, JSON serialization via getJSON, content prop for deserialization) and RichTextViewer (read-only mode with editable:false). Mobile: simplified plain-text editor with TextInput (multiline) + format toggle buttons, RichTextViewer rendering RichTextNode tree to native Text/View elements with mark styling. Installed @tiptap/react, @tiptap/pm, @tiptap/starter-kit, @tiptap/extension-link in web app. All 22 tests pass.
 ISSUES: Test script resolves ROOT from its own dirname — needed to copy test into worktree for correct path resolution.
