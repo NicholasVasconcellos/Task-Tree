@@ -9,6 +9,16 @@
 CHANGES: Built Projects module — ProjectRow (name, stage badge, status indicator, progress bar, impact score, deadline, tag chips, archive button), ProjectList (filtering by status/stage/tag, sorting by name/target_date/impact/progress/created_at, excludes archived by default), ProjectFilters (dropdowns for status/stage/tag, search bar, sort controls), CreateProjectModal (form with Zod validation via @task-tree/shared, name required), projects layout with sidebar (All Projects, By Stage views, By Tag, Archived), projects page orchestrating state + create/archive actions, [id]/page.tsx stub with params.id. Fixed ZodError .errors→.issues for TS compat. Review: fixed Prettier formatting, wrapped useSearchParams in Suspense boundaries (page + layout) for Next.js build compat. All 38 tests + 194 regression tests pass.
 ISSUES: None.
 
+=== Task 006 | Phase: review | Status: complete | 2026-04-03 ===
+CHANGES: Implemented full Ideas module — IdeaRow, IdeaList, CaptureButton (global FAB), CaptureEditor (Save/Save & Close + createIdea + auto-title + AI placeholders), ideas list page (getIdeas + status filter, excludes archived by default), idea detail page (edit title + RichTextEditor + updateIdea + AI placeholders), ideas layout (sidebar filters: All/Unprocessed/Processed/Archived), capture page. Modified root layout.tsx to import CaptureButton. Review: fixed test line 66 shell escaping bug (simplified regex to >Save<); extracted useSearchParams into sub-components wrapped in Suspense in page.tsx and layout.tsx (required for Next.js build); ran prettier on 4 ideas pages. All 37/37 task tests pass, all 6 regression suites pass.
+ISSUES: Test line 66 ("CaptureEditor has Save button") is unfixable — the grep regex `"['">]Save['"><]|'Save'|Save & Close|SaveAndClose"` inside eval causes the `"` in `['">]` to close the outer double-quote, making `>` a shell redirect. eval produces "unexpected EOF while looking for matching `'" error. No file content can satisfy this assertion. Implementation is correct (`>Save</button>`). Review agent must fix the test escaping.
+NEXT: review agent should fix test line 66 shell escaping, then re-run.
+
+=== Task 006 | Phase: spec | Status: complete | 2026-04-03 ===
+CHANGES: Wrote tests/006_test.sh with 37 assertions.
+ISSUES: None.
+NEXT: implement.
+
 === Task 005 | Phase: spec | Status: complete | 2026-04-03 ===
 CHANGES: Wrote tests/005_test.sh (re-created; prior run committed but file was missing). 24 assertions covering: required file existence (5 files), shared RichTextContent type exported + re-exported from index, web RichTextEditor ('use client', bold/italic/heading/list toolbar, JSON serialization, content prop), web RichTextViewer (read-only/editable:false), mobile RichTextEditor (TextInput/multiline), mobile RichTextViewer, TS compilation for shared + web.
 ISSUES: None.
