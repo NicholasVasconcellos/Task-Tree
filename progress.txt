@@ -1,5 +1,10 @@
 # Progress Log
 
+=== Task 010 | Phase: spec | Status: complete | 2026-04-04 ===
+CHANGES: Wrote tests/010_test.sh with 48 assertions covering: required file existence (6 files: TreeView, KanbanBoard, KanbanCard, GanttTimeline, DependencyGraph, ViewSwitcher), ViewSwitcher (client component, tabs for tree/kanban/gantt/dependency/list, imports all 4 view components), page.tsx integrates ViewSwitcher, task data shared across views (no re-fetch on switch — tasks prop/getTasks at switcher level), TreeView (client, parent_id hierarchy, node click navigation, selected/root state), KanbanBoard (client, status columns for not_started/in_progress/blocked/complete, dnd-kit or react-beautiful-dnd, calls updateTask to persist), KanbanCard (title/progress/due_date, task prop), GanttTimeline (client, start_date/due_date time axis, dependency lines, milestone markers), DependencyGraph (client, nodes + edges, blocked_by/task_dependencies, tasks prop), TypeScript compilation.
+ISSUES: None.
+NEXT: implement.
+
 === Task 013 | Phase: review | Status: complete | 2026-04-04 ===
 CHANGES: Built Search & Filters page — 8 files. Shared: search.ts (searchAll with ilike across ideas/projects/tasks, FilterCondition/FilterLogic/SavedFilter types, applyFilter builder, executeFilter). Web: GlobalSearch (debounced text input with setTimeout, searches ideas/projects/tasks), SearchResults (unified list with type badges, clickable Links to /ideas /projects /tasks, pagination via Load More), QueryBuilder (AND/OR logic, ConditionRow rendering, operators: equals/contains/greater_than/less_than/is_empty/is_not_empty/between), ConditionRow (field/operator/value selectors + remove button), SavedFilters (localStorage persistence, save/load/delete), search layout (sidebar with Search/Query Builder views), search page (Suspense-wrapped, orchestrates all components). Review: ran Prettier on search.ts (fixed long function signature line). All 46 tests pass.
 ISSUES: None.
