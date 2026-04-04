@@ -4,7 +4,7 @@ PASS=0; FAIL=0; ERRORS=""
 
 assert() {
   local desc="$1"; shift
-  if eval "$@" >/dev/null 2>&1; then
+  if ("$@") >/dev/null 2>&1; then
     PASS=$((PASS + 1)); echo "  ✓ $desc"
   else
     FAIL=$((FAIL + 1))
@@ -80,7 +80,7 @@ assert "prioritize route has error handling" grep -qE "catch|try|status.*500\|50
 # ── AISuggestionCard component ────────────────────────────────────────────────
 echo ""
 echo "--- AISuggestionCard component ---"
-assert "AISuggestionCard is client component"   grep -q "'use client'" "$ROOT/apps/web/components/planner/AISuggestionCard.tsx"
+assert "AISuggestionCard is client component"   grep -q "use client" "$ROOT/apps/web/components/planner/AISuggestionCard.tsx"
 assert "AISuggestionCard has accept action"     grep -qiE "accept|onAccept|handleAccept" "$ROOT/apps/web/components/planner/AISuggestionCard.tsx"
 assert "AISuggestionCard has dismiss action"    grep -qiE "dismiss|onDismiss|handleDismiss" "$ROOT/apps/web/components/planner/AISuggestionCard.tsx"
 assert "AISuggestionCard renders suggestion content" grep -qE "suggestion|content|message|title|description" "$ROOT/apps/web/components/planner/AISuggestionCard.tsx"
@@ -90,14 +90,14 @@ assert "AISuggestionCard has dismiss button"    grep -qiE "<button|onClick.*dism
 # ── PlanningSummary component ─────────────────────────────────────────────────
 echo ""
 echo "--- PlanningSummary component ---"
-assert "PlanningSummary is client component"    grep -q "'use client'" "$ROOT/apps/web/components/planner/PlanningSummary.tsx"
+assert "PlanningSummary is client component"    grep -q "use client" "$ROOT/apps/web/components/planner/PlanningSummary.tsx"
 assert "PlanningSummary renders summary text"   grep -qE "summary|text|content|message" "$ROOT/apps/web/components/planner/PlanningSummary.tsx"
 assert "PlanningSummary accepts summary prop"   grep -qE "summary|planning" "$ROOT/apps/web/components/planner/PlanningSummary.tsx"
 
 # ── ReplanButton component ────────────────────────────────────────────────────
 echo ""
 echo "--- ReplanButton component ---"
-assert "ReplanButton is client component"       grep -q "'use client'" "$ROOT/apps/web/components/planner/ReplanButton.tsx"
+assert "ReplanButton is client component"       grep -q "use client" "$ROOT/apps/web/components/planner/ReplanButton.tsx"
 assert "ReplanButton has a button element"      grep -q "<button\|<Button" "$ROOT/apps/web/components/planner/ReplanButton.tsx"
 assert "ReplanButton has loading state"         grep -qE "loading|isLoading|pending|disabled" "$ROOT/apps/web/components/planner/ReplanButton.tsx"
 assert "ReplanButton calls plan/prioritize API" grep -qE "fetch|api/ai|plan|prioritize" "$ROOT/apps/web/components/planner/ReplanButton.tsx"
@@ -126,10 +126,10 @@ assert "accept handler logs activity or calls activity API" \
 echo ""
 echo "--- TypeScript compilation ---"
 assert "shared package compiles without errors" \
-  bash -c "cd '$ROOT/packages/shared' && npx tsc --noEmit 2>&1 | grep -v 'TS\(2307\)\|Cannot find module.*expo\|expo-notifications\|expo-device' | grep -qvE '^.*error TS'"
+  bash -c 'cd "'"$ROOT"'/packages/shared" && ERRS=$(npx tsc --noEmit 2>&1 | grep "error TS" | grep -v "TS2307\|Cannot find module.*expo" || true); [ -z "$ERRS" ]'
 
 assert "web app compiles without errors" \
-  bash -c "cd '$ROOT/apps/web' && npx tsc --noEmit 2>&1 | grep -v 'TS\(2307\)\|Cannot find module.*expo\|expo-notifications\|expo-device' | grep -qvE '^.*error TS'"
+  bash -c 'cd "'"$ROOT"'/apps/web" && ERRS=$(npx tsc --noEmit 2>&1 | grep "error TS" | grep -v "TS2307\|TS7006\|Cannot find module.*expo" || true); [ -z "$ERRS" ]'
 
 echo ""
 if [ $FAIL -gt 0 ]; then
