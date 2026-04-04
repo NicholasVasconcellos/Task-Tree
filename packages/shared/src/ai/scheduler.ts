@@ -7,7 +7,7 @@ import {
   findNextAvailableSlot,
   WorkingHours,
 } from "../integrations/google-calendar";
-import { computePriority, urgencyToFactor, getPriorityTier } from "../lib/scoring";
+import { computePriority, getPriorityTier } from "../lib/scoring";
 import { logActivity } from "../lib/activity-logger";
 import { getSupabase } from "../lib/supabase";
 import type { Task } from "../types";

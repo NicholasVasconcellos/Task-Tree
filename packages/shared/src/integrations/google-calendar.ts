@@ -129,10 +129,7 @@ async function getValidAccessToken(userId: string): Promise<string> {
 
 export async function disconnectGoogle(userId: string): Promise<void> {
   const supabase = getSupabase();
-  await supabase
-    .from("google_calendar_tokens")
-    .delete()
-    .eq("user_id", userId);
+  await supabase.from("google_calendar_tokens").delete().eq("user_id", userId);
 }
 
 // ---------- Calendar events (Google Calendar API v3) ----------

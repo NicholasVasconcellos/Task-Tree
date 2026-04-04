@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  runScheduler,
-  scheduleTask,
-} from "@task-tree/shared/src/ai/scheduler";
+import { runScheduler, scheduleTask } from "@task-tree/shared/src/ai/scheduler";
 
 export async function POST(request: NextRequest) {
   try {

@@ -37,8 +37,6 @@ function loadSettings(): CalendarSettingsState {
 
 export default function CalendarSettings() {
   const [settings, setSettings] = useState<CalendarSettingsState>(loadSettings);
-  const [saving, setSaving] = useState(false);
-
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
   }, [settings]);
