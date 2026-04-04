@@ -10,3 +10,8 @@ CHANGES: Scaffolded full monorepo — root workspace config (package.json, tscon
 ISSUES: Supabase client required lazy init (getSupabase function) to avoid build-time URL validation error during Next.js static page generation.
 NEXT: review.
 
+=== Task 002 | Phase: implement | Status: complete | 2026-04-03 ===
+CHANGES: Created full data layer — SQL migration (001_initial_schema.sql) with 8 enums, 13 tables, FKs, indexes, updated_at triggers, and permissive RLS policies. TypeScript types for all entities in packages/shared/src/types/. Zod create/update schemas for idea, project, task, milestone in packages/shared/src/schemas/. CRUD query functions for all entities (ideas, projects, tasks, milestones, tags, updates, activity-log) in packages/shared/src/queries/. Added zod dependency to shared package. All 74 tests pass.
+ISSUES: Required npm install + shared package build (tsc --build) for web app to resolve @task-tree/shared types.
+NEXT: review.
+
