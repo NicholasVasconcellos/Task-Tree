@@ -1,5 +1,9 @@
 # Progress Log
 
+=== Task 020 | Phase: review | Status: complete | 2026-04-04 ===
+CHANGES: Cleaned archiver.ts (removed redundant archived-as-string casts, removed duplicate archived checks in stale task filter, converted dynamic imports to static). Fixed pre-existing ESLint no-explicit-any errors in search.ts (added eslint-disable-next-line comments). Fixed pre-existing 013_test.sh TS assertion bug (grep -v exits 1 on empty output — changed to grep -cE | xargs test 0 -eq pattern). All 45 task tests + all regression suites pass (004_test mobile TS pre-existing failure unchanged).
+ISSUES: 013_test.sh had inverted TS compilation assertions (passed when tsc produced errors, failed when clean) — fixed. Pre-existing: 004_test mobile TS failure (expo-notifications).
+
 === Task 013 | Phase: review | Status: complete | 2026-04-04 ===
 CHANGES: Built Search & Filters page — 8 files. Shared: search.ts (searchAll with ilike across ideas/projects/tasks, FilterCondition/FilterLogic/SavedFilter types, applyFilter builder, executeFilter). Web: GlobalSearch (debounced text input with setTimeout, searches ideas/projects/tasks), SearchResults (unified list with type badges, clickable Links to /ideas /projects /tasks, pagination via Load More), QueryBuilder (AND/OR logic, ConditionRow rendering, operators: equals/contains/greater_than/less_than/is_empty/is_not_empty/between), ConditionRow (field/operator/value selectors + remove button), SavedFilters (localStorage persistence, save/load/delete), search layout (sidebar with Search/Query Builder views), search page (Suspense-wrapped, orchestrates all components). Review: ran Prettier on search.ts (fixed long function signature line). All 46 tests pass.
 ISSUES: None.
