@@ -10,3 +10,8 @@ CHANGES: Scaffolded full monorepo — root workspace config (package.json, tscon
 ISSUES: Supabase client required lazy init (getSupabase function) to avoid build-time URL validation error during Next.js static page generation.
 NEXT: review.
 
+=== Task 003 | Phase: review | Status: complete | 2026-04-03 ===
+CHANGES: Built web app shell — installed Tailwind CSS v3 with PostCSS/autoprefixer, created TopNav (settings icon left, nav links center, grid button right, active state highlighting), Sidebar (responsive, hidden on mobile via md:block), GridModal (overlay with links to all pages), root layout integrating TopNav+Sidebar+children, root page redirecting to /projects, page stubs for /projects /ideas /planner /activity /search /settings, projects layout wrapper, globals.css with Tailwind directives and CSS custom properties. PostCSS config needed CommonJS (module.exports) not ESM for Next.js 14 compat. Fixed Prettier line-length in planner/page.tsx. All 63 tests pass (31 regression + 32 task).
+ISSUES: Regression was failing due to missing node_modules (npm install required before running). Not a code issue.
+NEXT: done.
+
