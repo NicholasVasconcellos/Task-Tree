@@ -5,6 +5,11 @@
 #   ISSUES: ...
 #   NEXT: ...
 
+=== Task 006 | Phase: spec | Status: complete | 2026-04-03 ===
+CHANGES: Wrote tests/006_test.sh with 37 assertions covering: required file existence (8 files), ideas list row data (title/status/created_at), per-idea actions (archive/edit/delete), archive hides from default list, Quick Capture globally accessible via root layout, Save/Save & Close flow + createIdea call, rich text JSON round-trip via RichTextEditor, auto-title derivation, sidebar filters (All/Unprocessed/Processed/Archived), AI placeholder "coming soon", TypeScript compilation.
+ISSUES: None.
+NEXT: implement.
+
 === Task 005 | Phase: spec | Status: complete | 2026-04-03 ===
 CHANGES: Wrote tests/005_test.sh (re-created; prior run committed but file was missing). 24 assertions covering: required file existence (5 files), shared RichTextContent type exported + re-exported from index, web RichTextEditor ('use client', bold/italic/heading/list toolbar, JSON serialization, content prop), web RichTextViewer (read-only/editable:false), mobile RichTextEditor (TextInput/multiline), mobile RichTextViewer, TS compilation for shared + web.
 ISSUES: None.
