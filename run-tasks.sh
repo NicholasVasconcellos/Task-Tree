@@ -122,13 +122,12 @@ run_task() {
     ATTEMPT=$((ATTEMPT + 1))
     [ $ATTEMPT -gt "$MAX_RETRIES" ] && { echo "!! Spec failed after $MAX_RETRIES attempts."; return 1; }
     [ $ATTEMPT -gt 1 ] && echo "-- Spec retry $ATTEMPT/$MAX_RETRIES"
-    claude --dangerously-skip-permissions --model "$SPEC_MODEL" --effort "$SPEC_EFFORT" -p \
+    (cd "$WT" && claude --dangerously-skip-permissions --model "$SPEC_MODEL" --effort "$SPEC_EFFORT" -p \
       "/spec $TASK_ID
 State file: $STATUS_FILE
 When done: echo 'implement' > $STATUS_FILE
 
-$BASE $EXTRA" \
-      --cwd "$WT"
+$BASE $EXTRA")
   done
   echo "** Spec complete."
 
@@ -141,13 +140,12 @@ $BASE $EXTRA" \
     ATTEMPT=$((ATTEMPT + 1))
     [ $ATTEMPT -gt "$MAX_RETRIES" ] && { echo "!! Implement failed after $MAX_RETRIES attempts."; return 1; }
     [ $ATTEMPT -gt 1 ] && echo "-- Implement retry $ATTEMPT/$MAX_RETRIES"
-    claude --dangerously-skip-permissions --model "$IMPLEMENT_MODEL" --effort "$IMPLEMENT_EFFORT" -p \
+    (cd "$WT" && claude --dangerously-skip-permissions --model "$IMPLEMENT_MODEL" --effort "$IMPLEMENT_EFFORT" -p \
       "/implement $TASK_ID
 State file: $STATUS_FILE
 When tests pass: echo 'review' > $STATUS_FILE
 
-$BASE $EXTRA" \
-      --cwd "$WT"
+$BASE $EXTRA")
   done
   echo "** Implement complete."
 
@@ -157,13 +155,12 @@ $BASE $EXTRA" \
     ATTEMPT=$((ATTEMPT + 1))
     [ $ATTEMPT -gt "$MAX_RETRIES" ] && { echo "!! Review failed after $MAX_RETRIES attempts."; return 1; }
     [ $ATTEMPT -gt 1 ] && echo "-- Review retry $ATTEMPT/$MAX_RETRIES"
-    claude --dangerously-skip-permissions --model "$REVIEW_MODEL" --effort "$REVIEW_EFFORT" -p \
+    (cd "$WT" && claude --dangerously-skip-permissions --model "$REVIEW_MODEL" --effort "$REVIEW_EFFORT" -p \
       "/review $TASK_ID
 State file: $STATUS_FILE
 When done: echo 'done' > $STATUS_FILE
 
-$BASE $EXTRA" \
-      --cwd "$WT"
+$BASE $EXTRA")
   done
   echo "** Review complete."
 
@@ -254,7 +251,7 @@ while IFS= read -r layer; do
     run_task "$tid" > "$LOG_DIR/$tid.log" 2>&1 &
     PID_LIST+=($!)
     TID_LIST+=("$tid")
-    echo "-- Started task $tid (PID: ${PID_LIST[-1]})"
+    echo "-- Started task $tid (PID: $!)"
   done
 
   # Merge queue loop (background)
