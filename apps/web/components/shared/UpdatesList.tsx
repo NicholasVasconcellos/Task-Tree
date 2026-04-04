@@ -1,17 +1,20 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import type { Update, ObjectType } from '@task-tree/shared';
-import { getUpdates, createUpdate } from '@task-tree/shared';
+import { useState, useEffect } from "react";
+import type { Update, ObjectType } from "@task-tree/shared";
+import { getUpdates, createUpdate } from "@task-tree/shared";
 
 interface UpdatesListProps {
   parentId: string;
   parentType: ObjectType;
 }
 
-export default function UpdatesList({ parentId, parentType }: UpdatesListProps) {
+export default function UpdatesList({
+  parentId,
+  parentType,
+}: UpdatesListProps) {
   const [updates, setUpdates] = useState<Update[]>([]);
-  const [body, setBody] = useState('');
+  const [body, setBody] = useState("");
 
   useEffect(() => {
     getUpdates(parentId, parentType)
@@ -39,7 +42,7 @@ export default function UpdatesList({ parentId, parentType }: UpdatesListProps) 
       };
       setUpdates((prev) => [optimistic, ...prev]);
     }
-    setBody('');
+    setBody("");
   }
 
   return (
@@ -54,7 +57,7 @@ export default function UpdatesList({ parentId, parentType }: UpdatesListProps) 
           placeholder="Add an update…"
           className="flex-1 rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           onKeyDown={(e) => {
-            if (e.key === 'Enter') handleAdd();
+            if (e.key === "Enter") handleAdd();
           }}
         />
         <button

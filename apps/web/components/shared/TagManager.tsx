@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import type { Tag, ObjectType } from '@task-tree/shared';
+import { useState, useEffect } from "react";
+import type { Tag, ObjectType } from "@task-tree/shared";
 import {
   getTags,
   createTag,
   addTagToObject,
   removeTagFromObject,
   getTagsForObject,
-} from '@task-tree/shared';
-import TagChip from './TagChip';
+} from "@task-tree/shared";
+import TagChip from "./TagChip";
 
 interface TagManagerProps {
   objectId: string;
@@ -19,8 +19,8 @@ interface TagManagerProps {
 export default function TagManager({ objectId, objectType }: TagManagerProps) {
   const [allTags, setAllTags] = useState<Tag[]>([]);
   const [assignedTagIds, setAssignedTagIds] = useState<Set<string>>(new Set());
-  const [newName, setNewName] = useState('');
-  const [newColor, setNewColor] = useState('#3b82f6');
+  const [newName, setNewName] = useState("");
+  const [newColor, setNewColor] = useState("#3b82f6");
   const [showCreate, setShowCreate] = useState(false);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function TagManager({ objectId, objectType }: TagManagerProps) {
       setAllTags((prev) => [...prev, tag]);
       await addTagToObject(tag.id, objectId, objectType);
       setAssignedTagIds((prev) => new Set([...prev, tag.id]));
-      setNewName('');
+      setNewName("");
       setShowCreate(false);
     } catch {
       // fallback
@@ -81,7 +81,11 @@ export default function TagManager({ objectId, objectType }: TagManagerProps) {
       {/* Assigned tags */}
       <div className="flex flex-wrap gap-1">
         {assignedTags.map((tag) => (
-          <TagChip key={tag.id} tag={tag} onRemove={() => handleToggle(tag.id)} />
+          <TagChip
+            key={tag.id}
+            tag={tag}
+            onRemove={() => handleToggle(tag.id)}
+          />
         ))}
       </div>
 

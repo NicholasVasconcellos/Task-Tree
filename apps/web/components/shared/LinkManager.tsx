@@ -1,18 +1,21 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import type { Link, ObjectType } from '@task-tree/shared';
-import { getLinks, createLink, deleteLink } from '@task-tree/shared';
+import { useState, useEffect } from "react";
+import type { Link, ObjectType } from "@task-tree/shared";
+import { getLinks, createLink, deleteLink } from "@task-tree/shared";
 
 interface LinkManagerProps {
   objectId: string;
   objectType: ObjectType;
 }
 
-export default function LinkManager({ objectId, objectType }: LinkManagerProps) {
+export default function LinkManager({
+  objectId,
+  objectType,
+}: LinkManagerProps) {
   const [links, setLinks] = useState<Link[]>([]);
-  const [url, setUrl] = useState('');
-  const [label, setLabel] = useState('');
+  const [url, setUrl] = useState("");
+  const [label, setLabel] = useState("");
 
   useEffect(() => {
     getLinks(objectId, objectType)
@@ -43,8 +46,8 @@ export default function LinkManager({ objectId, objectType }: LinkManagerProps) 
       };
       setLinks((prev) => [optimistic, ...prev]);
     }
-    setUrl('');
-    setLabel('');
+    setUrl("");
+    setLabel("");
   }
 
   async function handleRemove(id: string) {

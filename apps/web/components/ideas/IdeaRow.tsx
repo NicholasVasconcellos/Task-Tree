@@ -1,25 +1,25 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import type { Idea, Tag } from '@task-tree/shared';
-import { updateIdea, deleteIdea } from '@task-tree/shared';
-import TagChip from '@/components/shared/TagChip';
+import Link from "next/link";
+import type { Idea, Tag } from "@task-tree/shared";
+import { updateIdea, deleteIdea } from "@task-tree/shared";
+import TagChip from "@/components/shared/TagChip";
 
 interface IdeaRowProps {
-  idea: Idea & { tags?: Pick<Tag, 'id' | 'name' | 'color'>[] };
+  idea: Idea & { tags?: Pick<Tag, "id" | "name" | "color">[] };
   onMutate: () => void;
 }
 
 const statusColors: Record<string, string> = {
-  new: 'bg-blue-100 text-blue-800',
-  processing: 'bg-yellow-100 text-yellow-800',
-  processed: 'bg-green-100 text-green-800',
-  archived: 'bg-gray-100 text-gray-500',
+  new: "bg-blue-100 text-blue-800",
+  processing: "bg-yellow-100 text-yellow-800",
+  processed: "bg-green-100 text-green-800",
+  archived: "bg-gray-100 text-gray-500",
 };
 
 export default function IdeaRow({ idea, onMutate }: IdeaRowProps) {
   const handleArchive = async () => {
-    await updateIdea(idea.id, { status: 'archived' });
+    await updateIdea(idea.id, { status: "archived" });
     onMutate();
   };
 
@@ -47,7 +47,7 @@ export default function IdeaRow({ idea, onMutate }: IdeaRowProps) {
           <TagChip key={tag.id} tag={tag} />
         ))}
         <span
-          className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${statusColors[idea.status] ?? 'bg-gray-100 text-gray-800'}`}
+          className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${statusColors[idea.status] ?? "bg-gray-100 text-gray-800"}`}
         >
           {idea.status}
         </span>

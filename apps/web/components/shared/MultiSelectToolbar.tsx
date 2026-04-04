@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import type { Tag, TaskStatus } from '@task-tree/shared';
-import { addTagToObject, updateTask } from '@task-tree/shared';
-import TagPicker from './TagPicker';
+import { useState } from "react";
+import type { Tag, TaskStatus } from "@task-tree/shared";
+import { addTagToObject, updateTask } from "@task-tree/shared";
+import TagPicker from "./TagPicker";
 
 interface MultiSelectToolbarProps {
   selectedIds: string[];
-  objectType: 'task';
+  objectType: "task";
   tags?: Tag[];
   onClear: () => void;
   onMutate: () => void;
 }
 
 const statusOptions: TaskStatus[] = [
-  'not_started',
-  'in_progress',
-  'blocked',
-  'complete',
-  'archived',
+  "not_started",
+  "in_progress",
+  "blocked",
+  "complete",
+  "archived",
 ];
 
 export default function MultiSelectToolbar({
@@ -29,7 +29,7 @@ export default function MultiSelectToolbar({
   onMutate,
 }: MultiSelectToolbarProps) {
   const [showTagPicker, setShowTagPicker] = useState(false);
-  const [bulkStatus, setBulkStatus] = useState<TaskStatus | ''>('');
+  const [bulkStatus, setBulkStatus] = useState<TaskStatus | "">("");
 
   if (selectedIds.length === 0) return null;
 
@@ -45,11 +45,9 @@ export default function MultiSelectToolbar({
 
   async function handleBulkStatusChange(status: TaskStatus) {
     await Promise.all(
-      selectedIds.map((id) =>
-        updateTask(id, { status }).catch(() => {}),
-      ),
+      selectedIds.map((id) => updateTask(id, { status }).catch(() => {})),
     );
-    setBulkStatus('');
+    setBulkStatus("");
     onMutate();
   }
 
@@ -90,7 +88,7 @@ export default function MultiSelectToolbar({
         <option value="">Change Status...</option>
         {statusOptions.map((s) => (
           <option key={s} value={s}>
-            {s.replace('_', ' ')}
+            {s.replace("_", " ")}
           </option>
         ))}
       </select>

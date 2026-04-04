@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState, useEffect, use } from 'react';
-import type { Project } from '@task-tree/shared';
-import { getProject, updateProject } from '@task-tree/shared';
-import UpdatesList from '@/components/shared/UpdatesList';
-import TagManager from '@/components/shared/TagManager';
-import LinkManager from '@/components/shared/LinkManager';
+import { useState, useEffect, use } from "react";
+import type { Project } from "@task-tree/shared";
+import { getProject } from "@task-tree/shared";
+import UpdatesList from "@/components/shared/UpdatesList";
+import TagManager from "@/components/shared/TagManager";
+import LinkManager from "@/components/shared/LinkManager";
 
 interface ProjectDetailPageProps {
   params: Promise<{ id: string }>;

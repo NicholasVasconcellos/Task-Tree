@@ -20,7 +20,9 @@ function IdeasContent() {
   }, [tagFilterParam]);
 
   useEffect(() => {
-    getTags().then(setTags).catch(() => setTags([]));
+    getTags()
+      .then(setTags)
+      .catch(() => setTags([]));
   }, []);
 
   const fetchIdeas = useCallback(async () => {

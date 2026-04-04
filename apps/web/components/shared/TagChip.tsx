@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import type { Tag } from '@task-tree/shared';
+import type { Tag } from "@task-tree/shared";
 
 interface TagChipProps {
-  tag: Pick<Tag, 'name' | 'color'>;
+  tag: Pick<Tag, "name" | "color">;
   onRemove?: () => void;
 }
 
 export default function TagChip({ tag, onRemove }: TagChipProps) {
-  const backgroundColor = tag.color ? `${tag.color}20` : '#e5e7eb';
-  const color = tag.color ?? '#6b7280';
+  const backgroundColor = tag.color ? `${tag.color}20` : "#e5e7eb";
+  const color = tag.color ?? "#6b7280";
 
   return (
     <span

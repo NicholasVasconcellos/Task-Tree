@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState, useEffect, use } from 'react';
-import Link from 'next/link';
-import type { Tag } from '@task-tree/shared';
-import { getTag, getTagsForObject, getIdeas, getProjects, getTasks } from '@task-tree/shared';
-import type { Idea, Project, Task } from '@task-tree/shared';
-import TagChip from '@/components/shared/TagChip';
+import { useState, useEffect, use } from "react";
+import Link from "next/link";
+import type { Tag } from "@task-tree/shared";
+import { getTag, getIdeas, getProjects, getTasks } from "@task-tree/shared";
+import type { Idea, Project, Task } from "@task-tree/shared";
+import TagChip from "@/components/shared/TagChip";
 
 interface TagDetailPageProps {
   params: Promise<{ id: string }>;
