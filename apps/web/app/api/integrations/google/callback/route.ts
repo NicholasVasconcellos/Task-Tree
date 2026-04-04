@@ -1,14 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   exchangeCodeForTokens,
+  getAuthUrl,
   storeTokens,
 } from "@task-tree/shared/src/integrations/google-calendar";
 
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
+    const action = searchParams.get("action");
     const code = searchParams.get("code");
     const error = searchParams.get("error");
+
+    // Initiate OAuth flow — redirect to Google's consent page
+    if (action === "connect") {
+      return NextResponse.redirect(getAuthUrl());
+    }
 
     if (error) {
       return NextResponse.redirect(
