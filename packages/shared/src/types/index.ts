@@ -8,3 +8,4 @@ export * from "./tag";
 export * from "./activity-log";
 export * from "./link";
 export * from "./editor";
+export * from "./notification";
