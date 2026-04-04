@@ -1,10 +1,7 @@
 import { getSupabase } from "../lib/supabase";
 import type { ActivityLogEntry, ActorType, ObjectType } from "../types";
 
-export async function getActivityLog(
-  objectId: string,
-  objectType: ObjectType,
-) {
+export async function getActivityLog(objectId: string, objectType: ObjectType) {
   const { data, error } = await getSupabase()
     .from("activity_log")
     .select("*")

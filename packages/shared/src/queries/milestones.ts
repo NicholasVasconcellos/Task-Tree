@@ -1,9 +1,6 @@
 import { getSupabase } from "../lib/supabase";
 import type { Milestone } from "../types";
-import type {
-  CreateMilestoneInput,
-  UpdateMilestoneInput,
-} from "../schemas";
+import type { CreateMilestoneInput, UpdateMilestoneInput } from "../schemas";
 
 export async function getMilestones(projectId: string) {
   const { data, error } = await getSupabase()
@@ -35,10 +32,7 @@ export async function createMilestone(input: CreateMilestoneInput) {
   return data as Milestone;
 }
 
-export async function updateMilestone(
-  id: string,
-  input: UpdateMilestoneInput,
-) {
+export async function updateMilestone(id: string, input: UpdateMilestoneInput) {
   const { data, error } = await getSupabase()
     .from("milestones")
     .update(input)

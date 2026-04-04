@@ -43,9 +43,6 @@ export async function updateProject(id: string, input: UpdateProjectInput) {
 }
 
 export async function deleteProject(id: string) {
-  const { error } = await getSupabase()
-    .from("projects")
-    .delete()
-    .eq("id", id);
+  const { error } = await getSupabase().from("projects").delete().eq("id", id);
   if (error) throw error;
 }
