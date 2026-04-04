@@ -1,4 +1,9 @@
 # Progress Log
+
+=== Task 012 | Phase: spec | Status: complete | 2026-04-04 ===
+CHANGES: Wrote tests/012_test.sh with 37 assertions covering: required file existence (7 files), activity-logger utility (logActivity export, params, calls createActivityLogEntry, no-read guard), activity-log query (global feed with actor/object_type/pagination filters), ActivityFeed (renders ActivityEntry + ActivityFilters, pagination), ActivityEntry (timestamp, actor badge, object link, DiffViewer), ActivityFilters (actor/object_type/action/date filters), DiffViewer (before/after, expandable, diff prop), /activity page, per-object log on project/task detail, TypeScript compilation.
+ISSUES: None.
+NEXT: implement.
 # Format:
 #   === Task NNN | Phase: spec/implement/review | Status: complete/partial | [timestamp] ===
 #   CHANGES: ...
