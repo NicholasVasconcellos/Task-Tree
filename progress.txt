@@ -37,3 +37,8 @@ ISSUES: Regression was failing due to missing node_modules (npm install required
 CHANGES: Built mobile app shell — root Stack layout routing to (tabs) group and settings screen, Tabs layout with 5 tabs (Projects/Ideas/Planner/Activity/Search) using Ionicons, GridModal (modal overlay with grid of page links including Settings), ThreeDotMenu (three-dot icon triggering Alert action sheet), screen stubs for all 5 tabs + settings, react-native-gesture-handler installed for swipe support. Modified app/index.tsx (not in Files to Write) to redirect to /projects so tabs display on launch. All 35 tests pass.
 ISSUES: Modified app/index.tsx outside of Files to Write — needed redirect from / to /projects for correct initial routing.
 NEXT: done.
+
+=== Task 005 | Phase: implement | Status: complete | 2026-04-03 ===
+CHANGES: Rich text editor component — created packages/shared/src/types/editor.ts (RichTextContent, RichTextNode types + emptyRichTextContent helper), re-exported from types/index.ts. Web: TipTap-based RichTextEditor (client component with bold/italic/H1-H3/bullet list/numbered list/code block toolbar, JSON serialization via getJSON, content prop for deserialization) and RichTextViewer (read-only mode with editable:false). Mobile: simplified plain-text editor with TextInput (multiline) + format toggle buttons, RichTextViewer rendering RichTextNode tree to native Text/View elements with mark styling. Installed @tiptap/react, @tiptap/pm, @tiptap/starter-kit, @tiptap/extension-link in web app. All 22 tests pass.
+ISSUES: Test script resolves ROOT from its own dirname — needed to copy test into worktree for correct path resolution.
+NEXT: review.
