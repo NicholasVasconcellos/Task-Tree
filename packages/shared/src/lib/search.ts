@@ -106,7 +106,11 @@ export function applyFilter(
   }));
 }
 
-function applyCondition(query: any, condition: FilterCondition, _logic: FilterLogic) {
+function applyCondition(
+  query: any,
+  condition: FilterCondition,
+  _logic: FilterLogic,
+) {
   const { field, operator, value } = condition;
 
   switch (operator) {
