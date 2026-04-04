@@ -8,6 +8,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./ai/processor": {
+      "types": "./dist/ai/processor.d.ts",
+      "default": "./dist/ai/processor.js"
     }
   },
   "scripts": {
@@ -15,6 +19,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
     "@supabase/supabase-js": "^2.43.0",
     "zod": "^4.3.6"
   },
