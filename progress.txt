@@ -64,7 +64,6 @@ CHANGES: Rich text editor component — created packages/shared/src/types/editor
 ISSUES: Test script resolves ROOT from its own dirname — needed to copy test into worktree for correct path resolution.
 NEXT: review.
 
-=== Task 012 | Phase: implement | Status: complete | 2026-04-04 ===
-CHANGES: Activity logging system & feed page — 9 files changed. Shared: activity-logger.ts (logActivity with auto field-level diff computation via computeDiff, accepts actor/object_type/action/previous/next), updated activity-log.ts queries (added getActivityFeed with actor/object_type/action/date range filters + pagination via limit/offset/range). Web: ActivityFeed (client component, paginated load with Load More, filters state), ActivityEntry (actor badge, action, object link via Link, timestamp, DiffViewer), ActivityFilters (select dropdowns for actor/objectType/actionType + date range inputs), DiffViewer (expandable before/after table with useState toggle), /activity page + layout, ProjectActivity for per-object feed. Required npm install + tsc --build for shared package resolution. All 37 tests pass.
+=== Task 012 | Phase: review | Status: complete | 2026-04-04 ===
+CHANGES: Activity logging system & feed page — 9 files. Shared: activity-logger.ts (logActivity + auto field-level diff via computeDiff), getActivityFeed query (actor/object_type/action/date filters + pagination). Web: ActivityFeed (paginated, Load More button), ActivityEntry (actor badge, object Link, DiffViewer), ActivityFilters (4 filters), DiffViewer (expandable before/after table), /activity page + layout, ProjectActivity. Review: fixed Prettier formatting in 2 shared files. All 37 tests pass. Pre-existing TS/build failures in notifications (task 019) unchanged.
 ISSUES: None.
-NEXT: review.
