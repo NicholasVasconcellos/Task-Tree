@@ -64,7 +64,8 @@ export const processorTools = [
   },
   {
     name: "add_tag",
-    description: "Add a tag to a created object (creates tag if it does not exist)",
+    description:
+      "Add a tag to a created object (creates tag if it does not exist)",
     input_schema: {
       type: "object" as const,
       properties: {

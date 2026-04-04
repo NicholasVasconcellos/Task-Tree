@@ -11,5 +11,4 @@ export function getAnthropicClient(): Anthropic {
   return client;
 }
 
-export const DEFAULT_MODEL =
-  process.env.AI_MODEL || "claude-sonnet-4-20250514";
+export const DEFAULT_MODEL = process.env.AI_MODEL || "claude-sonnet-4-20250514";
