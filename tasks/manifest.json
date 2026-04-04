@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    { "id": "001", "title": "Monorepo Scaffolding", "depends_on": [] },
+    { "id": "002", "title": "Supabase Database Schema & Shared Types", "depends_on": ["001"] },
+    { "id": "003", "title": "Web App Shell & Navigation", "depends_on": ["001"] },
+    { "id": "004", "title": "Mobile App Shell & Navigation", "depends_on": ["001"] },
+    { "id": "005", "title": "Rich Text Editor Component", "depends_on": ["001"] },
+    { "id": "006", "title": "Ideas Module & Inbox Page", "depends_on": ["002", "003", "005"] },
+    { "id": "007", "title": "Projects Module & List Page", "depends_on": ["002", "003"] },
+    { "id": "008", "title": "Project Detail Page", "depends_on": ["007", "009"] },
+    { "id": "009", "title": "Tasks Module & Task Detail Page", "depends_on": ["002", "003", "005"] },
+    { "id": "010", "title": "Task Visualization Views", "depends_on": ["008"] },
+    { "id": "011", "title": "Tags, Links & Updates System", "depends_on": ["002", "003"] },
+    { "id": "012", "title": "Activity Logging System & Feed Page", "depends_on": ["002", "003"] },
+    { "id": "013", "title": "Search & Filters Page", "depends_on": ["006", "007", "009", "011"] },
+    { "id": "014", "title": "Planner Page & Scoring Framework", "depends_on": ["007", "009", "012"] },
+    { "id": "015", "title": "AI Processor Agent", "depends_on": ["006", "009", "012"] },
+    { "id": "016", "title": "AI Refiner Agent", "depends_on": ["015"] },
+    { "id": "017", "title": "AI Planner & Prioritizer Agents", "depends_on": ["014", "015"] },
+    { "id": "018", "title": "Google Calendar Integration & Scheduler Agent", "depends_on": ["009", "017"] },
+    { "id": "019", "title": "Notifications System", "depends_on": ["002", "003", "004"] },
+    { "id": "020", "title": "AI Archiver Agent", "depends_on": ["012", "015"] }
+  ]
+}

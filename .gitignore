@@ -1,0 +1,42 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# Secrets
+.env
+.env.*
+
+# Node
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Expo / React Native
+.expo/
+ios/
+android/
+
+# TypeScript
+*.tsbuildinfo
+
+# Supabase
+.supabase/
+
+# Build
+dist/
+build/
+coverage/
+
+# Workspace (runner-managed)
+.worktrees/
+logs/
+tasks/merge-queue/
+tasks/status/*.state
