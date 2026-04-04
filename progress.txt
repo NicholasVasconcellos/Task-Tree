@@ -10,3 +10,8 @@ CHANGES: Scaffolded full monorepo — root workspace config (package.json, tscon
 ISSUES: Supabase client required lazy init (getSupabase function) to avoid build-time URL validation error during Next.js static page generation.
 NEXT: review.
 
+=== Task 004 | Phase: spec | Status: complete | 2026-04-03 ===
+CHANGES: Wrote tests/004_test.sh covering all 6 acceptance criteria — bottom tab files + content (5 tabs), screen stubs (5 screens), GridModal existence + content (all 5 pages referenced), ThreeDotMenu existence + action sheet pattern, default tab = projects, settings screen, root layout routes to tabs, gesture-handler package, TypeScript compile, Expo web export.
+ISSUES: Swipe gesture and action sheet are runtime behaviors — tested statically via package presence and API usage patterns.
+NEXT: implement.
+
