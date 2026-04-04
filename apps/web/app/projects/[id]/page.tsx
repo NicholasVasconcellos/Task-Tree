@@ -1,18 +1,24 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect, use, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import type { Project } from "@task-tree/shared";
 import { getProject } from "@task-tree/shared";
-import UpdatesList from "@/components/shared/UpdatesList";
-import TagManager from "@/components/shared/TagManager";
-import LinkManager from "@/components/shared/LinkManager";
+import ProjectHeader from "@/components/projects/detail/ProjectHeader";
+import TaskListView from "@/components/projects/detail/TaskListView";
+import MilestoneManager from "@/components/projects/detail/MilestoneManager";
+import ProjectLog from "@/components/projects/detail/ProjectLog";
+import ProjectUpdates from "@/components/projects/detail/ProjectUpdates";
+import ProjectActivity from "@/components/projects/detail/ProjectActivity";
+import ProjectSettings from "@/components/projects/detail/ProjectSettings";
 
 interface ProjectDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
-  const { id } = use(params);
+function ProjectDetailContent({ id }: { id: string }) {
+  const searchParams = useSearchParams();
+  const section = searchParams.get("section") || "overview";
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -23,6 +29,16 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
       .finally(() => setLoading(false));
   }, [id]);
 
+  function handleProjectUpdate(updated: Project) {
+    setProject(updated);
+  }
+
+  function reloadProject() {
+    getProject(id)
+      .then(setProject)
+      .catch(() => {});
+  }
+
   if (loading) {
     return <p className="p-6 text-gray-500">Loading...</p>;
   }
@@ -32,15 +48,44 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   }
 
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-8">
-      <h1 className="text-2xl font-bold text-gray-900">{project.name}</h1>
-      {project.description && (
-        <p className="text-gray-600">{project.description}</p>
+    <div className="space-y-8">
+      <ProjectHeader project={project} onUpdate={handleProjectUpdate} />
+
+      {section === "overview" && (
+        <div className="space-y-8">
+          <TaskListView projectId={id} />
+          <MilestoneManager projectId={id} />
+        </div>
       )}
 
-      <TagManager objectId={id} objectType="project" />
-      <LinkManager objectId={id} objectType="project" />
-      <UpdatesList parentId={id} parentType="project" />
+      {section === "tasks" && <TaskListView projectId={id} />}
+
+      {section === "milestones" && <MilestoneManager projectId={id} />}
+
+      {section === "log" && <ProjectLog projectId={id} />}
+
+      {section === "updates" && <ProjectUpdates projectId={id} />}
+
+      {section === "activity" && <ProjectActivity projectId={id} />}
+
+      {section === "settings" && (
+        <ProjectSettings
+          projectId={id}
+          currentStatus={project.status}
+          currentStage={project.stage}
+          onUpdate={reloadProject}
+        />
+      )}
     </div>
+  );
+}
+
+export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+  const { id } = use(params);
+
+  return (
+    <Suspense fallback={<p className="p-6 text-gray-500">Loading...</p>}>
+      <ProjectDetailContent id={id} />
+    </Suspense>
   );
 }
