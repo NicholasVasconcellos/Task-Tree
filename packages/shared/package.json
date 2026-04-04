@@ -12,6 +12,14 @@
     "./ai/processor": {
       "types": "./dist/ai/processor.d.ts",
       "default": "./dist/ai/processor.js"
+    },
+    "./ai/archiver": {
+      "types": "./dist/ai/archiver.d.ts",
+      "default": "./dist/ai/archiver.js"
+    },
+    "./src/lib/search": {
+      "types": "./dist/lib/search.d.ts",
+      "default": "./dist/lib/search.js"
     }
   },
   "scripts": {
