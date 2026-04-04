@@ -31,10 +31,7 @@ function computeDiff(
   }
 
   // Update: only changed fields
-  const allKeys = new Set([
-    ...Object.keys(previous!),
-    ...Object.keys(next!),
-  ]);
+  const allKeys = new Set([...Object.keys(previous!), ...Object.keys(next!)]);
 
   for (const key of allKeys) {
     const prevVal = previous![key];
