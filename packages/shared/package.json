@@ -12,6 +12,14 @@
     "./ai/processor": {
       "types": "./dist/ai/processor.d.ts",
       "default": "./dist/ai/processor.js"
+    },
+    "./ai/prioritizer": {
+      "types": "./dist/ai/prioritizer.d.ts",
+      "default": "./dist/ai/prioritizer.js"
+    },
+    "./ai/planner": {
+      "types": "./dist/ai/planner.d.ts",
+      "default": "./dist/ai/planner.js"
     }
   },
   "scripts": {
