@@ -108,7 +108,8 @@ run_task() {
     return 0
   fi
 
-  # Create worktree
+  # Create worktree (clean up any leftover from previous run)
+  git worktree remove "$WT" --force 2>/dev/null || true
   git branch -D "$BRANCH" 2>/dev/null || true
   rm -rf "$WT"
   git worktree add "$WT" -b "$BRANCH"
