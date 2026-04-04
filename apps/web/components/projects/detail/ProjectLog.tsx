@@ -23,7 +23,9 @@ export default function ProjectLog({ projectId, content }: ProjectLogProps) {
       await updateProject(projectId, {
         description: JSON.stringify(newContent),
       });
-    } catch {}
+    } catch {
+      // ignore
+    }
     setSaving(false);
   }
 
@@ -31,9 +33,7 @@ export default function ProjectLog({ projectId, content }: ProjectLogProps) {
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900">Log</h2>
-        {saving && (
-          <span className="text-xs text-gray-400">Saving...</span>
-        )}
+        {saving && <span className="text-xs text-gray-400">Saving...</span>}
       </div>
       <RichTextEditor content={currentContent} onChange={handleChange} />
     </div>

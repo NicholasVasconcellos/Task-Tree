@@ -15,9 +15,7 @@ interface MilestoneManagerProps {
   projectId: string;
 }
 
-export default function MilestoneManager({
-  projectId,
-}: MilestoneManagerProps) {
+export default function MilestoneManager({ projectId }: MilestoneManagerProps) {
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [showCreate, setShowCreate] = useState(false);
@@ -44,7 +42,9 @@ export default function MilestoneManager({
       setMilestones((prev) => [...prev, m]);
       setNewTitle("");
       setShowCreate(false);
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
 
   async function handleUpdate(id: string) {
@@ -53,14 +53,18 @@ export default function MilestoneManager({
       const updated = await updateMilestone(id, { title: editTitle.trim() });
       setMilestones((prev) => prev.map((m) => (m.id === id ? updated : m)));
       setEditingId(null);
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
 
   async function handleDelete(id: string) {
     try {
       await deleteMilestone(id);
       setMilestones((prev) => prev.filter((m) => m.id !== id));
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
 
   async function handleToggleMode(milestone: Milestone) {
@@ -73,7 +77,9 @@ export default function MilestoneManager({
       setMilestones((prev) =>
         prev.map((m) => (m.id === milestone.id ? updated : m)),
       );
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
 
   async function handleAssignTask(taskId: string, milestone_id: string | null) {
@@ -82,7 +88,9 @@ export default function MilestoneManager({
       setTasks((prev) =>
         prev.map((t) => (t.id === taskId ? { ...t, milestone_id } : t)),
       );
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
 
   function tasksForMilestone(milestoneId: string) {

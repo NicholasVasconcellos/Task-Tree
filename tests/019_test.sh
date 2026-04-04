@@ -185,7 +185,7 @@ assert "EAS project ID referenced or Expo config referenced" \
 echo ""
 echo "-- TypeScript compilation --"
 assert "packages/shared compiles" \
-  "cd '$ROOT/packages/shared' && npx tsc --noEmit 2>&1 | grep -v '^$'"
+  "cd '$ROOT/packages/shared' && npx tsc --noEmit 2>&1 | grep -v '^$' | wc -l | xargs | grep -q '^0$'"
 
 echo ""
 if [ $FAIL -gt 0 ]; then

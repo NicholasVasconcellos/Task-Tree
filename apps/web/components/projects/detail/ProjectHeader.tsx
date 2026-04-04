@@ -61,7 +61,9 @@ export default function ProjectHeader({
     try {
       const updated = await updateProject(project.id, { status });
       onUpdate(updated);
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
 
   const progress = project.progress ?? 0;

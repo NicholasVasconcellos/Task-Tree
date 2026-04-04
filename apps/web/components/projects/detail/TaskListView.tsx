@@ -77,9 +77,7 @@ export default function TaskListView({ projectId }: TaskListViewProps) {
           return dir * da.localeCompare(db);
         }
         case "expected_hours":
-          return (
-            dir * ((a.expected_hours ?? 0) - (b.expected_hours ?? 0))
-          );
+          return dir * ((a.expected_hours ?? 0) - (b.expected_hours ?? 0));
         default:
           return 0;
       }

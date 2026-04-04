@@ -67,9 +67,7 @@ export default function ProjectSettings({
         </label>
         <select
           value={status}
-          onChange={(e) =>
-            handleStatusChange(e.target.value as ProjectStatus)
-          }
+          onChange={(e) => handleStatusChange(e.target.value as ProjectStatus)}
           className="w-full max-w-xs rounded-md border border-gray-300 px-3 py-2 text-sm"
         >
           {statusOptions.map((s) => (
@@ -87,9 +85,7 @@ export default function ProjectSettings({
         </label>
         <select
           value={stage}
-          onChange={(e) =>
-            handleStageChange(e.target.value as ProjectStage)
-          }
+          onChange={(e) => handleStageChange(e.target.value as ProjectStage)}
           className="w-full max-w-xs rounded-md border border-gray-300 px-3 py-2 text-sm"
         >
           {stageOptions.map((s) => (
