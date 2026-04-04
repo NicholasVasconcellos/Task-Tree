@@ -196,12 +196,11 @@ export async function runPrioritizer(
     }
   }
 
-  // Log activity
   await logActivity({
     actor: "ai",
     actor_name: "ai_prioritizer",
     action: "update",
-    object_id: "planner",
+    object_id: null,
     object_type: "project",
     next: {
       action: "prioritize",

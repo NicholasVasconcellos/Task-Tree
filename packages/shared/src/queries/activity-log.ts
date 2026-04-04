@@ -57,7 +57,7 @@ export async function createActivityLogEntry(input: {
   actor: ActorType;
   actor_name?: string;
   action: string;
-  object_id: string;
+  object_id: string | null;
   object_type: ObjectType;
   diff?: Record<string, unknown>;
 }) {

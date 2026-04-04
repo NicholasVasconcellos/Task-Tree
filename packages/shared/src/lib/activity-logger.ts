@@ -48,7 +48,7 @@ export interface LogActivityInput {
   actor: ActorType;
   actor_name?: string;
   action: "create" | "update" | "archive" | "delete";
-  object_id: string;
+  object_id: string | null;
   object_type: ObjectType;
   previous?: Record<string, unknown> | null;
   next?: Record<string, unknown> | null;
