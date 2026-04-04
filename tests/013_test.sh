@@ -106,9 +106,9 @@ assert "search.ts exports filter builder or condition type" \
 echo ""
 echo "-- TypeScript compilation --"
 assert "packages/shared compiles without errors" \
-  "cd '$ROOT/packages/shared' && npx tsc --build --noEmit 2>&1 | grep -v TS2688 | grep -v 'error TS'"
+  "cd '$ROOT/packages/shared' && npx tsc --build --noEmit 2>&1 | grep -v TS2688 | grep -v '^$' | wc -l | xargs | grep -q '^0$'"
 assert "apps/web compiles without errors" \
-  "cd '$ROOT/apps/web' && npx tsc --noEmit 2>&1 | grep -v TS2688 | grep -v 'error TS'"
+  "cd '$ROOT/apps/web' && npx tsc --noEmit 2>&1 | grep -v TS2688 | grep -v '^$' | wc -l | xargs | grep -q '^0$'"
 
 echo ""
 if [ $FAIL -gt 0 ]; then

@@ -90,11 +90,13 @@ export async function searchAll(
 export function applyFilter(
   conditions: FilterCondition[],
   logic: FilterLogic,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): { table: string; filterFn: (query: any) => any }[] {
   const tables = ["ideas", "projects", "tasks"];
 
   return tables.map((table) => ({
     table,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     filterFn: (query: any) => {
       let q = query;
       for (const condition of conditions) {
@@ -107,6 +109,7 @@ export function applyFilter(
 }
 
 function applyCondition(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   query: any,
   condition: FilterCondition,
   _logic: FilterLogic,

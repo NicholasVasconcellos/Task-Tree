@@ -47,8 +47,7 @@ function KanbanColumn({
       }`}
     >
       <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
-        {label}{" "}
-        <span className="text-gray-400">({tasks.length})</span>
+        {label} <span className="text-gray-400">({tasks.length})</span>
       </h3>
       <div className="space-y-2">
         {tasks.map((task) => (
@@ -101,9 +100,7 @@ export default function KanbanBoard({ tasks, onTaskUpdate }: KanbanBoardProps) {
       onTaskUpdate?.(updated);
     } catch {
       setLocalTasks((prev) =>
-        prev.map((t) =>
-          t.id === taskId ? { ...t, status: task.status } : t,
-        ),
+        prev.map((t) => (t.id === taskId ? { ...t, status: task.status } : t)),
       );
     }
   }

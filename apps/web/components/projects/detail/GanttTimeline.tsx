@@ -29,7 +29,12 @@ export default function GanttTimeline({
   const { datedTasks, timelineStart, totalDays, dayHeaders } = useMemo(() => {
     const dated = tasks.filter((t) => t.start_date || t.due_date);
     if (dated.length === 0) {
-      return { datedTasks: [], timelineStart: new Date(), totalDays: 0, dayHeaders: [] };
+      return {
+        datedTasks: [],
+        timelineStart: new Date(),
+        totalDays: 0,
+        dayHeaders: [],
+      };
     }
 
     const allDates = dated.flatMap((t) => {
@@ -51,7 +56,12 @@ export default function GanttTimeline({
       headers.push({ label: formatDate(d), date: d });
     }
 
-    return { datedTasks: dated, timelineStart: start, totalDays: days, dayHeaders: headers };
+    return {
+      datedTasks: dated,
+      timelineStart: start,
+      totalDays: days,
+      dayHeaders: headers,
+    };
   }, [tasks]);
 
   if (datedTasks.length === 0) {
@@ -99,7 +109,10 @@ export default function GanttTimeline({
           );
 
           return (
-            <div key={task.id} className="flex items-center border-b border-gray-50">
+            <div
+              key={task.id}
+              className="flex items-center border-b border-gray-50"
+            >
               <div className="w-[200px] shrink-0 truncate px-2 py-1.5 text-xs text-gray-700">
                 {task.title}
               </div>

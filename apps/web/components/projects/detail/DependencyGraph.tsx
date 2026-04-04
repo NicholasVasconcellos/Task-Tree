@@ -29,7 +29,10 @@ export default function DependencyGraph({
 
     const involved = tasks.filter((t) => involvedIds.has(t.id));
     if (involved.length === 0 && dependencies.length === 0) {
-      return { nodes: [] as (Task & NodePosition)[], edges: [] as { from: NodePosition; to: NodePosition; key: string }[] };
+      return {
+        nodes: [] as (Task & NodePosition)[],
+        edges: [] as { from: NodePosition; to: NodePosition; key: string }[],
+      };
     }
 
     // Layout: simple grid
@@ -65,7 +68,8 @@ export default function DependencyGraph({
   if (nodes.length === 0) {
     return (
       <p className="text-sm text-gray-500">
-        No task dependencies to display. Add blocked_by relationships to see the graph.
+        No task dependencies to display. Add blocked_by relationships to see the
+        graph.
       </p>
     );
   }
