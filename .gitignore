@@ -1,3 +1,7 @@
+# Keys
+.env.local
+.mcp.json
+
 # OS
 .DS_Store
 Thumbs.db
