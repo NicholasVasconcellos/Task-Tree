@@ -1,10 +1,5 @@
-import { SHARED_VERSION } from "@task-tree/shared";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return (
-    <main>
-      <h1>Task Tree</h1>
-      <p>Shared package version: {SHARED_VERSION}</p>
-    </main>
-  );
+  redirect("/projects");
 }

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import TopNav from "@/components/layout/TopNav";
+import Sidebar from "@/components/layout/Sidebar";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Task Tree",
@@ -12,7 +15,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className="min-h-screen bg-gray-50">
+        <TopNav />
+        <div className="flex h-[calc(100vh-3.5rem)]">
+          <Sidebar />
+          <main className="flex-1 overflow-y-auto p-6">{children}</main>
+        </div>
+      </body>
     </html>
   );
 }
