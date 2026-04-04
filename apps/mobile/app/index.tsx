@@ -1,11 +1,5 @@
-import { Text, View } from "react-native";
-import { SHARED_VERSION } from "@task-tree/shared";
+import { Redirect } from "expo-router";
 
-export default function HomeScreen() {
-  return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text style={{ fontSize: 24, fontWeight: "bold" }}>Task Tree</Text>
-      <Text>Shared package version: {SHARED_VERSION}</Text>
-    </View>
-  );
+export default function Index() {
+  return <Redirect href="/projects" />;
 }
