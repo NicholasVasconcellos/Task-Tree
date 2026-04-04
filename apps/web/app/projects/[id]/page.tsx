@@ -6,6 +6,7 @@ import type { Project } from "@task-tree/shared";
 import { getProject } from "@task-tree/shared";
 import ProjectHeader from "@/components/projects/detail/ProjectHeader";
 import TaskListView from "@/components/projects/detail/TaskListView";
+import ViewSwitcher from "@/components/projects/detail/ViewSwitcher";
 import MilestoneManager from "@/components/projects/detail/MilestoneManager";
 import ProjectLog from "@/components/projects/detail/ProjectLog";
 import ProjectUpdates from "@/components/projects/detail/ProjectUpdates";
@@ -53,12 +54,12 @@ function ProjectDetailContent({ id }: { id: string }) {
 
       {section === "overview" && (
         <div className="space-y-8">
-          <TaskListView projectId={id} />
+          <ViewSwitcher projectId={id} />
           <MilestoneManager projectId={id} />
         </div>
       )}
 
-      {section === "tasks" && <TaskListView projectId={id} />}
+      {section === "tasks" && <ViewSwitcher projectId={id} />}
 
       {section === "milestones" && <MilestoneManager projectId={id} />}
 

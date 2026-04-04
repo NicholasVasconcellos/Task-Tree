@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { SearchResponse } from "@task-tree/shared/src/lib/search";
+import type { SearchResponse } from "@task-tree/shared";
 import { useState } from "react";
 
 interface SearchResultsProps {
