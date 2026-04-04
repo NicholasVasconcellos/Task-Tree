@@ -5,3 +5,8 @@
 #   ISSUES: ...
 #   NEXT: ...
 
+=== Task 001 | Phase: implement | Status: complete | 2026-04-03 ===
+CHANGES: Scaffolded full monorepo — root workspace config (package.json, tsconfig.json, .eslintrc.js, .prettierrc), apps/web (Next.js 14 App Router with layout.tsx + page.tsx), apps/mobile (Expo SDK 52 + Expo Router with _layout.tsx + index.tsx), packages/shared (TypeScript lib with lazy Supabase client + barrel export). Both apps import @task-tree/shared successfully. All 31 tests pass (structure, TS compilation, ESLint, Prettier, Next.js build, Expo web export).
+ISSUES: Supabase client required lazy init (getSupabase function) to avoid build-time URL validation error during Next.js static page generation.
+NEXT: review.
+

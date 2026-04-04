@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Task Tree",
+    "slug": "task-tree",
+    "version": "0.0.1",
+    "scheme": "task-tree",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": ["expo-router"]
+  }
+}
