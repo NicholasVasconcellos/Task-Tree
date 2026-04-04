@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { getIdea, updateIdea } from '@task-tree/shared';
-import RichTextEditor from '@/components/editor/RichTextEditor';
-import type { Idea } from '@task-tree/shared';
-import type { RichTextContent } from '@task-tree/shared';
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { getIdea, updateIdea } from "@task-tree/shared";
+import RichTextEditor from "@/components/editor/RichTextEditor";
+import type { Idea } from "@task-tree/shared";
+import type { RichTextContent } from "@task-tree/shared";
 
 export default function IdeaDetailPage() {
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
   const [idea, setIdea] = useState<Idea | null>(null);
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState("");
   const [body, setBody] = useState<RichTextContent | undefined>(undefined);
   const [saving, setSaving] = useState(false);
 
@@ -42,7 +42,7 @@ export default function IdeaDetailPage() {
         title,
         body: body ? JSON.stringify(body) : null,
       });
-      router.push('/ideas');
+      router.push("/ideas");
     } finally {
       setSaving(false);
     }
@@ -78,7 +78,7 @@ export default function IdeaDetailPage() {
           Save
         </button>
         <button
-          onClick={() => router.push('/ideas')}
+          onClick={() => router.push("/ideas")}
           className="px-4 py-2 bg-gray-200 text-gray-700 text-sm rounded hover:bg-gray-300"
         >
           Cancel

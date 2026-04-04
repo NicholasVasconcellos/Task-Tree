@@ -1,4 +1,4 @@
-import CaptureEditor from '@/components/ideas/CaptureEditor';
+import CaptureEditor from "@/components/ideas/CaptureEditor";
 
 export default function CapturePage() {
   return (

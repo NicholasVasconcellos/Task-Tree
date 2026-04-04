@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useCallback } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { getIdeas } from '@task-tree/shared';
-import type { Idea } from '@task-tree/shared';
-import IdeaList from '@/components/ideas/IdeaList';
+import { Suspense, useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
+import { getIdeas } from "@task-tree/shared";
+import type { Idea } from "@task-tree/shared";
+import IdeaList from "@/components/ideas/IdeaList";
 
-export default function IdeasPage() {
+function IdeasContent() {
   const searchParams = useSearchParams();
-  const statusFilter = searchParams.get('status');
+  const statusFilter = searchParams.get("status");
   const [ideas, setIdeas] = useState<Idea[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -19,7 +19,7 @@ export default function IdeasPage() {
       // Filter: default view excludes archived
       const filtered = statusFilter
         ? all.filter((i) => i.status === statusFilter)
-        : all.filter((i) => i.status !== 'archived');
+        : all.filter((i) => i.status !== "archived");
       setIdeas(filtered);
     } catch {
       // silently handle — no Supabase in dev
@@ -45,5 +45,13 @@ export default function IdeasPage() {
         <IdeaList ideas={ideas} onMutate={fetchIdeas} />
       )}
     </div>
+  );
+}
+
+export default function IdeasPage() {
+  return (
+    <Suspense fallback={<p className="text-gray-500 text-sm">Loading...</p>}>
+      <IdeasContent />
+    </Suspense>
   );
 }

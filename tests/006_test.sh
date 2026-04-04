@@ -63,7 +63,7 @@ assert "CaptureButton navigates to capture" "grep -qiE 'capture|href.*capture|ro
 # --- Save / Save & Close flow (AC3) ---
 echo ""
 echo "-- Save / Save & Close flow (AC3) --"
-assert "CaptureEditor has Save button"          "grep -qiE \"['\">]Save['\"><]|'Save'|Save & Close|SaveAndClose\" '$ROOT/apps/web/components/ideas/CaptureEditor.tsx'"
+assert "CaptureEditor has Save button"          "grep -qE '>Save<' '$ROOT/apps/web/components/ideas/CaptureEditor.tsx'"
 assert "CaptureEditor has Save & Close button"  "grep -qiE 'Save.*Close|Close|saveAndClose|save-and-close' '$ROOT/apps/web/components/ideas/CaptureEditor.tsx'"
 assert "CaptureEditor calls createIdea"         "grep -qE 'createIdea' '$ROOT/apps/web/components/ideas/CaptureEditor.tsx'"
 
