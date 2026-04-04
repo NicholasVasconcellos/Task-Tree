@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Notification } from "@task-tree/shared/src/types/notification";
+import type { Notification } from "@task-tree/shared";
 import {
   getNotifications,
   markAsRead,
   markAllAsRead,
-} from "@task-tree/shared/src/queries/notifications";
+} from "@task-tree/shared";
 
 export default function NotificationCenter() {
   const [notifications, setNotifications] = useState<Notification[]>([]);

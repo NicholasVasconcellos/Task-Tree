@@ -2,15 +2,26 @@
 
 import { Suspense, useEffect, useState, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
-import { getIdeas } from "@task-tree/shared";
-import type { Idea } from "@task-tree/shared";
+import { getIdeas, getTags } from "@task-tree/shared";
+import type { Idea, Tag } from "@task-tree/shared";
 import IdeaList from "@/components/ideas/IdeaList";
 
 function IdeasContent() {
   const searchParams = useSearchParams();
   const statusFilter = searchParams.get("status");
+  const tagFilterParam = searchParams.get("tag_id");
   const [ideas, setIdeas] = useState<Idea[]>([]);
+  const [tags, setTags] = useState<Tag[]>([]);
+  const [tagFilter, setTagFilter] = useState<string>("all");
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (tagFilterParam) setTagFilter(tagFilterParam);
+  }, [tagFilterParam]);
+
+  useEffect(() => {
+    getTags().then(setTags).catch(() => setTags([]));
+  }, []);
 
   const fetchIdeas = useCallback(async () => {
     setLoading(true);
@@ -37,6 +48,22 @@ function IdeasContent() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Ideas</h1>
+      </div>
+
+      {/* Tag filter */}
+      <div className="mb-4">
+        <select
+          value={tagFilter}
+          onChange={(e) => setTagFilter(e.target.value)}
+          className="rounded-md border border-gray-300 px-3 py-1.5 text-sm"
+        >
+          <option value="all">All Tags</option>
+          {tags.map((tag) => (
+            <option key={tag.id} value={tag.id}>
+              {tag.name}
+            </option>
+          ))}
+        </select>
       </div>
 
       {loading ? (

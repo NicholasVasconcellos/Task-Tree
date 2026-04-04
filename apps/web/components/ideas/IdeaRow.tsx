@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import type { Idea } from '@task-tree/shared';
+import type { Idea, Tag } from '@task-tree/shared';
 import { updateIdea, deleteIdea } from '@task-tree/shared';
+import TagChip from '@/components/shared/TagChip';
 
 interface IdeaRowProps {
-  idea: Idea;
+  idea: Idea & { tags?: Pick<Tag, 'id' | 'name' | 'color'>[] };
   onMutate: () => void;
 }
 
@@ -42,6 +43,9 @@ export default function IdeaRow({ idea, onMutate }: IdeaRowProps) {
       </div>
 
       <div className="flex items-center gap-3 ml-4">
+        {(idea.tags ?? []).map((tag) => (
+          <TagChip key={tag.id} tag={tag} />
+        ))}
         <span
           className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${statusColors[idea.status] ?? 'bg-gray-100 text-gray-800'}`}
         >

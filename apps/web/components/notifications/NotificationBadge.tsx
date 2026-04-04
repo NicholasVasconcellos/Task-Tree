@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getUnreadCount } from "@task-tree/shared/src/queries/notifications";
+import { getUnreadCount } from "@task-tree/shared";
 
 export default function NotificationBadge() {
   const [count, setCount] = useState(0);

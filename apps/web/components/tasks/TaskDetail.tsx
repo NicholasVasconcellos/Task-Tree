@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import type { Task, TaskDependency, Project, RichTextContent, Update } from '@task-tree/shared';
+import type { Task, TaskDependency, Project, RichTextContent } from '@task-tree/shared';
 import {
   getTask,
   getSubtasks,
@@ -9,8 +9,6 @@ import {
   updateTask,
   createTask,
   getProject,
-  getUpdates,
-  createUpdate,
 } from '@task-tree/shared';
 import TaskStatusSelect from './TaskStatusSelect';
 import TaskBreadcrumb from './TaskBreadcrumb';
@@ -18,6 +16,11 @@ import SubtaskList from './SubtaskList';
 import BlockedByChain from './BlockedByChain';
 import DependencyManager from './DependencyManager';
 import RichTextEditor from '@/components/editor/RichTextEditor';
+import TagChip from '@/components/shared/TagChip';
+import TagPicker from '@/components/shared/TagPicker';
+import TagManager from '@/components/shared/TagManager';
+import LinkManager from '@/components/shared/LinkManager';
+import UpdatesList from '@/components/shared/UpdatesList';
 
 interface TaskDetailProps {
   taskId: string;
@@ -30,8 +33,6 @@ export default function TaskDetail({ taskId }: TaskDetailProps) {
   const [blockingTasks, setBlockingTasks] = useState<Task[]>([]);
   const [project, setProject] = useState<Project | null>(null);
   const [parentTasks, setParentTasks] = useState<Task[]>([]);
-  const [updates, setUpdates] = useState<Update[]>([]);
-  const [newUpdateBody, setNewUpdateBody] = useState('');
   const [logContent, setLogContent] = useState<RichTextContent | undefined>(undefined);
   const [loading, setLoading] = useState(true);
 
@@ -69,10 +70,6 @@ export default function TaskDetail({ taskId }: TaskDetailProps) {
         currentParentId = parent.parent_id;
       }
       setParentTasks(parents);
-
-      // Load updates
-      const upd = await getUpdates(taskId, 'task');
-      setUpdates(upd);
     } finally {
       setLoading(false);
     }
@@ -102,17 +99,6 @@ export default function TaskDetail({ taskId }: TaskDetailProps) {
       project_id: task.project_id,
     });
     setSubtasks((prev) => [...prev, newTask]);
-  }
-
-  async function handleAddUpdate() {
-    if (!task || !newUpdateBody.trim()) return;
-    const u = await createUpdate({
-      body: newUpdateBody.trim(),
-      parent_id: task.id,
-      parent_type: 'task',
-    });
-    setUpdates((prev) => [u, ...prev]);
-    setNewUpdateBody('');
   }
 
   if (loading || !task) {
@@ -259,41 +245,12 @@ export default function TaskDetail({ taskId }: TaskDetailProps) {
         <RichTextEditor content={logContent} onChange={setLogContent} placeholder="Task log…" />
       </div>
 
+      {/* Tags & Links */}
+      <TagManager objectId={task.id} objectType="task" />
+      <LinkManager objectId={task.id} objectType="task" />
+
       {/* Updates section */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-medium text-gray-700">Updates</h3>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={newUpdateBody}
-            onChange={(e) => setNewUpdateBody(e.target.value)}
-            placeholder="Add an update…"
-            className="flex-1 border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-          <button
-            type="button"
-            onClick={handleAddUpdate}
-            disabled={!newUpdateBody.trim()}
-            className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
-          >
-            Add Update
-          </button>
-        </div>
-        {updates.length > 0 ? (
-          <ul className="space-y-2">
-            {updates.map((u) => (
-              <li key={u.id} className="p-3 bg-gray-50 rounded-md text-sm">
-                <p className="text-gray-900">{u.body}</p>
-                <p className="text-xs text-gray-400 mt-1">
-                  {new Date(u.created_at).toLocaleString()}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-gray-400">No updates yet.</p>
-        )}
-      </div>
+      <UpdatesList parentId={task.id} parentType="task" />
 
       {/* Activity section */}
       <div className="space-y-2">

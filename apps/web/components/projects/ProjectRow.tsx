@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Project } from "@task-tree/shared";
 import type { ProjectStage, ProjectStatus } from "@task-tree/shared";
+import TagChip from "@/components/shared/TagChip";
 
 const stageBadgeColors: Record<ProjectStage, string> = {
   idea: "bg-purple-100 text-purple-700",
@@ -81,16 +82,7 @@ export default function ProjectRow({ project, onArchive }: ProjectRowProps) {
       {/* Tag chips */}
       <div className="flex gap-1">
         {(project.tags ?? []).map((tag) => (
-          <span
-            key={tag.id}
-            className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-            style={{
-              backgroundColor: tag.color ? `${tag.color}20` : "#e5e7eb",
-              color: tag.color ?? "#6b7280",
-            }}
-          >
-            {tag.name}
-          </span>
+          <TagChip key={tag.id} tag={tag} />
         ))}
       </div>
 

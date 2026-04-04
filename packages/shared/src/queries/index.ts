@@ -5,3 +5,5 @@ export * from "./milestones";
 export * from "./tags";
 export * from "./updates";
 export * from "./activity-log";
+export * from "./links";
+export * from "./notifications";
