@@ -59,7 +59,7 @@ echo "-- ProcessButton component --"
 assert "ProcessButton is a client component" "grep -q 'use client' '$ROOT/apps/web/components/ideas/ProcessButton.tsx'"
 assert "ProcessButton renders a button" "grep -qi 'button\|Button' '$ROOT/apps/web/components/ideas/ProcessButton.tsx'"
 assert "ProcessButton shows Process label" "grep -qi 'process\|Process' '$ROOT/apps/web/components/ideas/ProcessButton.tsx'"
-assert "ProcessButton has loading state" "grep -qiE 'loading\|isLoading\|pending\|Processing' '$ROOT/apps/web/components/ideas/ProcessButton.tsx'"
+assert "ProcessButton has loading state" "grep -qiE 'loading|isLoading|pending|Processing' '$ROOT/apps/web/components/ideas/ProcessButton.tsx'"
 assert "ProcessButton calls process API endpoint" "grep -qE '/api/ai/process|processIdea|handleProcess' '$ROOT/apps/web/components/ideas/ProcessButton.tsx'"
 assert "ProcessButton warns on already-processed idea" "grep -qiE 'processed|already|warning|warn' '$ROOT/apps/web/components/ideas/ProcessButton.tsx'"
 
