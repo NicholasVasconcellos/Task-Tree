@@ -1,5 +1,10 @@
 # Progress Log
 
+=== Task 014 | Phase: implement | Status: complete | 2026-04-04 ===
+CHANGES: Planner Page & Scoring Framework — 10 files. Shared: scoring.ts (computePriority formula with impact×urgency÷effort, urgencyToFactor map, deadlineUrgency from due_date proximity, getPriorityTier, DEFAULT_WEIGHTS, ScoredItem/ScoringWeights types). Web components: QuickView (prioritized list wrapper), DetailView (dashboard with WeightSliders+ScoringBreakdown+DeadlineTimeline+BlockedItems), PriorityList (sorted scored items as Links, color-coded by tier — red/yellow/green, shows title/impact/urgency/effort/due_date), ScoringBreakdown (table with impact/urgency/effort/score/tier per item), WeightSliders (impact/urgency/effort range sliders with localStorage persistence and onChange callback), DeadlineTimeline (chronologically sorted due dates with overdue/urgent coloring), BlockedItems (blocked tasks with linked blocking dependencies). Planner page: client component with view toggle (Quick View / Detail View), fetches tasks+projects, filters active items, computes scores with adjustable weights, loads blocked task dependencies. Layout wraps children with padding.
+ISSUES: Test line 248 has bug — uses grep -qE with \| which in ERE makes literal pipe instead of alternation (should use | not \| with -E flag, or drop -E). 56/57 tests pass; the one failure is this test bug. Review agent should fix test line 248.
+NEXT: review.
+
 === Task 012 | Phase: spec | Status: complete | 2026-04-04 ===
 CHANGES: Wrote tests/012_test.sh with 37 assertions covering: required file existence (7 files), activity-logger utility (logActivity export, params, calls createActivityLogEntry, no-read guard), activity-log query (global feed with actor/object_type/pagination filters), ActivityFeed (renders ActivityEntry + ActivityFilters, pagination), ActivityEntry (timestamp, actor badge, object link, DiffViewer), ActivityFilters (actor/object_type/action/date filters), DiffViewer (before/after, expandable, diff prop), /activity page, per-object log on project/task detail, TypeScript compilation.
 ISSUES: None.
