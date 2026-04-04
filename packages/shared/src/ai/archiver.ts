@@ -1,6 +1,6 @@
-import { getProjects } from "../queries/projects";
-import { getTasks, getTaskDependencies } from "../queries/tasks";
-import { getIdeas } from "../queries/ideas";
+import { getProjects, updateProject } from "../queries/projects";
+import { getTasks, getTaskDependencies, updateTask } from "../queries/tasks";
+import { getIdeas, updateIdea } from "../queries/ideas";
 import { logActivity } from "../lib/activity-logger";
 import type { Project, Task, Idea } from "../types";
 
@@ -79,7 +79,6 @@ function identifyCompletedProjects(
   const suggestions: ArchiveSuggestion[] = [];
   for (const project of projects) {
     if (project.status !== "complete") continue;
-    if (project.status === ("archived" as string)) continue;
     if (hasUpcomingDeadline(project)) continue;
 
     const days = daysSince(project.updated_at);
@@ -103,7 +102,6 @@ async function identifyCompletedTasks(
   const suggestions: ArchiveSuggestion[] = [];
   for (const task of tasks) {
     if (task.status !== "complete") continue;
-    if (task.status === ("archived" as string)) continue;
     if (hasUpcomingDeadline(task)) continue;
 
     // Skip if other tasks depend on this one
@@ -151,12 +149,7 @@ async function identifyStaleTasks(
 ): Promise<ArchiveSuggestion[]> {
   const suggestions: ArchiveSuggestion[] = [];
   for (const task of tasks) {
-    if (
-      task.status === "complete" ||
-      task.status === "archived" ||
-      task.status === ("archived" as string)
-    )
-      continue;
+    if (task.status === "complete" || task.status === "archived") continue;
     if (hasUpcomingDeadline(task)) continue;
 
     // Skip tasks with active dependencies blocking them
@@ -231,25 +224,15 @@ export async function archiveItem(
   id: string,
   type: "project" | "task" | "idea",
 ): Promise<void> {
-  const { updateProject } = await import("../queries/projects");
-  const { updateTask } = await import("../queries/tasks");
-  const { updateIdea } = await import("../queries/ideas");
-
   switch (type) {
     case "project":
-      await updateProject(id, { status: "archived" } as Parameters<
-        typeof updateProject
-      >[1]);
+      await updateProject(id, { status: "archived" });
       break;
     case "task":
-      await updateTask(id, { status: "archived" } as Parameters<
-        typeof updateTask
-      >[1]);
+      await updateTask(id, { status: "archived" });
       break;
     case "idea":
-      await updateIdea(id, { status: "archived" } as Parameters<
-        typeof updateIdea
-      >[1]);
+      await updateIdea(id, { status: "archived" });
       break;
   }
 
@@ -267,25 +250,15 @@ export async function unarchiveItem(
   id: string,
   type: "project" | "task" | "idea",
 ): Promise<void> {
-  const { updateProject } = await import("../queries/projects");
-  const { updateTask } = await import("../queries/tasks");
-  const { updateIdea } = await import("../queries/ideas");
-
   switch (type) {
     case "project":
-      await updateProject(id, { status: "not_started" } as Parameters<
-        typeof updateProject
-      >[1]);
+      await updateProject(id, { status: "not_started" });
       break;
     case "task":
-      await updateTask(id, { status: "not_started" } as Parameters<
-        typeof updateTask
-      >[1]);
+      await updateTask(id, { status: "not_started" });
       break;
     case "idea":
-      await updateIdea(id, { status: "new" } as Parameters<
-        typeof updateIdea
-      >[1]);
+      await updateIdea(id, { status: "new" });
       break;
   }
 
