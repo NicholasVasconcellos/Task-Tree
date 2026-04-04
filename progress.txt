@@ -4,6 +4,26 @@
 CHANGES: Built Search & Filters page — 8 files. Shared: search.ts (searchAll with ilike across ideas/projects/tasks, FilterCondition/FilterLogic/SavedFilter types, applyFilter builder, executeFilter). Web: GlobalSearch (debounced text input with setTimeout, searches ideas/projects/tasks), SearchResults (unified list with type badges, clickable Links to /ideas /projects /tasks, pagination via Load More), QueryBuilder (AND/OR logic, ConditionRow rendering, operators: equals/contains/greater_than/less_than/is_empty/is_not_empty/between), ConditionRow (field/operator/value selectors + remove button), SavedFilters (localStorage persistence, save/load/delete), search layout (sidebar with Search/Query Builder views), search page (Suspense-wrapped, orchestrates all components). Review: ran Prettier on search.ts (fixed long function signature line). All 46 tests pass.
 ISSUES: None.
 
+=== Task 008 | Phase: spec | Status: complete | 2026-04-04 ===
+CHANGES: Wrote tests/008_test.sh with 46 assertions covering: required file existence (11 files), ProjectHeader (name/stage/status/progress/hours/deadline/description), page.tsx uses getProject + renders ProjectHeader, TaskListView (getTasks, status/progress/deadline/hours columns, sorting, filtering, navigation via router/Link), TaskHoverPreview (title/status/progress/due_date, hover/tooltip behavior), MilestoneManager (getMilestones, create, edit, sequential/parallel toggle, task assignment), ProjectLog (RichTextEditor, content prop, onChange save), ProjectUpdates (UpdatesList, Add Update action, timestamps), ProjectActivity (activity entries, filtered by project), ProjectSettings (status/customization content), TypeScript compilation.
+ISSUES: None.
+NEXT: implement.
+
+=== Task 014 | Phase: spec | Status: complete | 2026-04-04 ===
+CHANGES: Wrote tests/014_test.sh with 54 assertions covering: required file existence (10 files), scoring lib (computePriority export, impact/urgency/effort formula, defaults for missing fields, urgency-to-factor helper), planner page (QuickView + DetailView rendered, view toggle), QuickView (client component, PriorityList, items prop), DetailView (client component, WeightSliders/ScoringBreakdown/DeadlineTimeline/BlockedItems), PriorityList (color-coded tiers high/medium/low, clickable links, title/urgency/effort shown, sorted by score), ScoringBreakdown (impact/urgency/effort factors, computed score), WeightSliders (client component, 3 sliders, input range, localStorage read+write, onChange callback), DeadlineTimeline (due_date/target_date shown, chronological sort), BlockedItems (blocked tasks, blocking task link), TypeScript compilation.
+ISSUES: None.
+NEXT: implement.
+
+=== Task 013 | Phase: spec | Status: complete | 2026-04-04 ===
+CHANGES: Wrote tests/013_test.sh with 43 assertions covering: required file existence (8 files), search page imports all 4 components, GlobalSearch (use client, input, debounce via setTimeout/debounce, queries ideas/projects/tasks), SearchResults (use client, clickable links, type grouping/badges, links to /ideas /projects /tasks, pagination), QueryBuilder (use client, AND/OR logic, add condition, uses ConditionRow, operators including equals/contains/greater/less/empty), ConditionRow (field/operator/value inputs, remove action), SavedFilters (use client, localStorage, save/load/delete actions), search.ts lib (exports search function, multi-table queries, ilike/filter building, filter builder export), TypeScript compilation for shared + web.
+ISSUES: None.
+NEXT: implement.
+
+=== Task 015 | Phase: spec | Status: complete | 2026-04-04 ===
+CHANGES: Wrote tests/015_test.sh with 38 assertions covering: required file existence (6 files), Anthropic SDK usage (no direct HTTP), tool use/function calling (tools array, create project/task tools), system prompt (exports a string, under 2000 tokens, mentions project/task/uncertainty), ProcessButton (client component, Process label, loading state, calls API, warns on already-processed), API route (POST export, calls processor, returns summary, error handling), processor logic (exports function, returns summary, updates idea status to processed, logs activity with ai_processor actor), activity log actor (ai_processor in codebase), ProcessButton wired to ideas UI, TypeScript compilation.
+ISSUES: None.
+NEXT: implement.
+
 === Task 012 | Phase: spec | Status: complete | 2026-04-04 ===
 CHANGES: Wrote tests/012_test.sh with 37 assertions covering: required file existence (7 files), activity-logger utility (logActivity export, params, calls createActivityLogEntry, no-read guard), activity-log query (global feed with actor/object_type/pagination filters), ActivityFeed (renders ActivityEntry + ActivityFilters, pagination), ActivityEntry (timestamp, actor badge, object link, DiffViewer), ActivityFilters (actor/object_type/action/date filters), DiffViewer (before/after, expandable, diff prop), /activity page, per-object log on project/task detail, TypeScript compilation.
 ISSUES: None.
