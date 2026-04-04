@@ -19,8 +19,19 @@ import type {
 } from "@task-tree/shared";
 import QuickView from "../../components/planner/QuickView";
 import DetailView from "../../components/planner/DetailView";
+import ReplanButton from "../../components/planner/ReplanButton";
+import AISuggestionCard from "../../components/planner/AISuggestionCard";
+import PlanningSummary from "../../components/planner/PlanningSummary";
 
 type ViewMode = "quick" | "detail";
+
+interface Suggestion {
+  type: string;
+  title: string;
+  description: string;
+  targetId?: string;
+  impact: "high" | "medium" | "low";
+}
 
 function PlannerContent() {
   const [viewMode, setViewMode] = useState<ViewMode>("quick");
@@ -31,7 +42,11 @@ function PlannerContent() {
     Record<string, TaskDependency[]>
   >({});
   const [loading, setLoading] = useState(true);
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [planningSummary, setPlanningSummary] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
 
+  // Trigger prioritizer on page load
   useEffect(() => {
     async function load() {
       try {
@@ -50,6 +65,13 @@ function PlannerContent() {
           }),
         );
         setDependencies(depsMap);
+
+        // Trigger prioritizer on load
+        try {
+          await fetch("/api/ai/prioritize", { method: "POST" });
+        } catch {
+          // Prioritizer is best-effort on load
+        }
       } catch (err) {
         console.error("Failed to load planner data:", err);
       } finally {
@@ -62,6 +84,52 @@ function PlannerContent() {
   const handleWeightsChange = useCallback((w: ScoringWeights) => {
     setWeights(w);
   }, []);
+
+  async function handleReplan() {
+    setAiLoading(true);
+    try {
+      const [prioritizeRes, planRes] = await Promise.all([
+        fetch("/api/ai/prioritize", { method: "POST" }),
+        fetch("/api/ai/plan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({}),
+        }),
+      ]);
+
+      if (planRes.ok) {
+        const planData = await planRes.json();
+        setSuggestions(planData.suggestions || []);
+        setPlanningSummary(planData.summary || "");
+      }
+
+      if (prioritizeRes.ok) {
+        // Refresh data after prioritization
+        const [fetchedTasks, fetchedProjects] = await Promise.all([
+          getTasks(),
+          getProjects(),
+        ]);
+        setTasks(fetchedTasks);
+        setProjects(fetchedProjects);
+      }
+    } catch (err) {
+      console.error("Re-plan failed:", err);
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
+  function handleAcceptSuggestion(suggestion: Suggestion) {
+    setSuggestions((prev) =>
+      prev.filter((s) => s.title !== suggestion.title),
+    );
+  }
+
+  function handleDismissSuggestion(suggestion: Suggestion) {
+    setSuggestions((prev) =>
+      prev.filter((s) => s.title !== suggestion.title),
+    );
+  }
 
   const activeTasks = tasks.filter(
     (t) => t.status !== "archived" && t.status !== "complete",
@@ -116,29 +184,56 @@ function PlannerContent() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Planner</h1>
-        <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
-          <button
-            onClick={() => setViewMode("quick")}
-            className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
-              viewMode === "quick"
-                ? "bg-white shadow text-gray-900"
-                : "text-gray-600 hover:text-gray-900"
-            }`}
-          >
-            Quick View
-          </button>
-          <button
-            onClick={() => setViewMode("detail")}
-            className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
-              viewMode === "detail"
-                ? "bg-white shadow text-gray-900"
-                : "text-gray-600 hover:text-gray-900"
-            }`}
-          >
-            Detail View
-          </button>
+        <div className="flex items-center gap-3">
+          <ReplanButton onReplan={handleReplan} />
+          <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
+            <button
+              onClick={() => setViewMode("quick")}
+              className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
+                viewMode === "quick"
+                  ? "bg-white shadow text-gray-900"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              Quick View
+            </button>
+            <button
+              onClick={() => setViewMode("detail")}
+              className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
+                viewMode === "detail"
+                  ? "bg-white shadow text-gray-900"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              Detail View
+            </button>
+          </div>
         </div>
       </div>
+
+      {planningSummary && <PlanningSummary summary={planningSummary} />}
+
+      {suggestions.length > 0 && (
+        <div className="space-y-3 my-6">
+          <h3 className="text-sm font-semibold text-gray-700">
+            AI Suggestions
+          </h3>
+          {suggestions.map((suggestion, i) => (
+            <AISuggestionCard
+              key={`${suggestion.title}-${i}`}
+              suggestion={suggestion}
+              onAccept={handleAcceptSuggestion}
+              onDismiss={handleDismissSuggestion}
+            />
+          ))}
+        </div>
+      )}
+
+      {aiLoading && (
+        <p className="text-sm text-indigo-600 mb-4">
+          AI is analyzing your work...
+        </p>
+      )}
 
       {viewMode === "quick" ? (
         <QuickView items={scoredItems} />
