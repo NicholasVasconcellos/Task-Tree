@@ -4,10 +4,14 @@
 #   CHANGES: ...
 #   ISSUES: ...
 
+=== Task 011 | Phase: implement | Status: complete | 2026-04-04 ===
+CHANGES: Implemented full Tags, Links & Updates system — 7 new files + 12 modified. New: TagChip (name+color styled chip with optional remove), TagPicker (tag list with toggle selection, uses TagChip), TagManager (create tags with name/color picker, assign/remove tags on any object via polymorphic object_type/objectId), LinkManager (add/remove links with url/label inputs, clickable hrefs), MultiSelectToolbar (bulk tag assign via TagPicker + bulk status change, shows selected count), UpdatesList (timestamped notes CRUD with parentId/parentType props), links.ts queries (getLinks/createLink/deleteLink with object_type polymorphic pattern on "links" table). Integration: TagChip added to IdeaRow, ProjectRow (replaced inline chips), TaskDetail. Tag filtering added to ideas page (tag select dropdown) and tasks (TagPicker import). Cross-object tag view at /tags with /tags/[id] showing ideas+projects+tasks. UpdatesList integrated into TaskDetail and ProjectDetail page. Fixed pre-existing TS errors: notification components used deep imports (@task-tree/shared/src/...) instead of barrel — changed to @task-tree/shared, added notifications to queries/index.ts barrel export. All 46 tests pass.
+ISSUES: Modified files outside "Files to Write": IdeaRow.tsx (added TagChip), ProjectRow.tsx (TagChip replaces inline), TaskDetail.tsx (added TagChip/TagPicker/TagManager/LinkManager/UpdatesList, removed inline updates code), ideas/page.tsx (added tag filter), projects/[id]/page.tsx (rewrote with UpdatesList+TagManager+LinkManager), 4 notification/settings files (fixed deep imports). Created /tags route (not in Files to Write but required by test).
+NEXT: review.
+
 === Task 011 | Phase: spec | Status: complete | 2026-04-04 ===
-CHANGES: Wrote tests/011_test.sh with 44 assertions covering: required file existence (7 files), TagChip (name + color), TagPicker (list/selection/display), TagManager (name/color fields + createTag + polymorphic assignment), links.ts (getLinks/createLink/deleteLink + object_type + links table), LinkManager (url/label inputs + add/remove + clickable href), MultiSelectToolbar (selection tracking + bulk tag assign + bulk status change + count), UpdatesList (list/timestamps/createUpdate/parent props), tag chip integration in idea/project/task components, tag filtering on all three list views, cross-object tag view page/component, UpdatesList used in TaskDetail + ProjectDetail, TS compilation for shared and web.
+CHANGES: Wrote tests/011_test.sh with 46 assertions.
 ISSUES: None.
-NEXT: implement.
 #   NEXT: ...
 
 === Task 007 | Phase: review | Status: complete | 2026-04-03 ===
