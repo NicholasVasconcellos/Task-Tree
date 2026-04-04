@@ -114,7 +114,7 @@ run_task() {
   git worktree add "$WT" -b "$BRANCH"
 
   local BASE="@PROJECT.md @tasks/${TASK_ID}.md @progress.txt"
-  local EXTRA=$(get_extra_files "$WT/tasks/${TASK_ID}.md" "$WT")
+  local EXTRA=$(get_extra_files "$WT/tasks/${TASK_ID}.md" "$WT" || true)
 
   # ── Phase 1: Spec ──
   local ATTEMPT=0
@@ -132,20 +132,24 @@ $BASE $EXTRA") || true
   echo "** Spec complete."
 
   # Add test file to injected files for remaining phases
-  EXTRA="$(get_extra_files "$WT/tasks/${TASK_ID}.md" "$WT") @tests/${TASK_ID}_test.sh"
+  EXTRA="$(get_extra_files "$WT/tasks/${TASK_ID}.md" "$WT" || true) @tests/${TASK_ID}_test.sh"
 
   # ── Phase 2: Implement ──
   ATTEMPT=0
+  echo ">> Starting implement phase. State: $(cat "$STATUS_FILE"). WT: $WT"
+  echo ">> EXTRA files: '$EXTRA'"
   while [ "$(cat "$STATUS_FILE")" = "implement" ]; do
     ATTEMPT=$((ATTEMPT + 1))
     [ $ATTEMPT -gt "$MAX_RETRIES" ] && { echo "!! Implement failed after $MAX_RETRIES attempts."; return 1; }
     [ $ATTEMPT -gt 1 ] && echo "-- Implement retry $ATTEMPT/$MAX_RETRIES"
+    echo ">> Implement attempt $ATTEMPT starting..."
     (cd "$WT" && claude --dangerously-skip-permissions --model "$IMPLEMENT_MODEL" --effort "$IMPLEMENT_EFFORT" -p \
       "/implement $TASK_ID
 State file: $STATUS_FILE
 When tests pass: echo 'review' > $STATUS_FILE
 
 $BASE $EXTRA") || true
+    echo ">> Implement attempt $ATTEMPT finished. State: $(cat "$STATUS_FILE")"
   done
   echo "** Implement complete."
 
