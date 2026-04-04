@@ -212,7 +212,6 @@ Only include the JSON array in your response.`,
     action: "create",
     object_type: "task",
     object_id: scheduled[0]?.taskId || "batch",
-    object_title: `Scheduled ${scheduled.length} tasks`,
     diff: { scheduled: scheduled.length, skipped: skipped.length },
   });
 
@@ -262,7 +261,6 @@ export async function scheduleTask(
     action: "create",
     object_type: "task",
     object_id: taskId,
-    object_title: (task as Task).title,
   });
 
   return { scheduledStart: slot.start, scheduledEnd: slot.end };

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
-import { getUnreadCount } from "@task-tree/shared/src/queries/notifications";
+import { getUnreadCount } from "@task-tree/shared";
 
 export default function NotificationBadge() {
   const [count, setCount] = useState(0);

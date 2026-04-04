@@ -2,7 +2,7 @@ import * as Notifications from "expo-notifications";
 import * as Device from "expo-device";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
-import { savePushToken } from "@task-tree/shared/src/queries/notifications";
+import { savePushToken } from "@task-tree/shared";
 
 /**
  * Register for push notifications and save the Expo push token to Supabase.

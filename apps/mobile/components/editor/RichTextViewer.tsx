@@ -7,7 +7,7 @@ interface RichTextViewerProps {
 }
 
 /** Render a RichTextNode tree into React Native Text elements. */
-function renderNode(node: RichTextNode, key: number): React.ReactNode {
+function renderNode(node: RichTextNode, key: number): React.JSX.Element | null {
   // Text leaf node
   if (node.type === 'text' && node.text) {
     let style: object = {};
