@@ -1,5 +1,9 @@
 # Progress Log
 
+=== Task 013 | Phase: review | Status: complete | 2026-04-04 ===
+CHANGES: Built Search & Filters page — 8 files. Shared: search.ts (searchAll with ilike across ideas/projects/tasks, FilterCondition/FilterLogic/SavedFilter types, applyFilter builder, executeFilter). Web: GlobalSearch (debounced text input with setTimeout, searches ideas/projects/tasks), SearchResults (unified list with type badges, clickable Links to /ideas /projects /tasks, pagination via Load More), QueryBuilder (AND/OR logic, ConditionRow rendering, operators: equals/contains/greater_than/less_than/is_empty/is_not_empty/between), ConditionRow (field/operator/value selectors + remove button), SavedFilters (localStorage persistence, save/load/delete), search layout (sidebar with Search/Query Builder views), search page (Suspense-wrapped, orchestrates all components). Review: ran Prettier on search.ts (fixed long function signature line). All 46 tests pass.
+ISSUES: None.
+
 === Task 012 | Phase: spec | Status: complete | 2026-04-04 ===
 CHANGES: Wrote tests/012_test.sh with 37 assertions covering: required file existence (7 files), activity-logger utility (logActivity export, params, calls createActivityLogEntry, no-read guard), activity-log query (global feed with actor/object_type/pagination filters), ActivityFeed (renders ActivityEntry + ActivityFilters, pagination), ActivityEntry (timestamp, actor badge, object link, DiffViewer), ActivityFilters (actor/object_type/action/date filters), DiffViewer (before/after, expandable, diff prop), /activity page, per-object log on project/task detail, TypeScript compilation.
 ISSUES: None.
