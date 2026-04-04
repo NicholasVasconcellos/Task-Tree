@@ -3,6 +3,11 @@
 #   === Task NNN | Phase: spec/implement/review | Status: complete/partial | [timestamp] ===
 #   CHANGES: ...
 #   ISSUES: ...
+
+=== Task 011 | Phase: spec | Status: complete | 2026-04-04 ===
+CHANGES: Wrote tests/011_test.sh with 44 assertions covering: required file existence (7 files), TagChip (name + color), TagPicker (list/selection/display), TagManager (name/color fields + createTag + polymorphic assignment), links.ts (getLinks/createLink/deleteLink + object_type + links table), LinkManager (url/label inputs + add/remove + clickable href), MultiSelectToolbar (selection tracking + bulk tag assign + bulk status change + count), UpdatesList (list/timestamps/createUpdate/parent props), tag chip integration in idea/project/task components, tag filtering on all three list views, cross-object tag view page/component, UpdatesList used in TaskDetail + ProjectDetail, TS compilation for shared and web.
+ISSUES: None.
+NEXT: implement.
 #   NEXT: ...
 
 === Task 007 | Phase: review | Status: complete | 2026-04-03 ===
