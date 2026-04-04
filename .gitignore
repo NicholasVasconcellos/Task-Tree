@@ -33,6 +33,7 @@ android/
 
 # Supabase
 .supabase/
+supabase/.temp/
 
 # Build
 dist/
