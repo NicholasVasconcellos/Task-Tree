@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Project } from "@task-tree/shared";
 import type { ProjectStage, ProjectStatus } from "@task-tree/shared";
 import TagChip from "@/components/shared/TagChip";
+import RefineButton from "@/components/ai/RefineButton";
 
 const stageBadgeColors: Record<ProjectStage, string> = {
   idea: "bg-purple-100 text-purple-700",
@@ -91,6 +92,20 @@ export default function ProjectRow({ project, onArchive }: ProjectRowProps) {
           <TagChip key={tag.id} tag={tag} />
         ))}
       </div>
+
+      {/* Refine action */}
+      <span
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
+        <RefineButton
+          objectType="project"
+          objectId={project.id}
+          objectData={project as unknown as Record<string, unknown>}
+        />
+      </span>
 
       {/* Archive action */}
       <button

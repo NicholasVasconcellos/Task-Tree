@@ -17,6 +17,10 @@
       "types": "./dist/ai/archiver.d.ts",
       "default": "./dist/ai/archiver.js"
     },
+    "./ai/refiner": {
+      "types": "./dist/ai/refiner.d.ts",
+      "default": "./dist/ai/refiner.js"
+    },
     "./src/lib/search": {
       "types": "./dist/lib/search.d.ts",
       "default": "./dist/lib/search.js"

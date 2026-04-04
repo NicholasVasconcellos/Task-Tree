@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Idea, Tag } from "@task-tree/shared";
 import { updateIdea, deleteIdea } from "@task-tree/shared";
 import TagChip from "@/components/shared/TagChip";
+import RefineButton from "@/components/ai/RefineButton";
 
 interface IdeaRowProps {
   idea: Idea & { tags?: Pick<Tag, "id" | "name" | "color">[] };
@@ -53,6 +54,12 @@ export default function IdeaRow({ idea, onMutate }: IdeaRowProps) {
         </span>
 
         <div className="flex items-center gap-1">
+          <RefineButton
+            objectType="idea"
+            objectId={idea.id}
+            objectData={idea as unknown as Record<string, unknown>}
+            onRefine={onMutate}
+          />
           <Link
             href={`/ideas/${idea.id}`}
             className="text-xs text-gray-500 hover:text-blue-600"

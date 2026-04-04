@@ -26,6 +26,7 @@ import TagPicker from "@/components/shared/TagPicker";
 import TagManager from "@/components/shared/TagManager";
 import LinkManager from "@/components/shared/LinkManager";
 import UpdatesList from "@/components/shared/UpdatesList";
+import RefineButton from "@/components/ai/RefineButton";
 
 interface TaskDetailProps {
   taskId: string;
@@ -119,6 +120,14 @@ export default function TaskDetail({ taskId }: TaskDetailProps) {
     <div className="p-6 max-w-4xl mx-auto space-y-8">
       {/* Breadcrumb */}
       <TaskBreadcrumb task={task} project={project} parentTasks={parentTasks} />
+
+      {/* Refine */}
+      <RefineButton
+        objectType="task"
+        objectId={task.id}
+        objectData={task as unknown as Record<string, unknown>}
+        onRefine={loadTask}
+      />
 
       {/* Title */}
       <div className="space-y-2">
