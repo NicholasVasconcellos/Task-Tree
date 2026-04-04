@@ -1,23 +1,28 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Project, ProjectStatus, ProjectStage } from "@task-tree/shared";
 import { createProject, getProjects, updateProject } from "@task-tree/shared";
 import type { CreateProjectInput } from "@task-tree/shared";
 import ProjectList from "@/components/projects/ProjectList";
 import CreateProjectModal from "@/components/projects/CreateProjectModal";
-import type { SortField, SortDirection } from "@/components/projects/ProjectFilters";
+import type {
+  SortField,
+  SortDirection,
+} from "@/components/projects/ProjectFilters";
 
 interface ProjectWithTags extends Project {
   tags?: { id: string; name: string; color: string | null }[];
 }
 
-export default function ProjectsPage() {
+function ProjectsPageContent() {
   const searchParams = useSearchParams();
   const [projects, setProjects] = useState<ProjectWithTags[]>([]);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [statusFilter, setStatusFilter] = useState<ProjectStatus | "all">("all");
+  const [statusFilter, setStatusFilter] = useState<ProjectStatus | "all">(
+    "all",
+  );
   const [stageFilter, setStageFilter] = useState<ProjectStage | "all">("all");
   const [tagFilter, setTagFilter] = useState<string | "all">("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -51,33 +56,30 @@ export default function ProjectsPage() {
       });
   }, []);
 
-  const handleCreateProject = useCallback(
-    async (input: CreateProjectInput) => {
-      try {
-        const newProject = await createProject(input);
-        setProjects((prev) => [newProject, ...prev]);
-      } catch {
-        // Supabase may not be configured — add optimistic entry
-        const optimistic: ProjectWithTags = {
-          id: crypto.randomUUID(),
-          name: input.name,
-          description: input.description ?? null,
-          status: input.status ?? "not_started",
-          stage: input.stage ?? "idea",
-          progress: null,
-          expected_hours: null,
-          actual_hours: null,
-          start_date: null,
-          target_date: input.target_date ?? null,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-          tags: [],
-        };
-        setProjects((prev) => [optimistic, ...prev]);
-      }
-    },
-    [],
-  );
+  const handleCreateProject = useCallback(async (input: CreateProjectInput) => {
+    try {
+      const newProject = await createProject(input);
+      setProjects((prev) => [newProject, ...prev]);
+    } catch {
+      // Supabase may not be configured — add optimistic entry
+      const optimistic: ProjectWithTags = {
+        id: crypto.randomUUID(),
+        name: input.name,
+        description: input.description ?? null,
+        status: input.status ?? "not_started",
+        stage: input.stage ?? "idea",
+        progress: null,
+        expected_hours: null,
+        actual_hours: null,
+        start_date: null,
+        target_date: input.target_date ?? null,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        tags: [],
+      };
+      setProjects((prev) => [optimistic, ...prev]);
+    }
+  }, []);
 
   const handleArchive = useCallback(async (id: string) => {
     try {
@@ -86,7 +88,9 @@ export default function ProjectsPage() {
       // Optimistic update
     }
     setProjects((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, status: "archived" as const } : p)),
+      prev.map((p) =>
+        p.id === id ? { ...p, status: "archived" as const } : p,
+      ),
     );
   }, []);
 
@@ -137,5 +141,13 @@ export default function ProjectsPage() {
         onSubmit={handleCreateProject}
       />
     </div>
+  );
+}
+
+export default function ProjectsPage() {
+  return (
+    <Suspense>
+      <ProjectsPageContent />
+    </Suspense>
   );
 }
