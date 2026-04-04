@@ -1,6 +1,6 @@
 "use client";
 
-import type { FilterCondition, FilterOperator } from "@task-tree/shared/src/lib/search";
+import type { FilterCondition, FilterOperator } from "@task-tree/shared";
 
 const OPERATORS: { value: FilterOperator; label: string }[] = [
   { value: "equals", label: "Equals" },

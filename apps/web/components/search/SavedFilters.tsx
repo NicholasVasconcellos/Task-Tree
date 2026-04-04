@@ -5,7 +5,7 @@ import type {
   FilterCondition,
   FilterLogic,
   SavedFilter,
-} from "@task-tree/shared/src/lib/search";
+} from "@task-tree/shared";
 
 const STORAGE_KEY = "task-tree-saved-filters";
 

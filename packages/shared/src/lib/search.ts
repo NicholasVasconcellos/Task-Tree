@@ -93,11 +93,13 @@ type SupabaseQuery = any;
 export function applyFilter(
   conditions: FilterCondition[],
   logic: FilterLogic,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): { table: string; filterFn: (query: SupabaseQuery) => SupabaseQuery }[] {
   const tables = ["ideas", "projects", "tasks"];
 
   return tables.map((table) => ({
     table,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     filterFn: (query: SupabaseQuery) => {
       let q = query;
       for (const condition of conditions) {
@@ -110,6 +112,7 @@ export function applyFilter(
 }
 
 function applyCondition(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   query: SupabaseQuery,
   condition: FilterCondition,
   _logic: FilterLogic,

@@ -10,7 +10,7 @@ import type {
   FilterCondition,
   FilterLogic,
   SearchResponse,
-} from "@task-tree/shared/src/lib/search";
+} from "@task-tree/shared";
 
 function SearchContent() {
   const searchParams = useSearchParams();

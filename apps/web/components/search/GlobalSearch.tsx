@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { searchAll } from "@task-tree/shared/src/lib/search";
-import type { SearchResponse } from "@task-tree/shared/src/lib/search";
+import { searchAll } from "@task-tree/shared";
+import type { SearchResponse } from "@task-tree/shared";
 
 interface GlobalSearchProps {
   onResults: (results: SearchResponse | null) => void;

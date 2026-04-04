@@ -5,8 +5,8 @@ import type {
   FilterCondition,
   FilterLogic,
   SearchResponse,
-} from "@task-tree/shared/src/lib/search";
-import { executeFilter } from "@task-tree/shared/src/lib/search";
+} from "@task-tree/shared";
+import { executeFilter } from "@task-tree/shared";
 import ConditionRow from "./ConditionRow";
 
 interface QueryBuilderProps {
