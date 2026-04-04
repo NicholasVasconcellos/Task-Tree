@@ -1,7 +1,7 @@
 "use client";
 
 import type { Task, TaskDependency } from "@task-tree/shared";
-import type { ScoredItem, ScoringWeights } from "@task-tree/shared/src/lib/scoring";
+import type { ScoredItem, ScoringWeights } from "@task-tree/shared";
 import WeightSliders from "./WeightSliders";
 import ScoringBreakdown from "./ScoringBreakdown";
 import DeadlineTimeline from "./DeadlineTimeline";

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import type { ScoringWeights } from "@task-tree/shared/src/lib/scoring";
-import { DEFAULT_WEIGHTS } from "@task-tree/shared/src/lib/scoring";
+import type { ScoringWeights } from "@task-tree/shared";
+import { DEFAULT_WEIGHTS } from "@task-tree/shared";
 
 const STORAGE_KEY = "planner-weights";
 
@@ -15,7 +15,9 @@ function loadWeights(): ScoringWeights {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) return JSON.parse(stored);
-  } catch {}
+  } catch (_e) {
+    // ignore parse errors, fall back to defaults
+  }
   return DEFAULT_WEIGHTS;
 }
 

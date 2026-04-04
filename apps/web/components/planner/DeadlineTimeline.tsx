@@ -1,6 +1,6 @@
 "use client";
 
-import type { ScoredItem } from "@task-tree/shared/src/lib/scoring";
+import type { ScoredItem } from "@task-tree/shared";
 
 interface DeadlineTimelineProps {
   items: ScoredItem[];

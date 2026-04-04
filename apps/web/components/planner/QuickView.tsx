@@ -1,7 +1,7 @@
 "use client";
 
 import PriorityList from "./PriorityList";
-import type { ScoredItem } from "@task-tree/shared/src/lib/scoring";
+import type { ScoredItem } from "@task-tree/shared";
 
 interface QuickViewProps {
   items: ScoredItem[];

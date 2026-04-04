@@ -1,16 +1,22 @@
 "use client";
 
 import { useState, useEffect, useCallback, Suspense } from "react";
-import { getTasks, getTaskDependencies } from "@task-tree/shared/src/queries/tasks";
-import { getProjects } from "@task-tree/shared/src/queries/projects";
-import type { Task, TaskDependency, Project } from "@task-tree/shared";
 import {
+  getTasks,
+  getTaskDependencies,
+  getProjects,
   computePriority,
   deadlineUrgency,
   urgencyToFactor,
   DEFAULT_WEIGHTS,
-} from "@task-tree/shared/src/lib/scoring";
-import type { ScoredItem, ScoringWeights } from "@task-tree/shared/src/lib/scoring";
+} from "@task-tree/shared";
+import type {
+  Task,
+  TaskDependency,
+  Project,
+  ScoredItem,
+  ScoringWeights,
+} from "@task-tree/shared";
 import QuickView from "../../components/planner/QuickView";
 import DetailView from "../../components/planner/DetailView";
 
@@ -36,9 +42,7 @@ function PlannerContent() {
         setTasks(fetchedTasks);
         setProjects(fetchedProjects);
 
-        const blockedTasks = fetchedTasks.filter(
-          (t) => t.status === "blocked",
-        );
+        const blockedTasks = fetchedTasks.filter((t) => t.status === "blocked");
         const depsMap: Record<string, TaskDependency[]> = {};
         await Promise.all(
           blockedTasks.map(async (t) => {
@@ -68,7 +72,8 @@ function PlannerContent() {
 
   const scoredItems: ScoredItem[] = [
     ...activeTasks.map((t) => {
-      const urg = t.urgency !== "none" ? t.urgency : deadlineUrgency(t.due_date);
+      const urg =
+        t.urgency !== "none" ? t.urgency : deadlineUrgency(t.due_date);
       return {
         id: t.id,
         type: "task" as const,

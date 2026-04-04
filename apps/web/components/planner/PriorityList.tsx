@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { ScoredItem } from "@task-tree/shared/src/lib/scoring";
-import { getPriorityTier } from "@task-tree/shared/src/lib/scoring";
+import type { ScoredItem } from "@task-tree/shared";
+import { getPriorityTier } from "@task-tree/shared";
 
 interface PriorityListProps {
   items: ScoredItem[];
@@ -54,11 +54,11 @@ export default function PriorityList({ items }: PriorityListProps) {
                 <div className="flex items-center gap-3 mt-1 text-xs text-gray-600">
                   <span>Impact: {item.impact_score}</span>
                   <span>Urgency: {item.urgency}</span>
-                  <span>
-                    Effort: {item.expected_hours ?? "—"}h
-                  </span>
+                  <span>Effort: {item.expected_hours ?? "—"}h</span>
                   {item.due_date && (
-                    <span>Due: {new Date(item.due_date).toLocaleDateString()}</span>
+                    <span>
+                      Due: {new Date(item.due_date).toLocaleDateString()}
+                    </span>
                   )}
                 </div>
               </div>
