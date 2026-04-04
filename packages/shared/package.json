@@ -32,6 +32,14 @@
     "./ai/planner": {
       "types": "./dist/ai/planner.d.ts",
       "default": "./dist/ai/planner.js"
+    },
+    "./ai/scheduler": {
+      "types": "./dist/ai/scheduler.d.ts",
+      "default": "./dist/ai/scheduler.js"
+    },
+    "./src/integrations/google-calendar": {
+      "types": "./dist/integrations/google-calendar.d.ts",
+      "default": "./dist/integrations/google-calendar.js"
     }
   },
   "scripts": {

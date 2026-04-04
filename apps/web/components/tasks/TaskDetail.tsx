@@ -27,6 +27,7 @@ import TagManager from "@/components/shared/TagManager";
 import LinkManager from "@/components/shared/LinkManager";
 import UpdatesList from "@/components/shared/UpdatesList";
 import RefineButton from "@/components/ai/RefineButton";
+import ScheduleButton from "./ScheduleButton";
 
 interface TaskDetailProps {
   taskId: string;
@@ -128,6 +129,9 @@ export default function TaskDetail({ taskId }: TaskDetailProps) {
         objectData={task as unknown as Record<string, unknown>}
         onRefine={loadTask}
       />
+
+      {/* Schedule */}
+      <ScheduleButton taskId={task.id} scheduledAt={task.start_date} />
 
       {/* Title */}
       <div className="space-y-2">

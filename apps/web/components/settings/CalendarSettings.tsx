@@ -1,0 +1,168 @@
+"use client";
+
+import { useState, useEffect } from "react";
+
+interface CalendarSettingsState {
+  connected: boolean;
+  calendarId: string;
+  workingHoursStart: number;
+  workingHoursEnd: number;
+  autoSchedule: boolean;
+}
+
+const STORAGE_KEY = "calendar-settings";
+
+function loadSettings(): CalendarSettingsState {
+  if (typeof window === "undefined") {
+    return {
+      connected: false,
+      calendarId: "primary",
+      workingHoursStart: 9,
+      workingHoursEnd: 17,
+      autoSchedule: false,
+    };
+  }
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) {
+    return JSON.parse(stored);
+  }
+  return {
+    connected: false,
+    calendarId: "primary",
+    workingHoursStart: 9,
+    workingHoursEnd: 17,
+    autoSchedule: false,
+  };
+}
+
+export default function CalendarSettings() {
+  const [settings, setSettings] = useState<CalendarSettingsState>(loadSettings);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+  }, [settings]);
+
+  function handleConnect() {
+    // Redirect to Google OAuth flow
+    window.location.href = "/api/integrations/google/callback?action=connect";
+  }
+
+  function handleDisconnect() {
+    setSettings((prev) => ({ ...prev, connected: false }));
+    fetch("/api/integrations/google/calendar?action=disconnect", {
+      method: "GET",
+    });
+  }
+
+  function updateSetting<K extends keyof CalendarSettingsState>(
+    key: K,
+    value: CalendarSettingsState[K],
+  ) {
+    setSettings((prev) => ({ ...prev, [key]: value }));
+  }
+
+  return (
+    <div className="space-y-6">
+      <h2 className="text-lg font-semibold">Google Calendar Integration</h2>
+
+      {/* Connect / Disconnect */}
+      <div className="rounded border p-4">
+        <h3 className="font-medium">Google Account</h3>
+        {settings.connected ? (
+          <div className="mt-2 flex items-center gap-3">
+            <span className="text-sm text-green-600">Connected</span>
+            <button
+              onClick={handleDisconnect}
+              className="rounded bg-red-100 px-3 py-1 text-sm text-red-700 hover:bg-red-200"
+            >
+              Disconnect
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={handleConnect}
+            className="mt-2 rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
+          >
+            Connect Google Account
+          </button>
+        )}
+      </div>
+
+      {/* Calendar Selection */}
+      <div className="rounded border p-4">
+        <h3 className="font-medium">Calendar Selection</h3>
+        <p className="text-sm text-gray-500">
+          Select which calendar to use for scheduling
+        </p>
+        <select
+          value={settings.calendarId}
+          onChange={(e) => updateSetting("calendarId", e.target.value)}
+          className="mt-2 rounded border px-3 py-1"
+        >
+          <option value="primary">Primary Calendar</option>
+          <option value="work">Work Calendar</option>
+        </select>
+      </div>
+
+      {/* Working Hours */}
+      <div className="rounded border p-4">
+        <h3 className="font-medium">Working Hours</h3>
+        <p className="text-sm text-gray-500">
+          Schedule tasks only during these hours
+        </p>
+        <div className="mt-2 flex items-center gap-2">
+          <label className="text-sm">From</label>
+          <select
+            value={settings.workingHoursStart}
+            onChange={(e) =>
+              updateSetting("workingHoursStart", Number(e.target.value))
+            }
+            className="rounded border px-2 py-1"
+          >
+            {Array.from({ length: 24 }, (_, i) => (
+              <option key={i} value={i}>
+                {i.toString().padStart(2, "0")}:00
+              </option>
+            ))}
+          </select>
+          <label className="text-sm">to</label>
+          <select
+            value={settings.workingHoursEnd}
+            onChange={(e) =>
+              updateSetting("workingHoursEnd", Number(e.target.value))
+            }
+            className="rounded border px-2 py-1"
+          >
+            {Array.from({ length: 24 }, (_, i) => (
+              <option key={i} value={i}>
+                {i.toString().padStart(2, "0")}:00
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Auto-Schedule Toggle */}
+      <div className="rounded border p-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-medium">Auto-Schedule</h3>
+            <p className="text-sm text-gray-500">
+              Automatically schedule high-priority tasks on your calendar
+            </p>
+          </div>
+          <label className="relative inline-flex cursor-pointer items-center">
+            <input
+              type="checkbox"
+              checked={settings.autoSchedule}
+              onChange={(e) => updateSetting("autoSchedule", e.target.checked)}
+              className="peer sr-only"
+            />
+            <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-focus:outline-none"></div>
+          </label>
+        </div>
+      </div>
+    </div>
+  );
+}
