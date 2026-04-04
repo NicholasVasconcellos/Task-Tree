@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TopNav from "@/components/layout/TopNav";
 import Sidebar from "@/components/layout/Sidebar";
+import CaptureButton from "@/components/ideas/CaptureButton";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function RootLayout({
           <Sidebar />
           <main className="flex-1 overflow-y-auto p-6">{children}</main>
         </div>
+        <CaptureButton />
       </body>
     </html>
   );
