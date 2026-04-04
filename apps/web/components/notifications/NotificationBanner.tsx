@@ -42,9 +42,7 @@ export default function NotificationBanner({
             {notification.title}
           </p>
           {notification.message && (
-            <p className="text-sm text-gray-500 mt-1">
-              {notification.message}
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{notification.message}</p>
           )}
         </div>
         <button

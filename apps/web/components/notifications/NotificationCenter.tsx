@@ -72,9 +72,7 @@ export default function NotificationCenter() {
 
       <div className="divide-y">
         {notifications.length === 0 ? (
-          <div className="p-4 text-gray-500 text-center">
-            No notifications
-          </div>
+          <div className="p-4 text-gray-500 text-center">No notifications</div>
         ) : (
           notifications.map((notification) => (
             <div

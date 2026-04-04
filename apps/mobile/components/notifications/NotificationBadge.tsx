@@ -27,9 +27,7 @@ export default function NotificationBadge() {
 
   return (
     <View style={styles.badge}>
-      <Text style={styles.badgeText}>
-        {count > 99 ? "99+" : count}
-      </Text>
+      <Text style={styles.badgeText}>{count > 99 ? "99+" : count}</Text>
     </View>
   );
 }

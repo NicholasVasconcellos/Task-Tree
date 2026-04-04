@@ -88,9 +88,7 @@ export default function NotificationSettings() {
       </div>
 
       <div>
-        <p className="text-sm font-medium mb-2">
-          Deadline warning days
-        </p>
+        <p className="text-sm font-medium mb-2">Deadline warning days</p>
         <div className="flex gap-4">
           {DEADLINE_DAY_OPTIONS.map((day) => (
             <label key={day} className="flex items-center gap-2">
@@ -99,15 +97,15 @@ export default function NotificationSettings() {
                 checked={deadlineDays.includes(day)}
                 onChange={() => toggleDeadlineDay(day)}
               />
-              <span>{day} day{day !== 1 ? "s" : ""}</span>
+              <span>
+                {day} day{day !== 1 ? "s" : ""}
+              </span>
             </label>
           ))}
         </div>
       </div>
 
-      {saving && (
-        <p className="text-sm text-gray-500">Saving...</p>
-      )}
+      {saving && <p className="text-sm text-gray-500">Saving...</p>}
     </div>
   );
 }

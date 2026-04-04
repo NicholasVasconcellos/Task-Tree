@@ -65,14 +65,10 @@ export default function NotificationCenter() {
       onPress={() => handlePress(item)}
     >
       <View style={styles.itemContent}>
-        <Text
-          style={[styles.title, !item.is_read && styles.unreadText]}
-        >
+        <Text style={[styles.title, !item.is_read && styles.unreadText]}>
           {item.title}
         </Text>
-        {item.message && (
-          <Text style={styles.message}>{item.message}</Text>
-        )}
+        {item.message && <Text style={styles.message}>{item.message}</Text>}
         <Text style={styles.time}>
           {new Date(item.created_at).toLocaleString()}
         </Text>

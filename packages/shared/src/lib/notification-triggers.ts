@@ -56,8 +56,7 @@ export function checkDeadlineTrigger(
     (deadlineTime - nowTime) / (1000 * 60 * 60 * 24),
   );
 
-  const warningDays =
-    settings?.deadline_days ?? DEFAULT_DEADLINE_DAYS;
+  const warningDays = settings?.deadline_days ?? DEFAULT_DEADLINE_DAYS;
 
   // Check if deadline falls on any of the configured warning days (1, 3, 7)
   if (daysUntilDeadline > 0 && warningDays.includes(daysUntilDeadline)) {
