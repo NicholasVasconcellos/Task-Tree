@@ -5,6 +5,11 @@
 #   ISSUES: ...
 #   NEXT: ...
 
+=== Task 007 | Phase: spec | Status: complete | 2026-04-03 ===
+CHANGES: Wrote tests/007_test.sh with 34 assertions covering: required file existence (7 files), AC1 row fields (name/title, stage, status, progress, impact, deadline, tags), AC2 create modal (form, name input, shared imports), AC3 filters (status/stage/tag), AC4 sort controls (name, deadline, impact, progress, created_at), AC5 sidebar (all projects, stage views, by tag, archived), AC6 navigation to /projects/[id], AC7 archive action + default view excludes archived, TypeScript compilation.
+ISSUES: None.
+NEXT: implement.
+
 === Task 005 | Phase: spec | Status: complete | 2026-04-03 ===
 CHANGES: Wrote tests/005_test.sh (re-created; prior run committed but file was missing). 24 assertions covering: required file existence (5 files), shared RichTextContent type exported + re-exported from index, web RichTextEditor ('use client', bold/italic/heading/list toolbar, JSON serialization, content prop), web RichTextViewer (read-only/editable:false), mobile RichTextEditor (TextInput/multiline), mobile RichTextViewer, TS compilation for shared + web.
 ISSUES: None.
