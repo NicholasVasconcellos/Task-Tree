@@ -87,15 +87,18 @@ export async function searchAll(
 
 // --- Filter builder ---
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type SupabaseQuery = any;
+
 export function applyFilter(
   conditions: FilterCondition[],
   logic: FilterLogic,
-): { table: string; filterFn: (query: any) => any }[] {
+): { table: string; filterFn: (query: SupabaseQuery) => SupabaseQuery }[] {
   const tables = ["ideas", "projects", "tasks"];
 
   return tables.map((table) => ({
     table,
-    filterFn: (query: any) => {
+    filterFn: (query: SupabaseQuery) => {
       let q = query;
       for (const condition of conditions) {
         if (condition.objectType && condition.objectType !== table) continue;
@@ -107,7 +110,7 @@ export function applyFilter(
 }
 
 function applyCondition(
-  query: any,
+  query: SupabaseQuery,
   condition: FilterCondition,
   _logic: FilterLogic,
 ) {

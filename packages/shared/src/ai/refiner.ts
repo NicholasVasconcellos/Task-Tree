@@ -64,7 +64,7 @@ function extractSuggestions(text: string): string[] | null {
   const suggestions: string[] = [];
 
   for (const line of lines) {
-    const match = line.match(/^\s*(?:\d+[\.\)]\s*|[-•]\s+)\*?\*?(.+?)\*?\*?\s*$/);
+    const match = line.match(/^\s*(?:\d+[.)]\s*|[-•]\s+)\*?\*?(.+?)\*?\*?\s*$/);
     if (match && match[1].length > 2 && match[1].length < 200) {
       suggestions.push(match[1].trim());
     }
@@ -74,7 +74,7 @@ function extractSuggestions(text: string): string[] | null {
 }
 
 export async function refine(input: RefineInput): Promise<RefineResult> {
-  const { object_type, objectId, objectData, messages, exchangeCount } = input;
+  const { object_type, objectData, messages, exchangeCount } = input;
 
   if (exchangeCount >= MAX_EXCHANGES) {
     return {

@@ -61,7 +61,7 @@ assert "returns JSON response"              "grep -q 'NextResponse.json\|Respons
 # ── RefineButton.tsx ───────────────────────────────────────────────────────────
 echo ""
 echo "--- RefineButton component ---"
-assert "use client directive"               "grep -q \"'use client'\" '$ROOT/apps/web/components/ai/RefineButton.tsx'"
+assert "use client directive"               "grep -q 'use client' '$ROOT/apps/web/components/ai/RefineButton.tsx'"
 assert "has Refine label"                   "grep -q 'Refine' '$ROOT/apps/web/components/ai/RefineButton.tsx'"
 assert "has loading state"                  "grep -qE 'loading|isLoading|Loading' '$ROOT/apps/web/components/ai/RefineButton.tsx'"
 assert "calls /api/ai/refine endpoint"      "grep -q '/api/ai/refine' '$ROOT/apps/web/components/ai/RefineButton.tsx'"
@@ -71,7 +71,7 @@ assert "opens or shows interview panel"     "grep -qE 'InterviewPanel|interview|
 # ── InterviewPanel.tsx ─────────────────────────────────────────────────────────
 echo ""
 echo "--- InterviewPanel component ---"
-assert "use client directive"               "grep -q \"'use client'\" '$ROOT/apps/web/components/ai/InterviewPanel.tsx'"
+assert "use client directive"               "grep -q 'use client' '$ROOT/apps/web/components/ai/InterviewPanel.tsx'"
 assert "renders conversation messages"      "grep -qE 'messages|conversation|history' '$ROOT/apps/web/components/ai/InterviewPanel.tsx'"
 assert "has freeform text input"            "grep -qE '<input|<textarea|TextInput' '$ROOT/apps/web/components/ai/InterviewPanel.tsx'"
 assert "has suggested answer options"       "grep -qE 'suggested|options|choices|suggestions' '$ROOT/apps/web/components/ai/InterviewPanel.tsx'"
@@ -82,7 +82,7 @@ assert "sends messages to API"              "grep -q '/api/ai/refine' '$ROOT/app
 # ── SuggestedChanges.tsx ───────────────────────────────────────────────────────
 echo ""
 echo "--- SuggestedChanges component ---"
-assert "use client directive"               "grep -q \"'use client'\" '$ROOT/apps/web/components/ai/SuggestedChanges.tsx'"
+assert "use client directive"               "grep -q 'use client' '$ROOT/apps/web/components/ai/SuggestedChanges.tsx'"
 assert "has Apply Changes button"           "grep -qE 'Apply Changes|Apply|applyChanges' '$ROOT/apps/web/components/ai/SuggestedChanges.tsx'"
 assert "shows field diff (before/after)"    "grep -qE 'before|after|diff|change|from|to' '$ROOT/apps/web/components/ai/SuggestedChanges.tsx'"
 assert "accepts changes/suggestions prop"   "grep -qE 'changes|suggestions|fields' '$ROOT/apps/web/components/ai/SuggestedChanges.tsx'"

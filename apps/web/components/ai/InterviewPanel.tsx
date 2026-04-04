@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { useState, useRef, useEffect } from "react";
 import SuggestedChanges from "./SuggestedChanges";
@@ -49,7 +49,6 @@ export default function InterviewPanel({
   // Start the conversation automatically
   useEffect(() => {
     sendMessage(`Please help me refine this ${objectType}.`);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const sendMessage = async (text: string) => {
@@ -130,9 +129,7 @@ export default function InterviewPanel({
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
         <div>
-          <h3 className="text-sm font-semibold">
-            Refine {objectType}
-          </h3>
+          <h3 className="text-sm font-semibold">Refine {objectType}</h3>
           <span className="text-xs text-gray-500">
             Exchange {exchangeCount}/{MAX_EXCHANGES}
           </span>
@@ -222,7 +219,9 @@ export default function InterviewPanel({
         />
         <button
           type="submit"
-          disabled={isLoading || !input.trim() || exchangeCount >= MAX_EXCHANGES}
+          disabled={
+            isLoading || !input.trim() || exchangeCount >= MAX_EXCHANGES
+          }
           className="px-4 py-2 text-sm font-medium rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 self-end"
         >
           Send
