@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import {
   getNotificationSettings,
   upsertNotificationSettings,
-} from "@task-tree/shared/src/queries/notifications";
+} from "@task-tree/shared";
 
 const DEADLINE_DAY_OPTIONS = [1, 3, 7];
 

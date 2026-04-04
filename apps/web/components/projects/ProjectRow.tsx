@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Project } from "@task-tree/shared";
 import type { ProjectStage, ProjectStatus } from "@task-tree/shared";
+import TagChip from "@/components/shared/TagChip";
 
 const stageBadgeColors: Record<ProjectStage, string> = {
   idea: "bg-purple-100 text-purple-700",
@@ -21,13 +22,17 @@ const statusColors: Record<ProjectStatus, string> = {
 };
 
 interface ProjectRowProps {
-  project: Project & { tags?: { id: string; name: string; color: string | null }[] };
+  project: Project & {
+    tags?: { id: string; name: string; color: string | null }[];
+  };
   onArchive: (id: string) => void;
 }
 
 export default function ProjectRow({ project, onArchive }: ProjectRowProps) {
   const progress = project.progress ?? 0;
-  const impact = (project as Project & { impact_score?: number | null }).impact_score ?? null;
+  const impact =
+    (project as Project & { impact_score?: number | null }).impact_score ??
+    null;
   const deadline = project.target_date;
 
   return (
@@ -51,7 +56,9 @@ export default function ProjectRow({ project, onArchive }: ProjectRowProps) {
 
       {/* Status indicator */}
       <span className="flex items-center gap-1.5 text-xs text-gray-600">
-        <span className={`inline-block h-2 w-2 rounded-full ${statusColors[project.status]}`} />
+        <span
+          className={`inline-block h-2 w-2 rounded-full ${statusColors[project.status]}`}
+        />
         {project.status.replace("_", " ")}
       </span>
 
@@ -81,16 +88,7 @@ export default function ProjectRow({ project, onArchive }: ProjectRowProps) {
       {/* Tag chips */}
       <div className="flex gap-1">
         {(project.tags ?? []).map((tag) => (
-          <span
-            key={tag.id}
-            className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-            style={{
-              backgroundColor: tag.color ? `${tag.color}20` : "#e5e7eb",
-              color: tag.color ?? "#6b7280",
-            }}
-          >
-            {tag.name}
-          </span>
+          <TagChip key={tag.id} tag={tag} />
         ))}
       </div>
 
@@ -104,8 +102,18 @@ export default function ProjectRow({ project, onArchive }: ProjectRowProps) {
         className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
         title="Archive project"
       >
-        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+        <svg
+          className="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+          />
         </svg>
       </button>
     </Link>

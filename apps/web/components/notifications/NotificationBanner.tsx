@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Notification } from "@task-tree/shared/src/types/notification";
+import type { Notification } from "@task-tree/shared";
 
 interface NotificationBannerProps {
   notification?: Notification | null;
