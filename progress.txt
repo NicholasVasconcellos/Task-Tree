@@ -17,5 +17,9 @@ ISSUES: Required npm install + shared package build (tsc --build) for web app to
 === Task 003 | Phase: review | Status: complete | 2026-04-03 ===
 CHANGES: Built web app shell — installed Tailwind CSS v3 with PostCSS/autoprefixer, created TopNav (settings icon left, nav links center, grid button right, active state highlighting), Sidebar (responsive, hidden on mobile via md:block), GridModal (overlay with links to all pages), root layout integrating TopNav+Sidebar+children, root page redirecting to /projects, page stubs for /projects /ideas /planner /activity /search /settings, projects layout wrapper, globals.css with Tailwind directives and CSS custom properties. PostCSS config needed CommonJS (module.exports) not ESM for Next.js 14 compat. Fixed Prettier line-length in planner/page.tsx. All 63 tests pass (31 regression + 32 task).
 ISSUES: Regression was failing due to missing node_modules (npm install required before running). Not a code issue.
+
+=== Task 004 | Phase: implement | Status: complete | 2026-04-03 ===
+CHANGES: Built mobile app shell — root Stack layout routing to (tabs) group and settings screen, Tabs layout with 5 tabs (Projects/Ideas/Planner/Activity/Search) using Ionicons, GridModal (modal overlay with grid of page links including Settings), ThreeDotMenu (three-dot icon triggering Alert action sheet), screen stubs for all 5 tabs + settings, react-native-gesture-handler installed for swipe support. Modified app/index.tsx (not in Files to Write) to redirect to /projects so tabs display on launch. All 35 tests pass.
+ISSUES: Modified app/index.tsx outside of Files to Write — needed redirect from / to /projects for correct initial routing.
 NEXT: done.
 
