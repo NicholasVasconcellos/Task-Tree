@@ -43,11 +43,13 @@ export async function exchangeCodeForTokens(code: string): Promise<{
     }),
   });
 
-  if (!response.ok) {
-    throw new Error(`Token exchange failed: ${response.statusText}`);
-  }
-
   const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      `Token exchange failed: ${data.error || response.statusText} - ${data.error_description || ""}`,
+    );
+  }
   return {
     access_token: data.access_token,
     refresh_token: data.refresh_token,
@@ -95,12 +97,15 @@ export async function storeTokens(
   tokens: { access_token: string; refresh_token: string; expires_at: number },
 ): Promise<void> {
   const supabase = getSupabase();
-  await supabase.from("google_calendar_tokens").upsert({
+  const { error } = await supabase.from("google_calendar_tokens").upsert({
     user_id: userId,
     access_token: tokens.access_token,
     refresh_token: tokens.refresh_token,
     expires_at: new Date(tokens.expires_at).toISOString(),
   });
+  if (error) {
+    throw new Error(`Failed to store tokens: ${error.message}`);
+  }
 }
 
 async function getValidAccessToken(userId: string): Promise<string> {
@@ -138,10 +143,15 @@ export interface CalendarEvent {
   id: string;
   summary: string;
   description?: string;
-  start: { dateTime: string; timeZone?: string };
-  end: { dateTime: string; timeZone?: string };
+  // Google returns `dateTime` for timed events and `date` for all-day events
+  start: { dateTime?: string; date?: string; timeZone?: string };
+  end: { dateTime?: string; date?: string; timeZone?: string };
   status?: string;
 }
+
+// Normalize either field to a ms timestamp; all-day `date` parses as UTC midnight
+const eventMs = (t: { dateTime?: string; date?: string }): number =>
+  new Date(t.dateTime ?? t.date ?? 0).getTime();
 
 export async function listEvents(
   userId: string,
@@ -179,8 +189,8 @@ export async function checkAvailability(
   const events = await listEvents(userId, calendarId, startTime, endTime);
 
   const busy = events.filter((e) => {
-    const eStart = new Date(e.start.dateTime).getTime();
-    const eEnd = new Date(e.end.dateTime).getTime();
+    const eStart = eventMs(e.start);
+    const eEnd = eventMs(e.end);
     const reqStart = new Date(startTime).getTime();
     const reqEnd = new Date(endTime).getTime();
     // Overlap check — no double-booking
@@ -327,11 +337,14 @@ export async function handleSyncNotification(
           .update({ start_date: null })
           .eq("id", taskId);
       } else {
-        // Event was moved — update the task's scheduled time
-        await supabase
-          .from("tasks")
-          .update({ start_date: event.start.dateTime })
-          .eq("id", taskId);
+        // tasks.start_date is a DATE column — strip time portion from ISO datetime, or use `date` directly for all-day events
+        const startDate = event.start.date ?? event.start.dateTime?.slice(0, 10);
+        if (startDate) {
+          await supabase
+            .from("tasks")
+            .update({ start_date: startDate })
+            .eq("id", taskId);
+        }
       }
     }
   }
@@ -396,8 +409,8 @@ export async function findNextAvailableSlot(
       const slotEnd = new Date(cursor.getTime() + durationMs);
 
       const hasConflict = events.some((e) => {
-        const eStart = new Date(e.start.dateTime).getTime();
-        const eEnd = new Date(e.end.dateTime).getTime();
+        const eStart = eventMs(e.start);
+        const eEnd = eventMs(e.end);
         return eStart < slotEnd.getTime() && eEnd > slotStart.getTime();
       });
 
