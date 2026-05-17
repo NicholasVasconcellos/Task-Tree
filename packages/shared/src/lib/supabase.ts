@@ -1,4 +1,8 @@
-import { createClient, SupabaseClient, PostgrestError } from "@supabase/supabase-js";
+import {
+  createClient,
+  SupabaseClient,
+  PostgrestError,
+} from "@supabase/supabase-js";
 
 let _supabase: SupabaseClient | null = null;
 
@@ -15,13 +19,11 @@ export class SupabaseQueryError extends Error {
   code?: string;
   details?: string;
   hint?: string;
-  status?: number;
 
-  constructor(context: string, source: PostgrestError | { message?: string; code?: string; details?: string; hint?: string; status?: number }) {
+  constructor(context: string, source: PostgrestError) {
     const parts = [
       source.message,
       source.code ? `code=${source.code}` : null,
-      "status" in source && source.status != null ? `status=${source.status}` : null,
       source.details ? `details=${source.details}` : null,
       source.hint ? `hint=${source.hint}` : null,
     ].filter(Boolean);
@@ -30,10 +32,49 @@ export class SupabaseQueryError extends Error {
     this.code = source.code;
     this.details = source.details;
     this.hint = source.hint;
-    if ("status" in source) this.status = source.status;
   }
 }
 
-export function throwOnError(error: PostgrestError | null, context: string): void {
-  if (error) throw new SupabaseQueryError(context, error);
+// Extract "METHOD table" from the builder's underlying request — single source of truth.
+function deriveContext(builder: unknown): string {
+  const b = builder as { url?: URL; method?: string };
+  if (b?.url && b?.method) {
+    const table = b.url.pathname.split("/").filter(Boolean).pop() ?? "?";
+    return `${b.method} ${table}`;
+  }
+  return "supabase";
+}
+
+// Standard select/insert/update/delete: throws on error, returns data.
+export async function query<T>(
+  builder: PromiseLike<{ data: T | null; error: PostgrestError | null }>,
+): Promise<T> {
+  const { data, error } = await builder;
+  if (error) throw new SupabaseQueryError(deriveContext(builder), error);
+  return data as T;
+}
+
+// Head-only count queries: throws on error, returns count (0 if null).
+export async function queryCount(
+  builder: PromiseLike<{
+    count: number | null;
+    error: PostgrestError | null;
+  }>,
+): Promise<number> {
+  const { count, error } = await builder;
+  if (error) throw new SupabaseQueryError(deriveContext(builder), error);
+  return count ?? 0;
+}
+
+// Paged select with exact count: throws on error, returns both.
+export async function queryPaged<T>(
+  builder: PromiseLike<{
+    data: T | null;
+    count: number | null;
+    error: PostgrestError | null;
+  }>,
+): Promise<{ data: T; count: number }> {
+  const { data, count, error } = await builder;
+  if (error) throw new SupabaseQueryError(deriveContext(builder), error);
+  return { data: data as T, count: count ?? 0 };
 }

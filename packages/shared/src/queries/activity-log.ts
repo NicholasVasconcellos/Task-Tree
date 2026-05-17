@@ -1,15 +1,15 @@
-import { getSupabase } from "../lib/supabase";
+import { getSupabase, query, queryPaged } from "../lib/supabase";
 import type { ActivityLogEntry, ActorType, ObjectType } from "../types";
 
 export async function getActivityLog(objectId: string, objectType: ObjectType) {
-  const { data, error } = await getSupabase()
-    .from("activity_log")
-    .select("*")
-    .eq("object_id", objectId)
-    .eq("object_type", objectType)
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return data as ActivityLogEntry[];
+  return query<ActivityLogEntry[]>(
+    getSupabase()
+      .from("activity_log")
+      .select("*")
+      .eq("object_id", objectId)
+      .eq("object_type", objectType)
+      .order("created_at", { ascending: false }),
+  );
 }
 
 export interface ActivityFeedFilters {
@@ -25,32 +25,19 @@ export async function getActivityFeed(
   limit = 20,
   offset = 0,
 ) {
-  let query = getSupabase()
-    .from("activity_log")
-    .select("*", { count: "exact" });
+  let qb = getSupabase().from("activity_log").select("*", { count: "exact" });
 
-  if (filters.actor) {
-    query = query.eq("actor", filters.actor);
-  }
-  if (filters.object_type) {
-    query = query.eq("object_type", filters.object_type);
-  }
-  if (filters.action) {
-    query = query.eq("action", filters.action);
-  }
-  if (filters.startDate) {
-    query = query.gte("created_at", filters.startDate);
-  }
-  if (filters.endDate) {
-    query = query.lte("created_at", filters.endDate);
-  }
+  if (filters.actor) qb = qb.eq("actor", filters.actor);
+  if (filters.object_type) qb = qb.eq("object_type", filters.object_type);
+  if (filters.action) qb = qb.eq("action", filters.action);
+  if (filters.startDate) qb = qb.gte("created_at", filters.startDate);
+  if (filters.endDate) qb = qb.lte("created_at", filters.endDate);
 
-  const { data, error, count } = await query
-    .order("created_at", { ascending: false })
-    .range(offset, offset + limit - 1);
-
-  if (error) throw error;
-  return { data: data as ActivityLogEntry[], count: count ?? 0 };
+  return queryPaged<ActivityLogEntry[]>(
+    qb
+      .order("created_at", { ascending: false })
+      .range(offset, offset + limit - 1),
+  );
 }
 
 export async function createActivityLogEntry(input: {
@@ -61,11 +48,7 @@ export async function createActivityLogEntry(input: {
   object_type: ObjectType;
   diff?: Record<string, unknown>;
 }) {
-  const { data, error } = await getSupabase()
-    .from("activity_log")
-    .insert(input)
-    .select()
-    .single();
-  if (error) throw error;
-  return data as ActivityLogEntry;
+  return query<ActivityLogEntry>(
+    getSupabase().from("activity_log").insert(input).select().single(),
+  );
 }

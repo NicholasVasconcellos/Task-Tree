@@ -1,15 +1,15 @@
-import { getSupabase } from "../lib/supabase";
+import { getSupabase, query } from "../lib/supabase";
 import type { Link, ObjectType } from "../types";
 
 export async function getLinks(objectId: string, objectType: ObjectType) {
-  const { data, error } = await getSupabase()
-    .from("links")
-    .select("*")
-    .eq("object_id", objectId)
-    .eq("object_type", objectType)
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return data as Link[];
+  return query<Link[]>(
+    getSupabase()
+      .from("links")
+      .select("*")
+      .eq("object_id", objectId)
+      .eq("object_type", objectType)
+      .order("created_at", { ascending: false }),
+  );
 }
 
 export async function createLink(input: {
@@ -18,16 +18,11 @@ export async function createLink(input: {
   object_id: string;
   object_type: ObjectType;
 }) {
-  const { data, error } = await getSupabase()
-    .from("links")
-    .insert(input)
-    .select()
-    .single();
-  if (error) throw error;
-  return data as Link;
+  return query<Link>(
+    getSupabase().from("links").insert(input).select().single(),
+  );
 }
 
 export async function deleteLink(id: string) {
-  const { error } = await getSupabase().from("links").delete().eq("id", id);
-  if (error) throw error;
+  await query(getSupabase().from("links").delete().eq("id", id));
 }

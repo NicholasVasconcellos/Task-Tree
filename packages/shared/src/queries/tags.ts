@@ -1,52 +1,35 @@
-import { getSupabase } from "../lib/supabase";
+import { getSupabase, query } from "../lib/supabase";
 import type { Tag, ObjectTag, ObjectType } from "../types";
 
 export async function getTags() {
-  const { data, error } = await getSupabase()
-    .from("tags")
-    .select("*")
-    .order("name", { ascending: true });
-  if (error) throw error;
-  return data as Tag[];
+  return query<Tag[]>(
+    getSupabase().from("tags").select("*").order("name", { ascending: true }),
+  );
 }
 
 export async function getTag(id: string) {
-  const { data, error } = await getSupabase()
-    .from("tags")
-    .select("*")
-    .eq("id", id)
-    .single();
-  if (error) throw error;
-  return data as Tag;
+  return query<Tag>(
+    getSupabase().from("tags").select("*").eq("id", id).single(),
+  );
 }
 
 export async function createTag(input: { name: string; color?: string }) {
-  const { data, error } = await getSupabase()
-    .from("tags")
-    .insert(input)
-    .select()
-    .single();
-  if (error) throw error;
-  return data as Tag;
+  return query<Tag>(
+    getSupabase().from("tags").insert(input).select().single(),
+  );
 }
 
 export async function updateTag(
   id: string,
   input: { name?: string; color?: string },
 ) {
-  const { data, error } = await getSupabase()
-    .from("tags")
-    .update(input)
-    .eq("id", id)
-    .select()
-    .single();
-  if (error) throw error;
-  return data as Tag;
+  return query<Tag>(
+    getSupabase().from("tags").update(input).eq("id", id).select().single(),
+  );
 }
 
 export async function deleteTag(id: string) {
-  const { error } = await getSupabase().from("tags").delete().eq("id", id);
-  if (error) throw error;
+  await query(getSupabase().from("tags").delete().eq("id", id));
 }
 
 export async function addTagToObject(
@@ -54,13 +37,13 @@ export async function addTagToObject(
   objectId: string,
   objectType: ObjectType,
 ) {
-  const { data, error } = await getSupabase()
-    .from("object_tags")
-    .insert({ tag_id: tagId, object_id: objectId, object_type: objectType })
-    .select()
-    .single();
-  if (error) throw error;
-  return data as ObjectTag;
+  return query<ObjectTag>(
+    getSupabase()
+      .from("object_tags")
+      .insert({ tag_id: tagId, object_id: objectId, object_type: objectType })
+      .select()
+      .single(),
+  );
 }
 
 export async function removeTagFromObject(
@@ -68,24 +51,25 @@ export async function removeTagFromObject(
   objectId: string,
   objectType: ObjectType,
 ) {
-  const { error } = await getSupabase()
-    .from("object_tags")
-    .delete()
-    .eq("tag_id", tagId)
-    .eq("object_id", objectId)
-    .eq("object_type", objectType);
-  if (error) throw error;
+  await query(
+    getSupabase()
+      .from("object_tags")
+      .delete()
+      .eq("tag_id", tagId)
+      .eq("object_id", objectId)
+      .eq("object_type", objectType),
+  );
 }
 
 export async function getTagsForObject(
   objectId: string,
   objectType: ObjectType,
 ) {
-  const { data, error } = await getSupabase()
-    .from("object_tags")
-    .select("*, tags(*)")
-    .eq("object_id", objectId)
-    .eq("object_type", objectType);
-  if (error) throw error;
-  return data;
+  return query(
+    getSupabase()
+      .from("object_tags")
+      .select("*, tags(*)")
+      .eq("object_id", objectId)
+      .eq("object_type", objectType),
+  );
 }
