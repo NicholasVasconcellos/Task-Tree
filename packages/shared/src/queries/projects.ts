@@ -1,4 +1,4 @@
-import { getSupabase } from "../lib/supabase";
+import { getSupabase, throwOnError } from "../lib/supabase";
 import type { Project } from "../types";
 import type { CreateProjectInput, UpdateProjectInput } from "../schemas";
 
@@ -7,7 +7,7 @@ export async function getProjects() {
     .from("projects")
     .select("*")
     .order("created_at", { ascending: false });
-  if (error) throw error;
+  throwOnError(error, "getProjects");
   return data as Project[];
 }
 
@@ -17,7 +17,7 @@ export async function getProject(id: string) {
     .select("*")
     .eq("id", id)
     .single();
-  if (error) throw error;
+  throwOnError(error, `getProject(${id})`);
   return data as Project;
 }
 
@@ -27,7 +27,7 @@ export async function createProject(input: CreateProjectInput) {
     .insert(input)
     .select()
     .single();
-  if (error) throw error;
+  throwOnError(error, "createProject");
   return data as Project;
 }
 
@@ -38,11 +38,11 @@ export async function updateProject(id: string, input: UpdateProjectInput) {
     .eq("id", id)
     .select()
     .single();
-  if (error) throw error;
+  throwOnError(error, `updateProject(${id})`);
   return data as Project;
 }
 
 export async function deleteProject(id: string) {
   const { error } = await getSupabase().from("projects").delete().eq("id", id);
-  if (error) throw error;
+  throwOnError(error, `deleteProject(${id})`);
 }
