@@ -1,4 +1,4 @@
-import { Icons } from './Icons';
+import type { Icons } from './Icons';
 
 // Single source of truth for app nav tabs — used by TopBar and KeyboardNav
 export type NavTab = {

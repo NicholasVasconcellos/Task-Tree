@@ -29,6 +29,7 @@ export function SettingsAnchor() {
   return (
     <div className="pm-settings-anchor" ref={wrapRef}>
       <button
+        type="button"
         className="pm-settings-btn"
         aria-pressed={open}
         aria-label="Settings"

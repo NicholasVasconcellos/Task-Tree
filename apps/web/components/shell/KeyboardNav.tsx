@@ -14,7 +14,7 @@ export function KeyboardNav() {
       if (!/^[1-5]$/.test(e.key)) return; // only ⌘/Ctrl+1-5 — let every other shortcut through
       const idx = Number(e.key) - 1; // '1'→0, '5'→4
       const target = e.target as HTMLElement;
-      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
+      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) return;
       e.preventDefault();
       router.push(NAV_TABS[idx].href);
     }
