@@ -8,6 +8,8 @@ body {
   transition: background-color 200ms ease, color 200ms ease;
   min-height: 100vh;
 }
+/* pm override — matches pm/pm.css cascade from prototype */
+body { font-family: var(--sans); font-size: 14px; color: var(--ink); }
 ::selection { background: var(--selection); color: var(--ink); }
 
 /* Action cluster — stable slot positions across pages.

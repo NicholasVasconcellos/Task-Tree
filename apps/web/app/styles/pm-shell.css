@@ -1,6 +1,4 @@
 /* ----- Generic shell ----- */
-body { font-family: var(--sans); font-size: 14px; color: var(--ink); }
-
 .pm-main {
   max-width: 1320px;
   margin: 0 auto;
