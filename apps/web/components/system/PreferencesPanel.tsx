@@ -2,11 +2,12 @@
 
 // Reading-preferences panel. Faithful port of the Flow prototype panel.
 
+import { type Dispatch, type SetStateAction } from 'react';
 import { THEMES, FONTS, WIDTH_PRESETS, type Prefs } from './constants';
 
 type PreferencesPanelProps = {
   prefs: Prefs;
-  setPrefs: (updater: Prefs | ((p: Prefs) => Prefs)) => void;
+  setPrefs: Dispatch<SetStateAction<Prefs>>;
 };
 
 export function PreferencesPanel({ prefs, setPrefs }: PreferencesPanelProps) {

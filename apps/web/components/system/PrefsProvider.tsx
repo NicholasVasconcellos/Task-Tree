@@ -34,6 +34,8 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
 
   // Apply prefs to <html> and persist whenever they change.
   useEffect(() => {
+    // Skip initial render — ThemeScript already painted the real theme.
+    if (prefs === DEFAULT_PREFS) return;
     const root = document.documentElement;
     const font = FONTS.find((f) => f.id === prefs.font) ?? FONTS[0];
     root.setAttribute('data-theme', prefs.theme);
