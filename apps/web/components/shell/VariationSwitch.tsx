@@ -16,6 +16,7 @@ export function VariationSwitch({ value, onChange, options, label = 'Layout' }: 
       {options.map((o) => (
         <button
           key={o.id}
+          type="button"
           aria-pressed={value === o.id}
           title={o.label}
           onClick={() => onChange(o.id)}
