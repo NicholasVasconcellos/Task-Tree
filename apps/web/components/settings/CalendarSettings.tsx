@@ -1,6 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+
+// Maps OAuth callback error codes to user-facing text
+const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  oauth_denied: "Google account access was denied. Please try again.",
+  oauth_failed: "Couldn't connect your Google account. Please try again.",
+};
 
 interface CalendarSettingsState {
   connected: boolean;
@@ -37,9 +44,31 @@ function loadSettings(): CalendarSettingsState {
 
 export default function CalendarSettings() {
   const [settings, setSettings] = useState<CalendarSettingsState>(loadSettings);
+  const searchParams = useSearchParams();
+  const [notice, setNotice] = useState<{
+    kind: "success" | "error";
+    text: string;
+  } | null>(null);
+
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
   }, [settings]);
+
+  // Surface OAuth callback outcome passed back as redirect params
+  useEffect(() => {
+    const error = searchParams.get("error");
+    if (error) {
+      setNotice({
+        kind: "error",
+        text:
+          OAUTH_ERROR_MESSAGES[error] ??
+          "Something went wrong connecting Google.",
+      });
+    } else if (searchParams.get("connected") === "google") {
+      setNotice({ kind: "success", text: "Google account connected." });
+      setSettings((prev) => ({ ...prev, connected: true }));
+    }
+  }, [searchParams]);
 
   function handleConnect() {
     // Redirect to Google OAuth flow
@@ -63,6 +92,18 @@ export default function CalendarSettings() {
   return (
     <div className="space-y-6">
       <h2 className="text-lg font-semibold">Google Calendar Integration</h2>
+
+      {notice && (
+        <div
+          className={`rounded-md px-3 py-2 text-sm ${
+            notice.kind === "error"
+              ? "bg-red-50 text-red-700"
+              : "bg-green-50 text-green-700"
+          }`}
+        >
+          {notice.text}
+        </div>
+      )}
 
       {/* Connect / Disconnect */}
       <div className="rounded border p-4">

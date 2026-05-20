@@ -42,9 +42,9 @@ export async function GET(request: NextRequest) {
     );
   } catch (err) {
     console.error("Google OAuth callback error:", err);
-    return NextResponse.json(
-      { error: "Failed to complete OAuth flow" },
-      { status: 500 },
+    // Redirect with a stable error code — real detail stays in server logs
+    return NextResponse.redirect(
+      new URL("/settings?error=oauth_failed", request.url),
     );
   }
 }

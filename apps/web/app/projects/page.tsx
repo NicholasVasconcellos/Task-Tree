@@ -20,6 +20,7 @@ function ProjectsPageContent() {
   const searchParams = useSearchParams();
   const [projects, setProjects] = useState<ProjectWithTags[]>([]);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [pageError, setPageError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<ProjectStatus | "all">(
     "all",
   );
@@ -49,49 +50,36 @@ function ProjectsPageContent() {
   // Fetch projects
   useEffect(() => {
     getProjects()
-      .then(setProjects)
-      .catch(() => {
-        // Supabase may not be configured yet — use empty list
-        setProjects([]);
+      .then((data) => {
+        setProjects(data);
+        setPageError(null);
+      })
+      .catch((err) => {
+        console.error("getProjects failed:", err);
+        setPageError(`Failed to load projects: ${err?.message ?? String(err)}`);
       });
   }, []);
 
   const handleCreateProject = useCallback(async (input: CreateProjectInput) => {
-    try {
-      const newProject = await createProject(input);
-      setProjects((prev) => [newProject, ...prev]);
-    } catch {
-      // Supabase may not be configured — add optimistic entry
-      const optimistic: ProjectWithTags = {
-        id: crypto.randomUUID(),
-        name: input.name,
-        description: input.description ?? null,
-        status: input.status ?? "not_started",
-        stage: input.stage ?? "idea",
-        progress: null,
-        expected_hours: null,
-        actual_hours: null,
-        start_date: null,
-        target_date: input.target_date ?? null,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        tags: [],
-      };
-      setProjects((prev) => [optimistic, ...prev]);
-    }
+    const newProject = await createProject(input);
+    setProjects((prev) => [newProject, ...prev]);
   }, []);
 
   const handleArchive = useCallback(async (id: string) => {
     try {
       await updateProject(id, { status: "archived" });
-    } catch {
-      // Optimistic update
+      setProjects((prev) =>
+        prev.map((p) =>
+          p.id === id ? { ...p, status: "archived" as const } : p,
+        ),
+      );
+      setPageError(null);
+    } catch (err) {
+      console.error("archiveProject failed:", err);
+      setPageError(
+        `Failed to archive project: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
-    setProjects((prev) =>
-      prev.map((p) =>
-        p.id === id ? { ...p, status: "archived" as const } : p,
-      ),
-    );
   }, []);
 
   const handleSortChange = useCallback(
@@ -117,6 +105,12 @@ function ProjectsPageContent() {
           + New Project
         </button>
       </div>
+
+      {pageError && (
+        <div className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+          {pageError}
+        </div>
+      )}
 
       <ProjectList
         projects={projects}
