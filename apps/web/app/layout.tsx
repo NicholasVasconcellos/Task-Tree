@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Newsreader, Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeScript } from "@/components/system/ThemeScript";
 import { PrefsProvider } from "@/components/system/PrefsProvider";
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <html
