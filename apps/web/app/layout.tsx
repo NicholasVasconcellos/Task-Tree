@@ -1,8 +1,38 @@
 import type { Metadata } from "next";
-import TopNav from "@/components/layout/TopNav";
-import Sidebar from "@/components/layout/Sidebar";
+import { Newsreader, Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { ThemeScript } from "@/components/system/ThemeScript";
+import { PrefsProvider } from "@/components/system/PrefsProvider";
+import { CosmosBackground } from "@/components/system/CosmosBackground";
+import { TopBar } from "@/components/shell/TopBar";
+import { KeyboardNav } from "@/components/shell/KeyboardNav";
 import CaptureButton from "@/components/ideas/CaptureButton";
 import "./globals.css";
+
+// Variable fonts — no `weight`; each binds a CSS var consumed by the token layer.
+const serif = Newsreader({
+  subsets: ["latin"],
+  display: "swap",
+  style: ["normal", "italic"],
+  variable: "--serif",
+});
+
+const display = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--display",
+});
+
+const sans = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--sans",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--mono",
+});
 
 export const metadata: Metadata = {
   title: "Task Tree",
@@ -15,14 +45,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-gray-50">
-        <TopNav />
-        <div className="flex h-[calc(100vh-3.5rem)]">
-          <Sidebar />
-          <main className="flex-1 overflow-y-auto p-6">{children}</main>
-        </div>
-        <CaptureButton />
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${serif.variable} ${display.variable} ${sans.variable} ${mono.variable}`}
+    >
+      <head>
+        {/* Blocking script — sets theme/reading vars before first paint. */}
+        <ThemeScript />
+      </head>
+      <body>
+        <PrefsProvider>
+          <CosmosBackground />
+          <TopBar />
+          <main className="pm-main">{children}</main>
+          <CaptureButton />
+          <KeyboardNav />
+        </PrefsProvider>
       </body>
     </html>
   );
