@@ -15,8 +15,9 @@
   padding: 14px 18px;
   border-bottom: 1px solid var(--rule);
   align-items: flex-start;
-  cursor: pointer;
+  cursor: default;
 }
+.pm-log-row.is-expandable { cursor: pointer; }
 .pm-log-row:last-child { border-bottom: none; }
 .pm-log-row:hover { background: color-mix(in oklab, var(--panel) 50%, transparent); }
 .pm-log-row .pm-log-avatar {
@@ -43,6 +44,7 @@
 }
 .pm-log-headline .actor { font-weight: 600; }
 .pm-log-headline .verb { color: var(--ink-dim); }
+.pm-log-headline .verb.type { font-style: italic; }
 .pm-log-headline .target {
   font-family: var(--mono);
   font-size: 12px;
@@ -86,3 +88,14 @@
 .pm-log-diff .diff-next .diff-label { color: var(--check); }
 .pm-log-diff .diff-kv { color: var(--ink); display: block; }
 .pm-log-diff .k { color: var(--ink-mute); }
+
+/* Toolbar filter-group label */
+.pm-log-filter-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-right: 4px;
+}

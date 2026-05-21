@@ -9,6 +9,9 @@ import { relativeTime } from '@/lib/format';
 import { toDisplayDiff } from '@/lib/activity-diff';
 import type { DisplayDiff } from '@/lib/activity-diff';
 
+const FEED_LOAD_LIMIT = 200;
+const MS_PER_DAY = 86_400_000;
+
 // ---- Summarize diff for collapsed hint ----
 function summarizeDiff(diff: DisplayDiff): string {
   if (diff.prev && diff.next) {
@@ -22,6 +25,9 @@ function summarizeDiff(diff: DisplayDiff): string {
   if (diff.next) {
     const keys = Object.keys(diff.next);
     return keys.map(k => `${k}: ${JSON.stringify(diff.next![k])}`).slice(0, 2).join(' · ');
+  }
+  if (diff.prev) {
+    return Object.keys(diff.prev).map(k => `${k}: ${JSON.stringify(diff.prev![k])}`).slice(0, 2).join(' · ');
   }
   return '';
 }
@@ -66,7 +72,7 @@ function LogEntry({ entry }: { entry: ActivityLogEntry }) {
 
   return (
     <div
-      className={'pm-log-row ' + (isAI ? 'is-ai' : '')}
+      className={['pm-log-row', isAI ? 'is-ai' : '', hasDiff ? 'is-expandable' : ''].filter(Boolean).join(' ')}
       onClick={() => hasDiff && setExpanded(v => !v)}
     >
       <div className="pm-log-avatar">
@@ -76,7 +82,7 @@ function LogEntry({ entry }: { entry: ActivityLogEntry }) {
         <div className="pm-log-headline">
           <span className="actor">{entry.actor_name || entry.actor}</span>{' '}
           <span className="verb">{verb}</span>{' '}
-          {typeLabel && <span className="verb" style={{ fontStyle: 'italic' }}>{typeLabel.toLowerCase()}</span>}{' '}
+          {typeLabel && <span className="verb type">{typeLabel.toLowerCase()}</span>}{' '}
           {entry.object_id && <span className="target">{entry.object_id}</span>}
         </div>
         {hasDiff && expanded && <DiffRender diff={diff!} />}
@@ -103,7 +109,7 @@ function LogEntry({ entry }: { entry: ActivityLogEntry }) {
 // ---- Human date-group label for an ISO timestamp ----
 function dateGroupLabel(iso: string): string {
   const d = new Date(iso);
-  const days = Math.round((Date.now() - d.getTime()) / 86400000);
+  const days = Math.round((Date.now() - d.getTime()) / MS_PER_DAY);
   if (days <= 0) return 'Today';
   if (days === 1) return 'Yesterday';
   if (days <= 7) return `${days} days ago`;
@@ -125,7 +131,7 @@ function LogPageContent() {
     let active = true;
     async function load() {
       try {
-        const { data } = await getActivityFeed({}, 200, 0);
+        const { data } = await getActivityFeed({}, FEED_LOAD_LIMIT, 0);
         if (!active) return;
         setEntries(data);
       } catch (err) {
@@ -168,11 +174,11 @@ function LogPageContent() {
     return groups;
   }, [sorted]);
 
-  const counts = {
+  const counts = useMemo(() => ({
     total: entries.length,
     user: entries.filter(e => e.actor === 'user').length,
     ai: entries.filter(e => e.actor === 'ai').length,
-  };
+  }), [entries]);
 
   if (loading) return <div className="pm-empty">Loading activity…</div>;
   if (loadError) return <div className="pm-empty" style={{ color: 'var(--warn)' }}>{loadError}</div>;
@@ -195,7 +201,7 @@ function LogPageContent() {
       </div>
 
       <div className="pm-toolbar">
-        <span style={{ fontFamily: 'var(--sans)', fontSize: 11, color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, marginRight: 4 }}>Actor</span>
+        <span className="pm-log-filter-label">Actor</span>
         {([
           { id: 'all' as const, label: 'All' },
           { id: 'user' as const, label: 'You', icon: 'User' as const },
@@ -212,7 +218,7 @@ function LogPageContent() {
 
         <span style={{ width: 1, height: 18, background: 'var(--rule)', margin: '0 6px' }} />
 
-        <span style={{ fontFamily: 'var(--sans)', fontSize: 11, color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, marginRight: 4 }}>Type</span>
+        <span className="pm-log-filter-label">Type</span>
         {([
           { id: 'all' as const, label: 'Any' },
           { id: 'task' as const, label: 'Tasks' },
@@ -234,6 +240,7 @@ function LogPageContent() {
           <option value="delete">Deleted</option>
           <option value="plan">Planned</option>
           <option value="prioritize">Prioritized</option>
+          <option value="archive">Archived</option>
         </select>
       </div>
 
