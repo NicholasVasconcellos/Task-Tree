@@ -91,16 +91,21 @@ export const DEFAULT_PROJECT_WEIGHTS: ProjectScoringWeights = {
   deadline: 1,
 };
 
+// baseline deadline pressure — no date or far future
+const BASELINE_PRESSURE = 0.6;
+
 // Deadline pressure multiplier: ~0.6 (far/no date) to 3.0 (overdue).
 export function deadlinePressure(iso: string | null): number {
-  if (!iso) return 0.6;
-  const days = (new Date(iso).getTime() - new Date().getTime()) / 86400000;
+  if (!iso) return BASELINE_PRESSURE;
+  const days = (new Date(iso).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24);
+  // unparseable date → baseline
+  if (Number.isNaN(days)) return BASELINE_PRESSURE;
   if (days < 0) return 3.0;   // overdue
   if (days <= 7) return 2.5;  // this week
   if (days <= 30) return 1.6; // this month
   if (days <= 60) return 1.1;
   if (days <= 120) return 0.85;
-  return 0.6;                 // far future
+  return BASELINE_PRESSURE;   // far future
 }
 
 // Composite project priority score; higher = more urgent to work on.
