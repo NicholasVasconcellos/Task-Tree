@@ -51,51 +51,51 @@ export default function NotificationCenter() {
   };
 
   if (loading) {
-    return <div className="p-4 text-gray-500">Loading notifications...</div>;
+    return <div className="p-4 text-ink-dim">Loading notifications...</div>;
   }
 
   return (
     <div className="w-full max-w-md">
-      <div className="flex items-center justify-between p-4 border-b">
+      <div className="flex items-center justify-between p-4 border-b border-rule">
         <h2 className="text-lg font-semibold">Notifications</h2>
         <button
           onClick={handleMarkAllAsRead}
-          className="text-sm text-blue-600 hover:text-blue-800"
+          className="text-sm text-accent hover:opacity-80"
         >
           Mark all as read
         </button>
       </div>
 
-      <div className="divide-y">
+      <div className="divide-y divide-rule">
         {notifications.length === 0 ? (
-          <div className="p-4 text-gray-500 text-center">No notifications</div>
+          <div className="p-4 text-ink-dim text-center">No notifications</div>
         ) : (
           notifications.map((notification) => (
             <div
               key={notification.id}
               onClick={() => handleClick(notification)}
-              className={`p-4 cursor-pointer hover:bg-gray-50 ${
-                !notification.is_read ? "bg-blue-50 font-medium" : ""
+              className={`p-4 cursor-pointer hover:bg-panel ${
+                !notification.is_read ? "bg-accent/5 font-medium" : ""
               }`}
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <p
-                    className={`text-sm ${!notification.is_read ? "text-gray-900 font-semibold" : "text-gray-700"}`}
+                    className={`text-sm ${!notification.is_read ? "text-ink font-semibold" : "text-ink-dim"}`}
                   >
                     {notification.title}
                   </p>
                   {notification.message && (
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-ink-dim mt-1">
                       {notification.message}
                     </p>
                   )}
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="text-xs text-ink-mute mt-1">
                     {new Date(notification.created_at).toLocaleString()}
                   </p>
                 </div>
                 {!notification.is_read && (
-                  <span className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 ml-2 flex-shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-accent mt-1.5 ml-2 flex-shrink-0" />
                 )}
               </div>
             </div>

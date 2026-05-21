@@ -27,7 +27,7 @@ export default function NotificationBadge() {
   if (count === 0) return null;
 
   return (
-    <span className="inline-flex items-center justify-center rounded-full bg-red-500 text-white text-xs font-bold min-w-[20px] h-5 px-1">
+    <span className="inline-flex items-center justify-center rounded-full bg-warn text-white text-xs font-bold min-w-[20px] h-5 px-1">
       {count > 99 ? "99+" : count}
     </span>
   );
