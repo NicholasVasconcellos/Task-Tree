@@ -6,18 +6,10 @@ import { Icons } from '@/components/shell/Icons';
 import { CustomDropdown } from '@/components/shell/CustomDropdown';
 import { LABELS } from '@/lib/labels';
 import { projectColor } from '@/components/shell/project-color';
+import { statusDotColor } from '@/components/tasks/status-color';
 
 // Status values shown as chip filters (excludes archived)
 const STATUS_COLUMNS: TaskStatus[] = ['not_started', 'in_progress', 'blocked', 'complete'];
-
-// Status dot color — mirrors prototype's statusDotColor
-function statusDotColor(status: TaskStatus): string {
-  if (status === 'not_started') return 'var(--ready)';
-  if (status === 'in_progress') return 'var(--accent)';
-  if (status === 'blocked') return 'var(--warn)';
-  if (status === 'complete') return 'var(--check)';
-  return 'var(--ink-mute)';
-}
 
 export type ViewMode = 'list' | 'tree' | 'kanban';
 

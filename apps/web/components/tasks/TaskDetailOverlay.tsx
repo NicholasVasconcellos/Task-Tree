@@ -21,6 +21,7 @@ import { CustomDropdown } from '@/components/shell/CustomDropdown';
 import UpdatesList from '@/components/shared/UpdatesList';
 import { LABELS } from '@/lib/labels';
 import { relativeTime } from '@/lib/format';
+import { statusDotColor } from '@/components/tasks/status-color';
 
 export interface TaskDetailOverlayProps {
   taskId: string | null;     // from ?task=; null = closed
@@ -31,17 +32,8 @@ export interface TaskDetailOverlayProps {
   onTaskCreated: (created: Task) => void;
 }
 
-// Dot colors matching the prototype's statusDotColor helper
-const STATUS_DOT: Record<string, string> = {
-  not_started: 'var(--ink-mute)',
-  in_progress:  'var(--accent)',
-  blocked:      'var(--warn)',
-  complete:     'var(--ok)',
-  archived:     'var(--ink-mute)',
-};
-
 const STATUS_OPTIONS = (['not_started', 'in_progress', 'blocked', 'complete', 'archived'] as TaskStatus[])
-  .map((k) => ({ value: k, label: LABELS.status[k] ?? k, dot: STATUS_DOT[k] }));
+  .map((k) => ({ value: k, label: LABELS.status[k] ?? k, dot: statusDotColor(k) }));
 
 const URGENCY_OPTIONS = (['none', 'low', 'medium', 'high', 'critical'] as UrgencyLevel[])
   .map((k) => ({ value: k, label: LABELS.urgency[k] === '—' ? 'None' : (LABELS.urgency[k] ?? k) }));

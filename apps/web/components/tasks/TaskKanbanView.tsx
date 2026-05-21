@@ -6,6 +6,7 @@ import { UrgencyPill } from '@/components/shell/UrgencyPill';
 import { DueIndicator } from '@/components/shell/DueIndicator';
 import { projectColor } from '@/components/shell/project-color';
 import { LABELS } from '@/lib/labels';
+import { statusDotColor } from '@/components/tasks/status-color';
 
 export interface TaskKanbanViewProps {
   tasks: Task[];          // filtered
@@ -16,15 +17,6 @@ export interface TaskKanbanViewProps {
 
 // Columns shown in the Kanban board — archived excluded
 const STATUS_COLUMNS: TaskStatus[] = ['not_started', 'in_progress', 'blocked', 'complete'];
-
-// Token-driven dot colors matching pm-pill status variants
-function statusDotColor(status: string): string {
-  if (status === 'not_started') return 'var(--ready)';
-  if (status === 'in_progress') return 'var(--accent)';
-  if (status === 'blocked') return 'var(--warn)';
-  if (status === 'complete') return 'var(--check)';
-  return 'var(--ink-mute)';
-}
 
 export default function TaskKanbanView({ tasks, projects, onOpenDetail, onMoveTask }: TaskKanbanViewProps) {
   const [dragging, setDragging] = useState<string | null>(null);
@@ -49,7 +41,7 @@ export default function TaskKanbanView({ tasks, projects, onOpenDetail, onMoveTa
               e.preventDefault();
               const draggedTask = tasks.find((t) => t.id === dragging);
               // only fire on a real column change to avoid overwriting completed_at on no-op drops
-              if (dragging && dragging !== 'ph' && draggedTask && draggedTask.status !== status) {
+              if (dragging && draggedTask && draggedTask.status !== status) {
                 onMoveTask(dragging, status);
               }
               setDragging(null);
