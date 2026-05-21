@@ -3,6 +3,7 @@
 @import "./styles/system.css";
 @import "./styles/pm-shell.css";
 @import "./styles/pm-tasks.css";
+@import "./styles/pm-projects.css";
 
 @tailwind base;
 @tailwind components;

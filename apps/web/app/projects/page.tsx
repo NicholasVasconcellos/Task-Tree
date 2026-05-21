@@ -1,146 +1,218 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import type { Project, ProjectStatus, ProjectStage } from "@task-tree/shared";
-import { createProject, getProjects, updateProject } from "@task-tree/shared";
-import type { CreateProjectInput } from "@task-tree/shared";
-import ProjectList from "@/components/projects/ProjectList";
-import CreateProjectModal from "@/components/projects/CreateProjectModal";
-import type {
-  SortField,
-  SortDirection,
-} from "@/components/projects/ProjectFilters";
+import { useState, useEffect, useCallback, Suspense } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  getProjects,
+  createProject,
+  updateProject,
+  getTasks,
+} from '@task-tree/shared';
+import type { Project, Task, ProjectStatus, ProjectStage } from '@task-tree/shared';
+import type { CreateProjectInput } from '@task-tree/shared';
+import { dueLabel, formatDate } from '@/lib/format';
+import { LABELS } from '@/lib/labels';
+import { Icons } from '@/components/shell/Icons';
+import { StatusPill } from '@/components/shell/StatusPill';
+import { projectColor } from '@/components/shell/project-color';
+import { Modal } from '@/components/system/Modal';
 
-interface ProjectWithTags extends Project {
-  tags?: { id: string; name: string; color: string | null }[];
-}
+// Status filter options for the in-page subhead filter
+const STATUS_FILTERS: { label: string; value: ProjectStatus | 'all' }[] = [
+  { label: 'All', value: 'all' },
+  { label: 'Active', value: 'active' },
+  { label: 'On hold', value: 'on_hold' },
+  { label: 'Not started', value: 'not_started' },
+  { label: 'Complete', value: 'complete' },
+  { label: 'Archived', value: 'archived' },
+];
 
 function ProjectsPageContent() {
-  const searchParams = useSearchParams();
-  const [projects, setProjects] = useState<ProjectWithTags[]>([]);
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [pageError, setPageError] = useState<string | null>(null);
-  const [statusFilter, setStatusFilter] = useState<ProjectStatus | "all">(
-    "all",
-  );
-  const [stageFilter, setStageFilter] = useState<ProjectStage | "all">("all");
-  const [tagFilter, setTagFilter] = useState<string | "all">("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState<SortField>("created_at");
-  const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
+  const router = useRouter();
 
-  // Sync sidebar stage/view params into filters
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<ProjectStatus | 'all'>('all');
+  const [stageFilter, setStageFilter] = useState<ProjectStage | 'all'>('all');
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createName, setCreateName] = useState('');
+  const [createError, setCreateError] = useState('');
+  const [creating, setCreating] = useState(false);
+
   useEffect(() => {
-    const stage = searchParams.get("stage");
-    const view = searchParams.get("view");
-
-    if (stage) {
-      setStageFilter(stage as ProjectStage);
-      setStatusFilter("all");
-    } else if (view === "archived") {
-      setStatusFilter("archived");
-      setStageFilter("all");
-    } else if (!view) {
-      // Reset when navigating back to All Projects
-      if (!searchParams.get("stage")) setStageFilter("all");
-    }
-  }, [searchParams]);
-
-  // Fetch projects
-  useEffect(() => {
-    getProjects()
-      .then((data) => {
-        setProjects(data);
-        setPageError(null);
-      })
-      .catch((err) => {
-        console.error("getProjects failed:", err);
-        setPageError(`Failed to load projects: ${err?.message ?? String(err)}`);
-      });
-  }, []);
-
-  const handleCreateProject = useCallback(async (input: CreateProjectInput) => {
-    const newProject = await createProject(input);
-    setProjects((prev) => [newProject, ...prev]);
-  }, []);
-
-  const handleArchive = useCallback(async (id: string) => {
-    try {
-      await updateProject(id, { status: "archived" });
-      setProjects((prev) =>
-        prev.map((p) =>
-          p.id === id ? { ...p, status: "archived" as const } : p,
-        ),
-      );
-      setPageError(null);
-    } catch (err) {
-      console.error("archiveProject failed:", err);
-      setPageError(
-        `Failed to archive project: ${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
-  }, []);
-
-  const handleSortChange = useCallback(
-    (field: SortField) => {
-      if (field === sortBy) {
-        setSortDirection((d) => (d === "asc" ? "desc" : "asc"));
-      } else {
-        setSortBy(field);
-        setSortDirection("asc");
+    async function load() {
+      try {
+        const [p, t] = await Promise.all([getProjects(), getTasks()]);
+        setProjects(p);
+        setTasks(t);
+      } catch (err) {
+        console.error('Failed to load projects:', err);
+        setError('Failed to load projects. Please refresh the page.');
+      } finally {
+        setLoading(false);
       }
-    },
-    [sortBy],
-  );
+    }
+    load();
+  }, []);
+
+  const handleCreate = useCallback(async (name: string) => {
+    const title = name.trim();
+    if (!title) { setCreateError('Name is required.'); return; }
+    setCreating(true);
+    setCreateError('');
+    try {
+      const input: CreateProjectInput = { name: title, status: 'not_started', stage: 'idea' };
+      const newProject = await createProject(input);
+      setProjects((prev) => [newProject, ...prev]);
+      setCreateOpen(false);
+      setCreateName('');
+      router.push(`/projects/${newProject.id}`);
+    } catch (err) {
+      console.error('Failed to create project:', err);
+      setCreateError('Failed to create project. Please try again.');
+    } finally {
+      setCreating(false);
+    }
+  }, [router]);
+
+  // Filtered projects
+  const filtered = projects.filter((p) => {
+    if (statusFilter !== 'all' && p.status !== statusFilter) return false;
+    if (stageFilter !== 'all' && p.stage !== stageFilter) return false;
+    return true;
+  });
+
+  // Summary counts
+  const activeCount = projects.filter((p) => p.status === 'active').length;
+  const onHoldCount = projects.filter((p) => p.status === 'on_hold').length;
+
+  if (loading) {
+    return <div className="pm-empty">Loading projects…</div>;
+  }
+
+  if (error) {
+    return <div className="pm-empty" style={{ color: 'var(--warn)' }}>{error}</div>;
+  }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Projects</h1>
-        <button
-          onClick={() => setIsCreateOpen(true)}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-        >
-          + New Project
-        </button>
+    <>
+      <div className="pm-page-head" data-screen-label="Projects">
+        <div>
+          <h1>Projects</h1>
+          <p className="pm-page-lede">Ambitions in flight. Click any to drill in.</p>
+        </div>
+        <div className="pm-page-actions">
+          <button className="btn ghost" onClick={() => setCreateOpen(true)}>
+            <Icons.Plus size={14} /> New project
+          </button>
+        </div>
       </div>
 
-      {pageError && (
-        <div className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
-          {pageError}
+      <div className="pm-page-subhead">
+        <span>{projects.length} total</span>
+        <span className="sep">·</span>
+        <span>{activeCount} active</span>
+        <span className="sep">·</span>
+        <span>{onHoldCount} on hold</span>
+      </div>
+
+      {/* Stage filter chips */}
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 18 }}>
+        {(['all', 'idea', 'refinement', 'planning', 'execution', 'complete'] as (ProjectStage | 'all')[]).map((s) => (
+          <button
+            key={s}
+            className="pm-chip"
+            aria-pressed={stageFilter === s}
+            onClick={() => setStageFilter(s)}
+          >
+            {s === 'all' ? 'All stages' : LABELS.stage[s]}
+          </button>
+        ))}
+        <span style={{ width: 1, background: 'var(--rule)', alignSelf: 'stretch', margin: '0 4px' }} />
+        {STATUS_FILTERS.map((f) => (
+          <button
+            key={f.value}
+            className="pm-chip"
+            aria-pressed={statusFilter === f.value}
+            onClick={() => setStatusFilter(f.value)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="pm-empty" style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 'var(--rad-lg)' }}>
+          <div className="pm-empty-glyph">·</div>
+          No projects match these filters.
+        </div>
+      ) : (
+        <div className="pm-projects-grid">
+          {filtered.map((p) => {
+            const pTasks = tasks.filter((t) => t.project_id === p.id);
+            const pComplete = pTasks.filter((t) => t.status === 'complete').length;
+            const dl = dueLabel(p.target_date);
+            const progress = p.progress ?? (pTasks.length ? Math.round((pComplete / pTasks.length) * 100) : 0);
+            return (
+              <div
+                key={p.id}
+                className={'pm-pcard' + (p.status === 'on_hold' ? ' is-on-hold' : '')}
+                onClick={() => router.push(`/projects/${p.id}`)}
+              >
+                <div className="pm-pcard-head">
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    <span style={{ width: 10, height: 10, borderRadius: '50%', background: projectColor(p.id) }} />
+                    <StatusPill value={p.status} />
+                    <span className="pm-pill" style={{ background: 'var(--panel)', color: 'var(--ink-dim)' }}>
+                      <span className="pm-pill-dot" />
+                      {LABELS.stage[p.stage]}
+                    </span>
+                  </span>
+                  <span className="pm-pcard-id">{p.id.slice(0, 8)}</span>
+                </div>
+                <h3>{p.name}</h3>
+                {p.description && <p>{p.description}</p>}
+                <div className="pm-pcard-foot">
+                  <span style={{ fontFamily: 'var(--mono)' }}>{pComplete}/{pTasks.length} tasks</span>
+                  <span className="sep" style={{ opacity: 0.4 }}>·</span>
+                  {dl && (
+                    <span className={'pm-due ' + dl.tone}>
+                      <Icons.Calendar size={11} /> {dl.label}
+                    </span>
+                  )}
+                  <span className="progress-track">
+                    <span className="progress-fill" style={{ transform: `scaleX(${progress / 100})` }} />
+                  </span>
+                  <span className="progress-num">{progress}%</span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
 
-      <ProjectList
-        projects={projects}
-        statusFilter={statusFilter}
-        stageFilter={stageFilter}
-        tagFilter={tagFilter}
-        searchQuery={searchQuery}
-        sortBy={sortBy}
-        sortDirection={sortDirection}
-        availableTags={[]}
-        onStatusChange={setStatusFilter}
-        onStageChange={setStageFilter}
-        onTagChange={setTagFilter}
-        onSearchChange={setSearchQuery}
-        onSortChange={handleSortChange}
-        onArchive={handleArchive}
-      />
-
-      <CreateProjectModal
-        isOpen={isCreateOpen}
-        onClose={() => setIsCreateOpen(false)}
-        onSubmit={handleCreateProject}
-      />
-    </div>
+      {createOpen && (
+        <Modal
+          title="New project"
+          intro="Give it a name. You can fill in the details after."
+          value={createName}
+          onChange={(v) => { setCreateName(v); setCreateError(''); }}
+          onClose={() => { setCreateOpen(false); setCreateName(''); setCreateError(''); }}
+          onConfirm={() => handleCreate(createName)}
+          confirmLabel={creating ? 'Creating…' : 'Create'}
+          error={createError}
+          placeholder="Project name…"
+        />
+      )}
+    </>
   );
 }
 
 export default function ProjectsPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<div className="pm-empty">Loading…</div>}>
       <ProjectsPageContent />
     </Suspense>
   );
