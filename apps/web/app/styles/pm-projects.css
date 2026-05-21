@@ -504,7 +504,7 @@
 .pm-richtext code {
   font-family: var(--mono);
   font-size: 0.86em;
-  background: var(--panel);
+  background: var(--code-bg);
   padding: 1px 6px;
   border-radius: 4px;
 }
