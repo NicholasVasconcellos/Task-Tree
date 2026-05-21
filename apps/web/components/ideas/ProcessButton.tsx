@@ -67,16 +67,16 @@ export default function ProcessButton({
       <button
         onClick={handleProcess}
         disabled={isLoading}
-        className="inline-flex items-center px-3 py-1 text-xs font-medium rounded bg-purple-100 text-purple-700 hover:bg-purple-200 disabled:opacity-50"
+        className="inline-flex items-center px-3 py-1 text-xs font-medium rounded bg-tag-bg text-tag-ink hover:opacity-80 disabled:opacity-50"
       >
         {isLoading ? "Processing..." : "Process"}
       </button>
 
-      {warning && <span className="text-xs text-yellow-600">{warning}</span>}
+      {warning && <span className="text-xs text-ready">{warning}</span>}
 
       {result && (
         <div
-          className={`text-xs p-2 rounded ${result.success ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}
+          className={`text-xs p-2 rounded ${result.success ? "bg-check/10 text-check" : "bg-warn/10 text-warn"}`}
         >
           <p>{result.summary}</p>
           {result.options && (

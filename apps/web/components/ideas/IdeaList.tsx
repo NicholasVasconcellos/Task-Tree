@@ -11,14 +11,14 @@ interface IdeaListProps {
 export default function IdeaList({ ideas, onMutate }: IdeaListProps) {
   if (ideas.length === 0) {
     return (
-      <p className="text-gray-500 text-sm py-8 text-center">
+      <p className="text-ink-dim text-sm py-8 text-center">
         No ideas yet. Use the Quick Capture button to add one.
       </p>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg border divide-y">
+    <div className="bg-paper rounded-lg border border-rule divide-y divide-rule">
       {ideas.map((idea) => (
         <IdeaRow key={idea.id} idea={idea} onMutate={onMutate} />
       ))}
