@@ -57,7 +57,7 @@ export default function LinkManager({
 
   return (
     <div className="space-y-2">
-      <span className="text-sm font-medium text-gray-700">Links</span>
+      <span className="text-sm font-medium text-ink">Links</span>
 
       {/* Add link form */}
       <div className="flex items-center gap-2">
@@ -66,20 +66,20 @@ export default function LinkManager({
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="URL"
-          className="flex-1 rounded-md border border-gray-300 px-2 py-1 text-sm"
+          className="flex-1 rounded-md border border-rule bg-paper text-ink px-2 py-1 text-sm"
         />
         <input
           type="text"
           value={label}
           onChange={(e) => setLabel(e.target.value)}
           placeholder="Label (optional)"
-          className="rounded-md border border-gray-300 px-2 py-1 text-sm"
+          className="rounded-md border border-rule bg-paper text-ink px-2 py-1 text-sm"
         />
         <button
           type="button"
           onClick={handleAdd}
           disabled={!url.trim()}
-          className="rounded-md bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-md bg-accent px-3 py-1 text-sm text-white hover:opacity-90 disabled:opacity-50"
         >
           Add
         </button>
@@ -94,14 +94,14 @@ export default function LinkManager({
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:underline truncate"
+                className="text-accent hover:underline truncate"
               >
                 {link.label || link.url}
               </a>
               <button
                 type="button"
                 onClick={() => handleRemove(link.id)}
-                className="text-xs text-gray-400 hover:text-red-500"
+                className="text-xs text-ink-mute hover:text-warn"
               >
                 Remove
               </button>
@@ -109,7 +109,7 @@ export default function LinkManager({
           ))}
         </ul>
       ) : (
-        <p className="text-xs text-gray-400">No links yet.</p>
+        <p className="text-xs text-ink-mute">No links yet.</p>
       )}
     </div>
   );

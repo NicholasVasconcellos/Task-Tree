@@ -47,7 +47,7 @@ export default function UpdatesList({
 
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-medium text-gray-700">Updates</h3>
+      <h3 className="text-sm font-medium text-ink">Updates</h3>
 
       <div className="flex gap-2">
         <input
@@ -55,7 +55,7 @@ export default function UpdatesList({
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Add an update…"
-          className="flex-1 rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 rounded-md border border-rule bg-paper text-ink px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           onKeyDown={(e) => {
             if (e.key === "Enter") handleAdd();
           }}
@@ -64,7 +64,7 @@ export default function UpdatesList({
           type="button"
           onClick={handleAdd}
           disabled={!body.trim()}
-          className="rounded-md bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-md bg-accent px-3 py-1.5 text-sm text-white hover:opacity-90 disabled:opacity-50"
         >
           Add Update
         </button>
@@ -73,16 +73,16 @@ export default function UpdatesList({
       {updates.length > 0 ? (
         <ul className="space-y-2">
           {updates.map((u) => (
-            <li key={u.id} className="rounded-md bg-gray-50 p-3 text-sm">
-              <p className="text-gray-900">{u.body}</p>
-              <p className="mt-1 text-xs text-gray-400">
+            <li key={u.id} className="rounded-md bg-panel p-3 text-sm">
+              <p className="text-ink">{u.body}</p>
+              <p className="mt-1 text-xs text-ink-mute">
                 {new Date(u.created_at).toLocaleString()}
               </p>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-gray-400">No updates yet.</p>
+        <p className="text-sm text-ink-mute">No updates yet.</p>
       )}
     </div>
   );

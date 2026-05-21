@@ -22,11 +22,11 @@ export default function TaskHoverPreview({
     >
       {children}
       {show && (
-        <div className="absolute left-0 top-full z-50 mt-1 w-64 rounded-lg border border-gray-200 bg-white p-3 shadow-lg">
-          <p className="font-medium text-sm text-gray-900 truncate">
+        <div className="absolute left-0 top-full z-50 mt-1 w-64 rounded-lg border border-rule bg-paper p-3 shadow-card">
+          <p className="font-medium text-sm text-ink truncate">
             {task.title}
           </p>
-          <div className="mt-2 space-y-1 text-xs text-gray-600">
+          <div className="mt-2 space-y-1 text-xs text-ink-dim">
             <div className="flex justify-between">
               <span>Status</span>
               <span className="font-medium">
