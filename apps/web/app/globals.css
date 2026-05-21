@@ -2,6 +2,7 @@
 @import "./styles/themes.css";
 @import "./styles/system.css";
 @import "./styles/pm-shell.css";
+@import "./styles/pm-tasks.css";
 
 @tailwind base;
 @tailwind components;
