@@ -45,7 +45,7 @@ export default function ConditionRow({
     <div className="flex items-center gap-2">
       {/* Field selector */}
       <select
-        className="rounded border border-gray-300 px-2 py-1.5 text-sm"
+        className="rounded border border-rule bg-paper text-ink px-2 py-1.5 text-sm"
         value={condition.field}
         onChange={(e) => onChange({ ...condition, field: e.target.value })}
       >
@@ -58,7 +58,7 @@ export default function ConditionRow({
 
       {/* Operator selector */}
       <select
-        className="rounded border border-gray-300 px-2 py-1.5 text-sm"
+        className="rounded border border-rule bg-paper text-ink px-2 py-1.5 text-sm"
         value={condition.operator}
         onChange={(e) =>
           onChange({
@@ -78,7 +78,7 @@ export default function ConditionRow({
       {needsValue && (
         <input
           type="text"
-          className="rounded border border-gray-300 px-2 py-1.5 text-sm"
+          className="rounded border border-rule bg-paper text-ink px-2 py-1.5 text-sm"
           placeholder="Value"
           value={condition.value}
           onChange={(e) => onChange({ ...condition, value: e.target.value })}
@@ -89,7 +89,7 @@ export default function ConditionRow({
       {condition.operator === "between" && (
         <input
           type="text"
-          className="rounded border border-gray-300 px-2 py-1.5 text-sm"
+          className="rounded border border-rule bg-paper text-ink px-2 py-1.5 text-sm"
           placeholder="To Value"
           value={condition.valueTo ?? ""}
           onChange={(e) => onChange({ ...condition, valueTo: e.target.value })}
@@ -99,7 +99,7 @@ export default function ConditionRow({
       {/* Remove button */}
       <button
         onClick={onRemove}
-        className="rounded px-2 py-1 text-sm text-red-600 hover:bg-red-50"
+        className="rounded px-2 py-1 text-sm text-warn hover:opacity-80"
         title="Remove condition"
       >
         Remove

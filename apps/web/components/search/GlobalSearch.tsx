@@ -50,14 +50,14 @@ export default function GlobalSearch({
         <input
           type="text"
           placeholder="Search ideas, projects, tasks..."
-          className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full rounded-lg border border-rule bg-paper text-ink px-4 py-2.5 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         {query && (
           <button
             onClick={() => setQuery("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-mute hover:text-ink"
           >
             &times;
           </button>
