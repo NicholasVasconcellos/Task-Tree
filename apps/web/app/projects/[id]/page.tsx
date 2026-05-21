@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, use, Suspense, useCallback } from 'react';
+import { useState, useEffect, use, Suspense, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   getProject,
@@ -16,6 +16,7 @@ import { dueLabel, formatDate, formatDateTime, relativeTime } from '@/lib/format
 import { LABELS } from '@/lib/labels';
 import { Icons } from '@/components/shell/Icons';
 import { StatusPill } from '@/components/shell/StatusPill';
+import { DueIndicator } from '@/components/shell/DueIndicator';
 
 // ----- Tabs definition -----
 type Tab = 'tasks' | 'milestones' | 'updates' | 'activity' | 'settings';
@@ -28,21 +29,14 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'settings', label: 'Settings' },
 ];
 
-// FAB actions per tab
-const FAB_ACTIONS: Partial<Record<Tab, string>> = {
-  tasks: 'New task',
-  milestones: 'New milestone',
-  updates: 'New update',
-};
-
 // ----- Cover header (variant B from prototype) -----
+// blockedCount intentionally omitted — prototype's v-cover header has no blocked stat
 function HeaderCover({
-  project, tasks, computedProgress, blockedCount,
+  project, tasks, computedProgress,
 }: {
   project: Project;
   tasks: Task[];
   computedProgress: number;
-  blockedCount: number;
 }) {
   const dl = dueLabel(project.target_date);
   const completeCount = tasks.filter((t) => t.status === 'complete').length;
@@ -97,6 +91,39 @@ function HeaderCover({
   );
 }
 
+// ----- Tasks table — hoisted to module level to avoid recreation each render -----
+function TaskTable({ list, onOpenTask }: { list: Task[]; onOpenTask: (id: string) => void }) {
+  return (
+    <table className="pm-table">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th style={{ width: 130 }}>Status</th>
+          <th style={{ width: 130 }}>Due</th>
+          <th style={{ width: 80 }} className="right">Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        {list.map((t) => (
+          <tr key={t.id} className="pm-task-row" onClick={() => onOpenTask(t.id)}>
+            <td>
+              <div className="pm-task-title">
+                {t.parent_id && <span className="pm-sub-arrow">↳</span>}
+                {t.title}
+              </div>
+            </td>
+            <td><StatusPill value={t.status} /></td>
+            <td><DueIndicator iso={t.due_date} /></td>
+            <td className="right mono">
+              {t.actual_hours ?? 0}/{t.expected_hours ?? '?'}h
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 // ----- Tasks tab -----
 function ProjectTasksTab({ tasks, milestones, onOpenTask }: {
   tasks: Task[];
@@ -109,47 +136,6 @@ function ProjectTasksTab({ tasks, milestones, onOpenTask }: {
     const k = t.milestone_id || '_loose';
     (byMilestone[k] = byMilestone[k] || []).push(t);
   });
-
-  function renderTable(list: Task[]) {
-    return (
-      <table className="pm-table">
-        <thead>
-          <tr>
-            <th>Task</th>
-            <th style={{ width: 130 }}>Status</th>
-            <th style={{ width: 130 }}>Due</th>
-            <th style={{ width: 80 }} className="right">Hours</th>
-          </tr>
-        </thead>
-        <tbody>
-          {list.map((t) => {
-            const dl = dueLabel(t.due_date);
-            return (
-              <tr key={t.id} className="pm-task-row" onClick={() => onOpenTask(t.id)}>
-                <td>
-                  <div className="pm-task-title">
-                    {t.parent_id && <span className="pm-sub-arrow">↳</span>}
-                    {t.title}
-                  </div>
-                </td>
-                <td><StatusPill value={t.status} /></td>
-                <td>
-                  {dl && (
-                    <span className={'pm-due ' + dl.tone}>
-                      <Icons.Clock size={11} /> {dl.label}
-                    </span>
-                  )}
-                </td>
-                <td className="right mono">
-                  {t.actual_hours ?? 0}/{t.expected_hours ?? '?'}h
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    );
-  }
 
   return (
     <>
@@ -171,7 +157,9 @@ function ProjectTasksTab({ tasks, milestones, onOpenTask }: {
                 {mTasks.length} tasks
               </span>
             </div>
-            <div className="pm-milestone-body">{renderTable(mTasks)}</div>
+            <div className="pm-milestone-body">
+              <TaskTable list={mTasks} onOpenTask={onOpenTask} />
+            </div>
           </div>
         );
       })}
@@ -187,7 +175,9 @@ function ProjectTasksTab({ tasks, milestones, onOpenTask }: {
               {byMilestone._loose.length}
             </span>
           </div>
-          <div className="pm-milestone-body">{renderTable(byMilestone._loose)}</div>
+          <div className="pm-milestone-body">
+            <TaskTable list={byMilestone._loose} onOpenTask={onOpenTask} />
+          </div>
         </div>
       )}
       {tasks.length === 0 && (
@@ -201,21 +191,16 @@ function ProjectTasksTab({ tasks, milestones, onOpenTask }: {
 }
 
 // ----- Milestones tab -----
-function ProjectMilestonesTab({ milestones, tasks, onNewMilestone }: {
+// onNewMilestone omitted — no create-milestone action exists yet; buttons removed
+function ProjectMilestonesTab({ milestones, tasks }: {
   milestones: Milestone[];
   tasks: Task[];
-  onNewMilestone?: () => void;
 }) {
   if (milestones.length === 0) {
     return (
       <div className="pm-empty" style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 'var(--rad-lg)' }}>
         <div className="pm-empty-glyph">⚑</div>
         No milestones yet. Group related tasks into a milestone to track them as one unit.
-        <div style={{ marginTop: 14 }}>
-          <button className="btn ghost" onClick={onNewMilestone}>
-            <Icons.Plus size={14} /> New milestone
-          </button>
-        </div>
       </div>
     );
   }
@@ -250,35 +235,36 @@ function ProjectMilestonesTab({ milestones, tasks, onNewMilestone }: {
           </div>
         );
       })}
-      <div style={{ marginTop: 18 }}>
-        <button className="btn ghost" onClick={onNewMilestone}>
-          <Icons.Plus size={14} /> New milestone
-        </button>
-      </div>
     </div>
   );
 }
 
 // ----- Updates tab -----
-function ProjectUpdatesTab({ projectId }: { projectId: string }) {
+function ProjectUpdatesTab({ projectId, composerRef }: { projectId: string; composerRef?: React.RefObject<HTMLTextAreaElement | null> }) {
   const [updates, setUpdates] = useState<Update[]>([]);
   const [body, setBody] = useState('');
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    getUpdates(projectId, 'project').then(setUpdates).catch(() => setUpdates([]));
+    let cancelled = false;
+    getUpdates(projectId, 'project')
+      .then((data) => { if (!cancelled) setUpdates(data); })
+      .catch(() => { if (!cancelled) setUpdates([]); });
+    return () => { cancelled = true; };
   }, [projectId]);
 
   async function handleAdd() {
     const text = body.trim();
     if (!text) return;
     setSaving(true);
+    setError(null);
     try {
       const u = await createUpdate({ body: text, parent_id: projectId, parent_type: 'project' });
       setUpdates((prev) => [u, ...prev]);
       setBody('');
     } catch {
-      console.error('Failed to add update');
+      setError('Failed to post update. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -289,6 +275,7 @@ function ProjectUpdatesTab({ projectId }: { projectId: string }) {
       {/* Composer */}
       <div className="pm-update" style={{ marginBottom: 14 }}>
         <textarea
+          ref={composerRef}
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Write a project update…"
@@ -313,6 +300,11 @@ function ProjectUpdatesTab({ projectId }: { projectId: string }) {
             {saving ? 'Posting…' : 'Post update'}
           </button>
         </div>
+        {error && (
+          <p style={{ color: 'var(--warn)', fontFamily: 'var(--sans)', fontSize: 13, marginTop: 8 }}>
+            {error}
+          </p>
+        )}
       </div>
 
       {updates.length === 0 ? (
@@ -324,7 +316,7 @@ function ProjectUpdatesTab({ projectId }: { projectId: string }) {
           {updates.map((u) => (
             <div key={u.id} className="pm-update">
               <div className="pm-update-head">
-                <span>weekly update</span>
+                <span>Update · {formatDate(u.created_at)}</span>
                 <span style={{ fontFamily: 'var(--mono)' }}>{relativeTime(u.created_at)}</span>
               </div>
               <div className="pm-update-body">{u.body}</div>
@@ -342,10 +334,12 @@ function ProjectActivityTab({ projectId }: { projectId: string }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let cancelled = false;
     getActivityLog(projectId, 'project')
-      .then(setEntries)
-      .catch(() => setEntries([]))
-      .finally(() => setLoading(false));
+      .then((data) => { if (!cancelled) setEntries(data); })
+      .catch(() => { if (!cancelled) setEntries([]); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
   }, [projectId]);
 
   if (loading) {
@@ -412,7 +406,7 @@ function ProjectSettingsTab({ project, onUpdate }: {
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as typeof status)}
-              style={{ fontFamily: 'var(--sans)', fontSize: 13, background: 'var(--paper)', color: 'var(--ink)', border: '1px solid var(--rule)', borderRadius: 4, padding: '2px 6px' }}
+              style={{ fontFamily: 'var(--sans)', fontSize: 13, background: 'var(--paper)', color: 'var(--ink)', border: '1px solid var(--rule)', borderRadius: 'var(--rad-sm)', padding: '2px 6px' }}
             >
               {(['not_started', 'active', 'on_hold', 'complete', 'archived'] as const).map((s) => (
                 <option key={s} value={s}>{LABELS.status[s]}</option>
@@ -424,7 +418,7 @@ function ProjectSettingsTab({ project, onUpdate }: {
             <select
               value={stage}
               onChange={(e) => setStage(e.target.value as typeof stage)}
-              style={{ fontFamily: 'var(--sans)', fontSize: 13, background: 'var(--paper)', color: 'var(--ink)', border: '1px solid var(--rule)', borderRadius: 4, padding: '2px 6px' }}
+              style={{ fontFamily: 'var(--sans)', fontSize: 13, background: 'var(--paper)', color: 'var(--ink)', border: '1px solid var(--rule)', borderRadius: 'var(--rad-sm)', padding: '2px 6px' }}
             >
               {(['idea', 'refinement', 'planning', 'execution', 'complete'] as const).map((s) => (
                 <option key={s} value={s}>{LABELS.stage[s]}</option>
@@ -462,8 +456,11 @@ function ProjectDetailContent({ id }: { id: string }) {
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<Tab>('tasks');
+  // ref forwarded to the updates composer so FAB can focus it
+  const composerRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     async function load() {
       try {
         const [p, allTasks, ms] = await Promise.all([
@@ -471,22 +468,40 @@ function ProjectDetailContent({ id }: { id: string }) {
           getTasks(),
           getMilestones(id),
         ]);
+        if (cancelled) return;
         setProject(p);
         setTasks(allTasks.filter((t) => t.project_id === id));
         setMilestones(ms);
       } catch (err) {
         console.error('Failed to load project:', err);
-        setProject(null);
+        if (!cancelled) setProject(null);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
     load();
+    return () => { cancelled = true; };
   }, [id]);
 
   const handleProjectUpdate = useCallback((updated: Project) => {
     setProject(updated);
   }, []);
+
+  // FAB handlers per tab — tasks only real action (opens new-task flow)
+  const fabHandlers: Partial<Record<Tab, { label: string; onClick: () => void }>> = {
+    tasks: {
+      label: 'New task',
+      onClick: () => router.push(`/tasks?new=1&project=${id}`),
+    },
+    updates: {
+      label: 'New update',
+      onClick: () => {
+        setTab('updates');
+        // focus composer on next tick after tab render
+        setTimeout(() => composerRef.current?.focus(), 0);
+      },
+    },
+  };
 
   if (loading) {
     return <div className="pm-empty">Loading project…</div>;
@@ -496,7 +511,6 @@ function ProjectDetailContent({ id }: { id: string }) {
   }
 
   const completeCount = tasks.filter((t) => t.status === 'complete').length;
-  const blockedCount = tasks.filter((t) => t.status === 'blocked').length;
   const computedProgress = tasks.length
     ? Math.round((completeCount / tasks.length) * 100)
     : (project.progress ?? 0);
@@ -506,7 +520,7 @@ function ProjectDetailContent({ id }: { id: string }) {
     milestones: milestones.length,
   };
 
-  const fabAction = FAB_ACTIONS[tab];
+  const fabAction = fabHandlers[tab];
 
   return (
     <>
@@ -520,7 +534,6 @@ function ProjectDetailContent({ id }: { id: string }) {
         project={project}
         tasks={tasks}
         computedProgress={computedProgress}
-        blockedCount={blockedCount}
       />
 
       <div className="pm-ptabs" role="tablist">
@@ -552,16 +565,16 @@ function ProjectDetailContent({ id }: { id: string }) {
           tasks={tasks}
         />
       )}
-      {tab === 'updates' && <ProjectUpdatesTab projectId={id} />}
+      {tab === 'updates' && <ProjectUpdatesTab projectId={id} composerRef={composerRef} />}
       {tab === 'activity' && <ProjectActivityTab projectId={id} />}
       {tab === 'settings' && (
         <ProjectSettingsTab project={project} onUpdate={handleProjectUpdate} />
       )}
 
       {fabAction && (
-        <button className="pm-fab" aria-label={fabAction} title={fabAction}>
+        <button className="pm-fab" aria-label={fabAction.label} title={fabAction.label} onClick={fabAction.onClick}>
           <Icons.Plus size={18} />
-          <span className="pm-fab-label">{fabAction}</span>
+          <span className="pm-fab-label">{fabAction.label}</span>
         </button>
       )}
     </>
