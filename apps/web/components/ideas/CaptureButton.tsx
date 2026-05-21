@@ -6,7 +6,7 @@ export default function CaptureButton() {
   return (
     <Link
       href="/ideas/capture"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-blue-600 text-white px-4 py-3 rounded-full shadow-lg hover:bg-blue-700 transition-colors"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-accent text-white px-4 py-3 rounded-full shadow-card hover:opacity-90 transition-opacity"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
