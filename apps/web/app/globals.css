@@ -6,6 +6,7 @@
 @import "./styles/pm-projects.css";
 @import "./styles/pm-planning.css";
 @import "./styles/pm-ideas.css";
+@import "./styles/pm-log.css";
 
 @tailwind base;
 @tailwind components;
