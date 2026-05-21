@@ -375,7 +375,29 @@
   flex: 1;
   min-width: 0;
 }
-.pm-plan-pin { font-size: 12px; }
+/* Pin toggle button — outline when unset, filled when pinned */
+.pm-plan-pin-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0;
+  filter: grayscale(1);
+  transition: opacity 0.15s, filter 0.15s;
+  flex-shrink: 0;
+}
+.pm-plan-row:hover .pm-plan-pin-btn,
+.pm-plan-collapsed-row:hover .pm-plan-pin-btn {
+  opacity: 0.4;
+}
+.pm-plan-pin-btn.is-pinned {
+  opacity: 1;
+  filter: none;
+}
+.pm-plan-pin-btn:hover { opacity: 1 !important; filter: none; }
 .pm-plan-tags {
   display: inline-flex;
   align-items: center;

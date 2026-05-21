@@ -864,7 +864,12 @@ function Spreadsheet({
                 onCommit={(v) => persistUpdate(p.id, { name: v as string })}
                 ariaLabel="Project name"
               />
-              {p.pinned && <span className="pm-plan-pin" title="Pinned">📌</span>}
+              <button
+                type="button"
+                className={'pm-plan-pin-btn' + (p.pinned ? ' is-pinned' : '')}
+                title={p.pinned ? 'Unpin project' : 'Pin to top'}
+                onClick={() => persistUpdate(p.id, { pinned: !p.pinned })}
+              >📌</button>
               <span className="pm-plan-tags">
                 <StatusPill value={p.status} />
                 {p.category && <span className="pm-plan-cat-chip">{p.category}</span>}
@@ -1026,7 +1031,12 @@ function Spreadsheet({
                       <Icons.Plus size={12} />
                     </button>
                     <span className="pm-plan-collapsed-name">{p.name}</span>
-                    {p.pinned && <span className="pm-plan-pin">📌</span>}
+                    <button
+                      type="button"
+                      className={'pm-plan-pin-btn' + (p.pinned ? ' is-pinned' : '')}
+                      title={p.pinned ? 'Unpin project' : 'Pin to top'}
+                      onClick={() => persistUpdate(p.id, { pinned: !p.pinned })}
+                    >📌</button>
                     <StatusPill value={p.status} />
                     <span className="pm-plan-collapsed-meta">
                       <span className="pm-plan-tag-mile">
