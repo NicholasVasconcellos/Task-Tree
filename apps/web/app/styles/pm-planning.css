@@ -1066,3 +1066,9 @@
   color: var(--accent);
   border-color: color-mix(in oklab, var(--accent) 40%, transparent);
 }
+
+/* Weights reset button in AI rail */
+.pm-weights-reset-btn { margin-top: 12px; width: 100%; }
+
+/* Sort indicator in page subhead */
+.pm-subhead-sort { font-family: var(--mono); }

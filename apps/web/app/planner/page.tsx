@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef, useCallback, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, Suspense } from 'react';
 import {
   getProjects,
   getTasks,
@@ -8,6 +8,7 @@ import {
   getMilestones,
   computeProjectPriority,
   projectPriorityTier,
+  DEFAULT_PROJECT_WEIGHTS,
 } from '@task-tree/shared';
 import type { Project, Task, Milestone, UpdateProjectInput } from '@task-tree/shared';
 import type { ProjectScoringWeights } from '@task-tree/shared';
@@ -24,7 +25,8 @@ import { DueIndicator } from '@/components/shell/DueIndicator';
 // Project extended with computed priority field for rendering
 type ScoredProject = Project & { _priority: number };
 
-const DEFAULT_WEIGHTS: ProjectScoringWeights = { impact: 1, urgency: 1, effort: 1, deadline: 1 };
+// Use shared constant instead of duplicating
+const DEFAULT_WEIGHTS = DEFAULT_PROJECT_WEIGHTS;
 
 const DEFAULT_COL_ORDER = ['name', 'impact', 'urgency', 'deadline', 'effort', 'priority'] as const;
 type ColId = (typeof DEFAULT_COL_ORDER)[number];
@@ -186,7 +188,7 @@ function useRowReorder<T extends { id: string }>(
   const [overId, setOverId]     = useState<string | null>(null);
   const [overEdge, setOverEdge] = useState<'top' | 'bottom' | 'left' | 'right'>(beforeEdge as 'top');
 
-  function reset() { setDragId(null); setOverId(null); setOverEdge(beforeEdge as 'top'); }
+  const reset = useCallback(() => { setDragId(null); setOverId(null); setOverEdge(beforeEdge as 'top'); }, [beforeEdge]);
 
   const onDragStart = useCallback((e: React.DragEvent, id: string) => {
     setDragId(id);
@@ -223,9 +225,9 @@ function useRowReorder<T extends { id: string }>(
     next.splice(toIdx, 0, moved);
     setOrder(next);
     reset();
-  }, [dragId, items, overEdge, afterEdge]);
+  }, [dragId, items, overEdge, afterEdge, setOrder, reset]);
 
-  const onDragEnd = useCallback(() => reset(), []);
+  const onDragEnd = useCallback(() => reset(), [reset]);
 
   return { dragId, overId, overEdge, onDragStart, onDragOver, onDragLeave, onDrop, onDragEnd };
 }
@@ -390,7 +392,7 @@ const STATUS_CYCLE = ['not_started', 'in_progress', 'blocked', 'complete'] as co
 function MilestoneTree({
   milestone, tasks, setTasks,
 }: {
-  milestone: Milestone | { id: string; title: string; description: string | null; position?: number | null; project_id?: string; execution_mode?: string; created_at?: string; updated_at?: string };
+  milestone: Pick<Milestone, 'id' | 'title' | 'description'>;
   tasks: Task[];
   setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
 }) {
@@ -745,8 +747,7 @@ function AIRail({
         ))}
         <div className="pm-formula">priority = (impact × urgency × deadline) / effort</div>
         <button
-          className="btn ghost"
-          style={{ marginTop: 12, width: '100%' }}
+          className="btn ghost pm-weights-reset-btn"
           onClick={() => setWeights({ impact: 1, urgency: 1, effort: 1, deadline: 1 })}
         >
           <Icons.Refresh size={13} /> Reset to 1.00
@@ -767,6 +768,52 @@ function AIRail({
         </p>
       </div>
     </aside>
+  );
+}
+
+// ------------------------------------------------------------------
+// SortHead — column header with drag-reorder + sort; module-level to
+// avoid remounting on every Spreadsheet render.
+// ------------------------------------------------------------------
+function SortHead({
+  id, colReorder, sortBy, sortDir, toggleSort,
+}: {
+  id: ColId;
+  colReorder: DragState;
+  sortBy: string;
+  sortDir: 'asc' | 'desc';
+  toggleSort: (field: string) => void;
+}) {
+  const def = COL_LABELS[id];
+  if (!def) return null;
+  const active    = sortBy === id;
+  const isColDrag = colReorder.dragId === id;
+  const dropLeft  = colReorder.overId === id && colReorder.overEdge === 'left';
+  const dropRight = colReorder.overId === id && colReorder.overEdge === 'right';
+  return (
+    <div
+      className={
+        'pm-plan-th col-drag' +
+        (active ? ' is-active' : '') +
+        (isColDrag ? ' is-dragging' : '') +
+        (dropLeft ? ' drop-left' : '') +
+        (dropRight ? ' drop-right' : '')
+      }
+      style={{ textAlign: def.align }}
+      draggable
+      onDragStart={(e) => colReorder.onDragStart(e, id)}
+      onDragOver={(e) => colReorder.onDragOver(e, id)}
+      onDragLeave={colReorder.onDragLeave}
+      onDrop={(e) => colReorder.onDrop(e, id)}
+      onDragEnd={colReorder.onDragEnd}
+      title="Drag to re-order · click to sort"
+    >
+      <button type="button" className="pm-plan-th-btn" onClick={() => toggleSort(id)}>
+        <span className="pm-plan-th-grip" aria-hidden><Icons.GripV size={10} /></span>
+        <span>{def.label}</span>
+        {active && <span className="pm-plan-th-arrow">{sortDir === 'asc' ? '↑' : '↓'}</span>}
+      </button>
+    </div>
   );
 }
 
@@ -803,52 +850,17 @@ function Spreadsheet({
     [colOrder],
   );
 
-  // Persist a single field update with optimistic rollback
+  // Persist a single field update with optimistic rollback.
+  // prev captured inside updater to avoid stale-closure on rapid edits.
   async function persistUpdate(id: string, patch: UpdateProjectInput) {
-    const prev = projects.find((p) => p.id === id);
-    // optimistic
-    setProjects((ps) => ps.map((p) => p.id === id ? { ...p, ...patch } : p));
+    let prev: Project | undefined;
+    setProjects((ps) => { prev = ps.find((p) => p.id === id); return ps.map((p) => p.id === id ? { ...p, ...patch } : p); });
     try {
       await updateProject(id, patch);
     } catch (err) {
       console.error('Failed to update project:', err);
-      // rollback
-      if (prev) setProjects((ps) => ps.map((p) => p.id === id ? prev : p));
+      setProjects((ps) => ps.map((p) => (p.id === id && prev) ? prev : p));
     }
-  }
-
-  function SortHead({ id }: { id: ColId }) {
-    const def = COL_LABELS[id];
-    if (!def) return null;
-    const active      = sortBy === id;
-    const isColDrag   = colReorder.dragId === id;
-    const dropLeft    = colReorder.overId === id && colReorder.overEdge === 'left';
-    const dropRight   = colReorder.overId === id && colReorder.overEdge === 'right';
-    return (
-      <div
-        className={
-          'pm-plan-th col-drag' +
-          (active ? ' is-active' : '') +
-          (isColDrag ? ' is-dragging' : '') +
-          (dropLeft ? ' drop-left' : '') +
-          (dropRight ? ' drop-right' : '')
-        }
-        style={{ textAlign: def.align }}
-        draggable
-        onDragStart={(e) => colReorder.onDragStart(e, id)}
-        onDragOver={(e) => colReorder.onDragOver(e, id)}
-        onDragLeave={colReorder.onDragLeave}
-        onDrop={(e) => colReorder.onDrop(e, id)}
-        onDragEnd={colReorder.onDragEnd}
-        title="Drag to re-order · click to sort"
-      >
-        <button type="button" className="pm-plan-th-btn" onClick={() => toggleSort(id)}>
-          <span className="pm-plan-th-grip" aria-hidden><Icons.GripV size={10} /></span>
-          <span>{def.label}</span>
-          {active && <span className="pm-plan-th-arrow">{sortDir === 'asc' ? '↑' : '↓'}</span>}
-        </button>
-      </div>
-    );
   }
 
   function renderCell(p: ScoredProject, colId: ColId, tier: 'high' | 'medium' | 'low', taskCt: number, msCt: number) {
@@ -856,7 +868,7 @@ function Spreadsheet({
     switch (colId) {
       case 'name':
         return (
-          <div className="pm-plan-cell main" key="name">
+          <div className="pm-plan-cell main">
             <div className="pm-plan-main-top">
               <EditableCell
                 className="pm-plan-name"
@@ -906,7 +918,7 @@ function Spreadsheet({
 
       case 'impact':
         return (
-          <div className="pm-plan-cell num" key="impact">
+          <div className="pm-plan-cell num">
             <ScoreCell
               value={p.impact} hue="check" label="Impact 1-10"
               onCommit={(v) => persistUpdate(p.id, { impact: v as number | null })}
@@ -916,7 +928,7 @@ function Spreadsheet({
 
       case 'urgency':
         return (
-          <div className="pm-plan-cell num" key="urgency">
+          <div className="pm-plan-cell num">
             <ScoreCell
               value={p.urgency_score} hue="warn" label="Urgency 1-10"
               onCommit={(v) => persistUpdate(p.id, { urgency_score: v as number | null })}
@@ -926,7 +938,7 @@ function Spreadsheet({
 
       case 'deadline':
         return (
-          <div className="pm-plan-cell num" key="deadline">
+          <div className="pm-plan-cell num">
             <EditableCell
               type="date" value={p.target_date}
               onCommit={(v) => persistUpdate(p.id, { target_date: v as string | null })}
@@ -947,7 +959,7 @@ function Spreadsheet({
 
       case 'effort':
         return (
-          <div className="pm-plan-cell num" key="effort">
+          <div className="pm-plan-cell num">
             <ScoreCell
               value={p.effort_score} hue="accent" label="Effort 1-10"
               onCommit={(v) => persistUpdate(p.id, { effort_score: v as number | null })}
@@ -957,7 +969,7 @@ function Spreadsheet({
 
       case 'priority':
         return (
-          <div className="pm-plan-cell num right" key="priority">
+          <div className="pm-plan-cell num right">
             <PriorityCell value={p._priority} tier={tier} />
           </div>
         );
@@ -983,7 +995,9 @@ function Spreadsheet({
           </button>
           <div className="pm-plan-th drag" aria-hidden />
           <div className="pm-plan-th chev" aria-hidden />
-          {colOrder.map((id) => <SortHead key={id} id={id} />)}
+          {colOrder.map((id) => (
+            <SortHead key={id} id={id} colReorder={colReorder} sortBy={sortBy} sortDir={sortDir} toggleSort={toggleSort} />
+          ))}
         </div>
 
         {/* Body */}
@@ -1085,7 +1099,9 @@ function Spreadsheet({
                   >
                     <Icons.Chevron size={12} />
                   </button>
-                  {colOrder.map((id) => renderCell(p, id, tier, taskCt, msCt))}
+                  {colOrder.map((id) => (
+                    <React.Fragment key={id}>{renderCell(p, id, tier, taskCt, msCt)}</React.Fragment>
+                  ))}
                 </div>
 
                 {open && (
@@ -1137,24 +1153,29 @@ function PlannerContent() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [aiRailOpen, setAiRailOpen] = useState(false);
 
-  // Load all data on mount
+  // Load all data on mount — active flag prevents stale response from setting state after unmount
   useEffect(() => {
+    let active = true;
     async function load() {
       try {
         const [ps, ts] = await Promise.all([getProjects(), getTasks()]);
+        if (!active) return;
         setProjects(ps);
         setTasks(ts);
         // Load all milestones in parallel per project
         const allMs = await Promise.all(ps.map((p) => getMilestones(p.id)));
+        if (!active) return;
         setMilestones(allMs.flat());
       } catch (err) {
+        if (!active) return;
         console.error('Failed to load planner data:', err);
         setError('Failed to load. Please refresh.');
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
     load();
+    return () => { active = false; };
   }, []);
 
   // Attach priority score to each project
@@ -1178,7 +1199,7 @@ function PlannerContent() {
       }),
     );
     setSortBy('manual');
-    // Persist positions
+    // Persist positions — individual failures swallowed; divergence is cosmetic and self-corrects on reload
     await Promise.all(
       updated.map((p) => updateProject(p.id, { plan_position: p.plan_position }).catch(console.error)),
     );
@@ -1260,7 +1281,7 @@ function PlannerContent() {
         <span className="sep">·</span>
         <span>{filtered.filter((p) => p.status === 'active').length} active</span>
         <span className="sep">·</span>
-        <span style={{ fontFamily: 'var(--mono)' }}>
+        <span className="pm-subhead-sort">
           sort: {sortBy}{sortBy !== 'manual' && ' ' + (sortDir === 'asc' ? '↑' : '↓')}
         </span>
         {sortBy === 'manual' && (
