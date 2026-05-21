@@ -97,8 +97,8 @@ export default function CalendarSettings() {
         <div
           className={`rounded-md px-3 py-2 text-sm ${
             notice.kind === "error"
-              ? "bg-red-50 text-red-700"
-              : "bg-green-50 text-green-700"
+              ? "bg-warn/10 text-warn"
+              : "bg-check/10 text-check"
           }`}
         >
           {notice.text}
@@ -106,14 +106,14 @@ export default function CalendarSettings() {
       )}
 
       {/* Connect / Disconnect */}
-      <div className="rounded border p-4">
+      <div className="rounded border border-rule bg-panel p-4">
         <h3 className="font-medium">Google Account</h3>
         {settings.connected ? (
           <div className="mt-2 flex items-center gap-3">
-            <span className="text-sm text-green-600">Connected</span>
+            <span className="text-sm text-check">Connected</span>
             <button
               onClick={handleDisconnect}
-              className="rounded bg-red-100 px-3 py-1 text-sm text-red-700 hover:bg-red-200"
+              className="rounded bg-warn/10 px-3 py-1 text-sm text-warn hover:bg-warn/20"
             >
               Disconnect
             </button>
@@ -121,7 +121,7 @@ export default function CalendarSettings() {
         ) : (
           <button
             onClick={handleConnect}
-            className="mt-2 rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
+            className="mt-2 rounded bg-accent px-4 py-2 text-white hover:opacity-90"
           >
             Connect Google Account
           </button>
@@ -129,15 +129,15 @@ export default function CalendarSettings() {
       </div>
 
       {/* Calendar Selection */}
-      <div className="rounded border p-4">
+      <div className="rounded border border-rule bg-panel p-4">
         <h3 className="font-medium">Calendar Selection</h3>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink-dim">
           Select which calendar to use for scheduling
         </p>
         <select
           value={settings.calendarId}
           onChange={(e) => updateSetting("calendarId", e.target.value)}
-          className="mt-2 rounded border px-3 py-1"
+          className="mt-2 rounded border border-rule bg-paper text-ink px-3 py-1"
         >
           <option value="primary">Primary Calendar</option>
           <option value="work">Work Calendar</option>
@@ -145,9 +145,9 @@ export default function CalendarSettings() {
       </div>
 
       {/* Working Hours */}
-      <div className="rounded border p-4">
+      <div className="rounded border border-rule bg-panel p-4">
         <h3 className="font-medium">Working Hours</h3>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink-dim">
           Schedule tasks only during these hours
         </p>
         <div className="mt-2 flex items-center gap-2">
@@ -157,7 +157,7 @@ export default function CalendarSettings() {
             onChange={(e) =>
               updateSetting("workingHoursStart", Number(e.target.value))
             }
-            className="rounded border px-2 py-1"
+            className="rounded border border-rule bg-paper text-ink px-2 py-1"
           >
             {Array.from({ length: 24 }, (_, i) => (
               <option key={i} value={i}>
@@ -171,7 +171,7 @@ export default function CalendarSettings() {
             onChange={(e) =>
               updateSetting("workingHoursEnd", Number(e.target.value))
             }
-            className="rounded border px-2 py-1"
+            className="rounded border border-rule bg-paper text-ink px-2 py-1"
           >
             {Array.from({ length: 24 }, (_, i) => (
               <option key={i} value={i}>
@@ -183,11 +183,11 @@ export default function CalendarSettings() {
       </div>
 
       {/* Auto-Schedule Toggle */}
-      <div className="rounded border p-4">
+      <div className="rounded border border-rule bg-panel p-4">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-medium">Auto-Schedule</h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-ink-dim">
               Automatically schedule high-priority tasks on your calendar
             </p>
           </div>
@@ -198,7 +198,7 @@ export default function CalendarSettings() {
               onChange={(e) => updateSetting("autoSchedule", e.target.checked)}
               className="peer sr-only"
             />
-            <div className="peer h-6 w-11 rounded-full bg-gray-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-focus:outline-none"></div>
+            <div className="peer h-6 w-11 rounded-full bg-rule after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-rule after:bg-paper after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-focus:outline-none"></div>
           </label>
         </div>
       </div>

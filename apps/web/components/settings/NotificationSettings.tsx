@@ -105,7 +105,7 @@ export default function NotificationSettings() {
         </div>
       </div>
 
-      {saving && <p className="text-sm text-gray-500">Saving...</p>}
+      {saving && <p className="text-sm text-ink-dim">Saving...</p>}
     </div>
   );
 }
