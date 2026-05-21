@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback, Suspense } from 'react';
 import { getIdeas, createIdea, updateIdea } from '@task-tree/shared';
-import type { Idea, IdeaStatus } from '@task-tree/shared';
-import type { UpdateIdeaInput } from '@task-tree/shared';
+import type { Idea, IdeaStatus, UpdateIdeaInput } from '@task-tree/shared';
 import { Icons } from '@/components/shell/Icons';
 import { StatusPill } from '@/components/shell/StatusPill';
 import { LABELS } from '@/lib/labels';
@@ -124,7 +123,7 @@ function IdeaGroup({ heading, subtitle, ideas, onStatusChange }: {
   ideas: Idea[];
   onStatusChange: (id: string, status: IdeaStatus) => void;
 }) {
-  if (!ideas || ideas.length === 0) return null;
+  if (ideas.length === 0) return null;
   return (
     <>
       <div className="pm-section-head">
@@ -149,7 +148,8 @@ function IdeaGroup({ heading, subtitle, ideas, onStatusChange }: {
 function IdeasPageContent() {
   const [ideas, setIdeas] = useState<Idea[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [mutationError, setMutationError] = useState<string | null>(null);
   const [filter, setFilter] = useState<IdeaStatus | 'all'>('all');
 
   // Load with stale-guard
@@ -163,7 +163,7 @@ function IdeasPageContent() {
       } catch (err) {
         if (!active) return;
         console.error('Failed to load ideas:', err);
-        setError('Failed to load ideas. Please refresh.');
+        setLoadError('Failed to load ideas. Please refresh.');
       } finally {
         if (active) setLoading(false);
       }
@@ -185,7 +185,7 @@ function IdeasPageContent() {
       setIdeas(prev => prev.map(i => i.id === tempId ? created : i));
     } catch (err) {
       console.error('Failed to create idea:', err);
-      setError('Failed to save idea. Please try again.');
+      setMutationError('Failed to save idea. Please try again.');
       setIdeas(prev => prev.filter(i => i.id !== tempId));
     }
   }, []);
@@ -202,6 +202,7 @@ function IdeasPageContent() {
     } catch (err) {
       console.error('Failed to update idea:', err);
       setIdeas(ps => ps.map(i => (i.id === id && prev) ? prev : i));
+      setMutationError('Failed to update status. Please try again.');
     }
   }, []);
 
@@ -212,12 +213,12 @@ function IdeasPageContent() {
 
   const grouped = useMemo(() => {
     const g: Record<IdeaStatus, Idea[]> = { new: [], processing: [], processed: [], archived: [] };
-    filtered.forEach(i => { g[i.status] = g[i.status] || []; g[i.status].push(i); });
+    filtered.forEach(i => { g[i.status].push(i); });
     return g;
   }, [filtered]);
 
   if (loading) return <div className="pm-empty">Loading ideas…</div>;
-  if (error) return <div className="pm-empty" style={{ color: 'var(--warn)' }}>{error}</div>;
+  if (loadError) return <div className="pm-empty" style={{ color: 'var(--warn)' }}>{loadError}</div>;
 
   return (
     <>
@@ -240,8 +241,16 @@ function IdeasPageContent() {
       {/* Inline capture composer */}
       <CaptureCompose onAdd={handleAdd} />
 
+      {/* Inline mutation error banner — stays visible alongside ideas */}
+      {mutationError && (
+        <div className="pm-mutation-error">
+          {mutationError}
+          <button className="pm-mutation-error-dismiss" onClick={() => setMutationError(null)}>✕</button>
+        </div>
+      )}
+
       {/* Filter chips */}
-      <div className="pm-toolbar" style={{ marginTop: 18 }}>
+      <div className="pm-toolbar pm-toolbar--filter">
         <span style={{ fontFamily: 'var(--sans)', fontSize: 11, color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>Filter</span>
         {(['all', 'new', 'processing', 'processed', 'archived'] as const).map(f => (
           <button
@@ -270,16 +279,22 @@ function IdeasPageContent() {
       ) : (
         <IdeaGroup
           heading={LABELS.status[filter as IdeaStatus]}
-          ideas={grouped[filter as IdeaStatus] || []}
+          ideas={grouped[filter as IdeaStatus]}
           onStatusChange={handleStatusChange}
         />
       )}
 
-      {/* Empty state */}
+      {/* Empty states */}
       {ideas.length === 0 && (
         <div className="pm-empty" style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 'var(--rad-lg)' }}>
           <div className="pm-empty-glyph">·</div>
           No ideas yet — capture one above.
+        </div>
+      )}
+      {ideas.length > 0 && filtered.length === 0 && (
+        <div className="pm-empty" style={{ background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 'var(--rad-lg)' }}>
+          <div className="pm-empty-glyph">·</div>
+          No ideas with this status.
         </div>
       )}
     </>
