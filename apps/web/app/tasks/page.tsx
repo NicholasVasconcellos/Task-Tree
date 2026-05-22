@@ -304,9 +304,9 @@ function TasksPageContent() {
         )}
       </div>
 
-      {/* Insights strip — wired to /api/ai/prioritize; only renders when insightsOn */}
+      {/* Insights strip — always mounted when enabled+on; cache avoids re-fetching on toggle */}
       {INSIGHTS_ENABLED && insightsOn && (
-        <InsightsStrip storageKey="tt:tasks:insightDismissed:v1" />
+        <InsightsStrip onClose={() => setInsightsOn(false)} />
       )}
 
       <TasksToolbar

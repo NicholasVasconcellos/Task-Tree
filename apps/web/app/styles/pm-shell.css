@@ -286,6 +286,89 @@ body.pm-hide-prefs-fab .prefs-btn { display: none !important; }
   flex-shrink: 0;
 }
 
+/* ---- Insights / flagged strip — shared across tasks + planner views ---- */
+.pm-flagged {
+  background: color-mix(in oklab, var(--warn) 6%, var(--paper));
+  border: 1px solid color-mix(in oklab, var(--warn) 30%, var(--rule));
+  border-radius: var(--rad-lg);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+}
+.pm-flagged .pm-flagged-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--warn) 20%, var(--paper));
+  color: var(--warn);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pm-flagged-body { flex: 1; min-width: 0; padding-right: 28px; }
+.pm-flagged-body h4 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.pm-flagged-body p {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--ink-dim);
+  margin: 0 0 8px;
+  line-height: 1.45;
+  font-style: italic;
+}
+.pm-flagged-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pm-flagged-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  font-size: 13px;
+  cursor: pointer;
+}
+.pm-flagged-item:hover { border-color: var(--ink-dim); }
+.pm-flagged-item .pm-flagged-title { flex: 1; font-weight: 500; }
+.pm-flagged-dismiss {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-mute);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.pm-flagged-dismiss:hover {
+  background: color-mix(in oklab, var(--warn) 12%, transparent);
+  border-color: color-mix(in oklab, var(--warn) 35%, var(--rule));
+  color: var(--ink);
+}
+.pm-flagged-dismiss:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 /* Variation switcher */
 .pm-variation-switch {
   display: inline-flex;
