@@ -1,7 +1,7 @@
 /* ============================================================
    pm-tasks.css — Tasks-view CSS
    Ported verbatim from Tasks View - Flow (Template)/pm/pm.css.
-   Excludes: pm-shell blocks (pm-main, pm-pill*, pm-due, pm-chip,
+   Excludes: pm-shell blocks (pm-main, pm-pill*, pm-due, pm-chip, pm-panel*, pm-table*,
    pm-progress-mini, pm-dd*, pm-variation-switch, pm-settings-*),
    row-fill, pm-flagged*, Projects, Planning, Ideas, Log views.
    ============================================================ */
@@ -221,76 +221,6 @@
 }
 .pm-input::placeholder { color: var(--ink-mute); }
 .pm-input:focus { outline: 2px solid color-mix(in oklab, var(--accent) 35%, transparent); outline-offset: 1px; border-color: var(--accent); }
-
-/* ----- Panels / cards ----- */
-.pm-panel {
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: var(--rad-lg);
-  overflow: hidden;
-}
-.pm-panel-head {
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--rule);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: color-mix(in oklab, var(--panel) 50%, var(--paper));
-}
-.pm-panel-head h3 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 16px;
-  margin: 0;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-}
-.pm-panel-body { padding: 18px; }
-.pm-panel-body.flush { padding: 0; }
-
-/* ----- Tables ----- */
-.pm-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 13px;
-}
-.pm-table thead th {
-  font-family: var(--sans);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink);
-  text-align: left;
-  font-weight: 700;
-  padding: 10px 14px;
-  background: color-mix(in oklab, var(--panel) 75%, var(--paper));
-  border-bottom: 1.5px solid color-mix(in oklab, var(--ink) 35%, var(--rule));
-}
-.pm-table thead th.right { text-align: right; }
-.pm-table tbody td {
-  padding: 9px 14px;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink);
-  vertical-align: middle;
-}
-.pm-table tbody td.right { text-align: right; }
-.pm-table tbody td.mono {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-mute);
-}
-.pm-table tbody tr:last-child td { border-bottom: none; }
-.pm-table tbody tr:hover td { background: color-mix(in oklab, var(--panel) 60%, var(--paper)); }
-.pm-table tbody tr.is-active td { background: color-mix(in oklab, var(--accent) 8%, var(--paper)); }
-.pm-table tbody tr { cursor: pointer; }
-.pm-table tbody tr.is-complete td .pm-task-title { text-decoration: line-through; opacity: 0.55; }
-/* Row is click-to-open-detail; suppress the browser's default focus ring
-   (which renders as a floating offset rectangle on <tr> elements in many
-   engines) — keep a clean :focus-visible style for keyboard users only. */
-.pm-task-row:focus { outline: none; }
-.pm-task-row:focus-visible td:first-child { box-shadow: inset 2px 0 0 0 var(--accent); }
 
 /* Checkbox cell */
 .pm-check {
