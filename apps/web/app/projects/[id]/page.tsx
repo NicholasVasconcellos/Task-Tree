@@ -9,6 +9,7 @@ import {
   getMilestones,
   getUpdates,
   createUpdate,
+  createTask,
   getActivityLog,
 } from '@task-tree/shared';
 import type { Project, Task, Milestone, Update, ActivityLogEntry } from '@task-tree/shared';
@@ -17,6 +18,8 @@ import { LABELS } from '@/lib/labels';
 import { Icons } from '@/components/shell/Icons';
 import { StatusPill } from '@/components/shell/StatusPill';
 import { DueIndicator } from '@/components/shell/DueIndicator';
+import { Modal } from '@/components/system/Modal';
+import { useFab } from '@/components/shell/FabContext';
 
 // ----- Tabs definition -----
 type Tab = 'tasks' | 'milestones' | 'updates' | 'activity' | 'settings';
@@ -272,31 +275,22 @@ function ProjectUpdatesTab({ projectId, composerRef }: { projectId: string; comp
 
   return (
     <>
-      {/* Composer */}
-      <div className="pm-update" style={{ marginBottom: 14 }}>
+      {/* Composer — .pm-update-composer gives a clear active/focused state */}
+      <div className="pm-update-composer">
         <textarea
           ref={composerRef}
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Write a project update…"
           rows={3}
-          style={{
-            width: '100%',
-            fontFamily: 'var(--serif)',
-            fontSize: 15,
-            color: 'var(--ink)',
-            background: 'transparent',
-            border: 'none',
-            outline: 'none',
-            resize: 'vertical',
-            lineHeight: 1.55,
-          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) handleAdd();
           }}
         />
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8 }}>
-          <button className="btn" onClick={handleAdd} disabled={!body.trim() || saving}>
+        <div className="pm-update-composer-foot">
+          <span><span className="kbd">⌘</span> + <span className="kbd">↵</span> to post</span>
+          <span className="spacer" />
+          <button onClick={handleAdd} disabled={!body.trim() || saving}>
             {saving ? 'Posting…' : 'Post update'}
           </button>
         </div>
@@ -458,6 +452,11 @@ function ProjectDetailContent({ id }: { id: string }) {
   const [tab, setTab] = useState<Tab>('tasks');
   // ref forwarded to the updates composer so FAB can focus it
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
+  // Inline new-task creation — adds the task to THIS project.
+  const [newTaskOpen, setNewTaskOpen] = useState(false);
+  const [newTaskTitle, setNewTaskTitle] = useState('');
+  const [newTaskError, setNewTaskError] = useState('');
+  const [newTaskSaving, setNewTaskSaving] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -487,21 +486,33 @@ function ProjectDetailContent({ id }: { id: string }) {
     setProject(updated);
   }, []);
 
-  // FAB handlers per tab — tasks only real action (opens new-task flow)
-  const fabHandlers: Partial<Record<Tab, { label: string; onClick: () => void }>> = {
-    tasks: {
-      label: 'New task',
-      onClick: () => router.push(`/tasks?new=1&project=${id}`),
-    },
-    updates: {
-      label: 'New update',
-      onClick: () => {
-        setTab('updates');
-        // focus composer on next tick after tab render
-        setTimeout(() => composerRef.current?.focus(), 0);
-      },
-    },
-  };
+  // Creates a task scoped to this project, inline — no navigation away.
+  async function handleCreateTask() {
+    const title = newTaskTitle.trim();
+    if (!title) { setNewTaskError('Title is required.'); return; }
+    setNewTaskSaving(true);
+    setNewTaskError('');
+    try {
+      const created = await createTask({ title, status: 'not_started', project_id: id });
+      setTasks((prev) => [created, ...prev]);
+      setNewTaskOpen(false);
+      setNewTaskTitle('');
+    } catch (err) {
+      console.error('Failed to create task:', err);
+      setNewTaskError('Failed to create task. Please try again.');
+    } finally {
+      setNewTaskSaving(false);
+    }
+  }
+
+  // Global FAB follows the active tab — new task, or jump to the update composer.
+  useFab(
+    tab === 'updates' ? 'New update' : 'New task',
+    tab === 'updates'
+      ? () => { setTab('updates'); setTimeout(() => composerRef.current?.focus(), 0); }
+      : () => setNewTaskOpen(true),
+    [tab],
+  );
 
   if (loading) {
     return <div className="pm-empty">Loading project…</div>;
@@ -519,8 +530,6 @@ function ProjectDetailContent({ id }: { id: string }) {
     tasks: tasks.length,
     milestones: milestones.length,
   };
-
-  const fabAction = fabHandlers[tab];
 
   return (
     <>
@@ -571,11 +580,18 @@ function ProjectDetailContent({ id }: { id: string }) {
         <ProjectSettingsTab project={project} onUpdate={handleProjectUpdate} />
       )}
 
-      {fabAction && (
-        <button className="pm-fab" aria-label={fabAction.label} title={fabAction.label} onClick={fabAction.onClick}>
-          <Icons.Plus size={18} />
-          <span className="pm-fab-label">{fabAction.label}</span>
-        </button>
+      {newTaskOpen && (
+        <Modal
+          title="New task"
+          intro="Give it a name. You can fill in the details after."
+          value={newTaskTitle}
+          onChange={(v) => { setNewTaskTitle(v); setNewTaskError(''); }}
+          onClose={() => { setNewTaskOpen(false); setNewTaskTitle(''); setNewTaskError(''); }}
+          onConfirm={handleCreateTask}
+          confirmLabel={newTaskSaving ? 'Creating…' : 'Create'}
+          error={newTaskError}
+          placeholder="Task title…"
+        />
       )}
     </>
   );

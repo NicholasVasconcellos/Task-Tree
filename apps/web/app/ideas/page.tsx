@@ -6,6 +6,8 @@ import type { Idea, IdeaStatus, UpdateIdeaInput } from '@task-tree/shared';
 import { Icons } from '@/components/shell/Icons';
 import { StatusPill } from '@/components/shell/StatusPill';
 import { LABELS } from '@/lib/labels';
+import { bodyToPlainText } from '@/lib/richtext';
+import { useFab } from '@/components/shell/FabContext';
 
 const SOURCE_OPTIONS = ['shower', 'walk', 'meeting', 'reading', 'dream', 'other'] as const;
 
@@ -21,11 +23,13 @@ function relativeTime(iso: string): string {
 }
 
 // ---- Capture composer (Option A — single composer with textarea + meta row) ----
-function CaptureCompose({ onAdd }: { onAdd: (title: string, body: string, source: string) => void }) {
+function CaptureCompose({ onAdd, titleRef }: {
+  onAdd: (title: string, body: string, source: string) => void;
+  titleRef: React.RefObject<HTMLTextAreaElement | null>;
+}) {
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [source, setSource] = useState<string>('shower');
-  const titleRef = useRef<HTMLTextAreaElement>(null);
 
   function submit() {
     if (!title.trim()) return;
@@ -75,6 +79,8 @@ function CaptureCompose({ onAdd }: { onAdd: (title: string, body: string, source
 
 // ---- Single idea card ----
 function IdeaCard({ idea, onStatusChange }: { idea: Idea; onStatusChange: (id: string, status: IdeaStatus) => void }) {
+  // Body may be plain text or a JSON-stringified rich-text doc — flatten it.
+  const bodyText = idea.body ? bodyToPlainText(idea.body) : '';
   return (
     <div className="pm-idea">
       <div className="pm-idea-head">
@@ -82,7 +88,7 @@ function IdeaCard({ idea, onStatusChange }: { idea: Idea; onStatusChange: (id: s
         <span className="pm-idea-id">{idea.id.slice(0, 8)}</span>
       </div>
       <div className="pm-idea-title">{idea.title}</div>
-      {idea.body && <div className="pm-idea-body">{idea.body}</div>}
+      {bodyText && <div className="pm-idea-body">{bodyText}</div>}
       <div className="pm-idea-foot">
         <span className="pm-idea-source">
           {idea.source ? `via ${idea.source}, ` : ''}{relativeTime(idea.created_at)}
@@ -151,6 +157,8 @@ function IdeasPageContent() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [mutationError, setMutationError] = useState<string | null>(null);
   const [filter, setFilter] = useState<IdeaStatus | 'all'>('all');
+  // Composer title field — focused when the FAB fires.
+  const captureRef = useRef<HTMLTextAreaElement>(null);
 
   // Load with stale-guard
   useEffect(() => {
@@ -217,6 +225,12 @@ function IdeasPageContent() {
     return g;
   }, [filtered]);
 
+  // FAB on this page jumps straight to the inline capture composer.
+  useFab('Capture idea', () => {
+    captureRef.current?.focus();
+    captureRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, []);
+
   if (loading) return <div className="pm-empty">Loading ideas…</div>;
   if (loadError) return <div className="pm-empty" style={{ color: 'var(--warn)' }}>{loadError}</div>;
 
@@ -239,7 +253,7 @@ function IdeasPageContent() {
       </div>
 
       {/* Inline capture composer */}
-      <CaptureCompose onAdd={handleAdd} />
+      <CaptureCompose onAdd={handleAdd} titleRef={captureRef} />
 
       {/* Inline mutation error banner — stays visible alongside ideas */}
       {mutationError && (

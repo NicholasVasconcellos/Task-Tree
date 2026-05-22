@@ -16,6 +16,7 @@ import { Icons } from '@/components/shell/Icons';
 import { StatusPill } from '@/components/shell/StatusPill';
 import { projectColor } from '@/components/shell/project-color';
 import { Modal } from '@/components/system/Modal';
+import { useFab } from '@/components/shell/FabContext';
 
 // Status filter options for the in-page subhead filter
 const STATUS_FILTERS: { label: string; value: ProjectStatus | 'all' }[] = [
@@ -87,6 +88,9 @@ function ProjectsPageContent() {
   // Summary counts
   const activeCount = projects.filter((p) => p.status === 'active').length;
   const onHoldCount = projects.filter((p) => p.status === 'on_hold').length;
+
+  // Global FAB → new-project modal.
+  useFab('New project', () => setCreateOpen(true), []);
 
   if (loading) {
     return <div className="pm-empty">Loading projects…</div>;

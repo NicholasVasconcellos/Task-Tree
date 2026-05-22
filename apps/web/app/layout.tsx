@@ -6,7 +6,8 @@ import { PrefsProvider } from "@/components/system/PrefsProvider";
 import { CosmosBackground } from "@/components/system/CosmosBackground";
 import { TopBar } from "@/components/shell/TopBar";
 import { KeyboardNav } from "@/components/shell/KeyboardNav";
-import CaptureButton from "@/components/ideas/CaptureButton";
+import Fab from "@/components/shell/Fab";
+import { FabProvider } from "@/components/shell/FabContext";
 import "./globals.css";
 
 // Variable fonts — no `weight`; each binds a CSS var consumed by the token layer.
@@ -59,8 +60,10 @@ export default function RootLayout({
         <PrefsProvider>
           <CosmosBackground />
           <TopBar />
-          <main className="pm-main">{children}</main>
-          <CaptureButton />
+          <FabProvider>
+            <main className="pm-main">{children}</main>
+            <Fab />
+          </FabProvider>
           <KeyboardNav />
         </PrefsProvider>
       </body>

@@ -21,6 +21,7 @@ import TaskKanbanView from '@/components/tasks/TaskKanbanView';
 import TaskDetailOverlay from '@/components/tasks/TaskDetailOverlay';
 import { InsightsStrip } from '@/components/insights/InsightsStrip';
 import { INSIGHTS_ENABLED } from '@/lib/insights';
+import { useFab } from '@/components/shell/FabContext';
 
 // Urgency/status sort order — mirrors prototype
 const URGENCY_ORDER: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, none: 4 };
@@ -249,6 +250,9 @@ function TasksPageContent() {
     }
     return { totalCount: tasks.length, completeCount: complete, blockedCount: blocked, overdueCount: overdue };
   }, [tasks]);
+
+  // Global FAB → new-task modal.
+  useFab('New task', () => setNewTaskOpen(true), []);
 
   if (loading) {
     return (

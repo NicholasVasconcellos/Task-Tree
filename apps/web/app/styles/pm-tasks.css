@@ -735,13 +735,16 @@
   border: 1px solid var(--rule);
   border-radius: var(--rad-md);
   background: var(--paper);
-  padding: 10px 12px 8px;
+  padding: 12px 14px 10px;
   margin-bottom: 12px;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
+/* Active state — clear, emphatic cue that the box is focused. */
 .pm-update-composer:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
+  background: color-mix(in oklab, var(--accent) 5%, var(--paper));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent),
+              0 10px 28px -16px color-mix(in oklab, var(--accent) 70%, transparent);
 }
 .pm-update-composer textarea {
   width: 100%;
@@ -749,16 +752,35 @@
   background: transparent;
   font-family: var(--serif);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ink);
+  caret-color: var(--accent);
   resize: none;
   outline: none;
   padding: 0;
-  min-height: 22px;
+  min-height: 24px;
+  transition: font-size 160ms ease, min-height 160ms ease;
+}
+/* Focused — text grows and the box opens up so writing feels deliberate. */
+.pm-update-composer:focus-within textarea {
+  font-size: 15.5px;
+  min-height: 76px;
 }
 .pm-update-composer textarea::placeholder {
   color: var(--ink-mute);
   font-style: italic;
+}
+.pm-update-composer:focus-within textarea::placeholder {
+  color: color-mix(in oklab, var(--accent) 55%, var(--ink-mute));
+}
+.pm-update-composer-foot .kbd {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--ink-dim);
 }
 .pm-update-composer-foot {
   display: flex;
@@ -1256,6 +1278,27 @@
   outline: 2px solid color-mix(in oklab, var(--accent) 50%, transparent);
   outline-offset: 2px;
   color: var(--paper);
+}
+/* Glass themes — var(--ink)/var(--paper) collapse to white-on-transparent
+   here, so the modal buttons need an explicit solid treatment. */
+[data-theme="cosmos"] .pm-modal-btn,
+[data-theme="nocturne"] .pm-modal-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+[data-theme="cosmos"] .pm-modal-btn:hover,
+[data-theme="nocturne"] .pm-modal-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+[data-theme="cosmos"] .pm-modal-btn.primary,
+[data-theme="nocturne"] .pm-modal-btn.primary,
+[data-theme="cosmos"] .pm-modal-btn.primary:hover,
+[data-theme="nocturne"] .pm-modal-btn.primary:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c0e16;
+  border-color: rgba(255, 255, 255, 0.92);
 }
 
 /* Columns picker rows */
