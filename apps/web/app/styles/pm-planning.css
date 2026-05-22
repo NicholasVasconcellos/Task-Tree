@@ -1072,3 +1072,39 @@
 
 /* Sort indicator in page subhead */
 .pm-subhead-sort { font-family: var(--mono); }
+
+/* ---- Insights panel in AI rail (PR 8b — verbatim from pm.css) ----------- */
+.pm-insights {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  padding: 22px 26px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.pm-insights h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+.pm-insights p { margin: 0 0 0.8em; }
+.pm-insights p:last-child { margin-bottom: 0; }
+.pm-insights strong { font-weight: 600; }
+.pm-insights em { font-style: italic; color: var(--accent); }
+/* Focus-item list inside the rail insights section */
+.pm-plan-rail-focus {
+  margin: 8px 0 0;
+  padding: 0 0 0 16px;
+  list-style: disc;
+}
+.pm-plan-rail-focus-item {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--ink-dim);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}

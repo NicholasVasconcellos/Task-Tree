@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useRef, useCallback, Suspense } from 'react';
+import { PlanInsights } from '@/components/insights/InsightsStrip';
+import { INSIGHTS_ENABLED } from '@/lib/insights';
 import {
   getProjects,
   getTasks,
@@ -767,6 +769,14 @@ function AIRail({
             : 'Nothing has slipped its planned date yet.'}
         </p>
       </div>
+
+      {/* Claude's read — wired to /api/ai/plan when INSIGHTS_ENABLED */}
+      {INSIGHTS_ENABLED && (
+        <div className="pm-plan-rail-section">
+          <h4>Claude&apos;s read</h4>
+          <PlanInsights />
+        </div>
+      )}
     </aside>
   );
 }

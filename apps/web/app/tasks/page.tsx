@@ -19,6 +19,8 @@ import TaskListView from '@/components/tasks/TaskListView';
 import TaskTreeView from '@/components/tasks/TaskTreeView';
 import TaskKanbanView from '@/components/tasks/TaskKanbanView';
 import TaskDetailOverlay from '@/components/tasks/TaskDetailOverlay';
+import { InsightsStrip } from '@/components/insights/InsightsStrip';
+import { INSIGHTS_ENABLED } from '@/lib/insights';
 
 // Urgency/status sort order — mirrors prototype
 const URGENCY_ORDER: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, none: 4 };
@@ -52,6 +54,9 @@ function TasksPageContent() {
 
   // View state
   const [viewMode, setViewMode] = useState<ViewMode>('list');
+
+  // Insights toggle (persisted via localStorage inside the component)
+  const [insightsOn, setInsightsOn] = useState(false);
 
   // Filter state
   const [query, setQuery] = useState('');
@@ -269,6 +274,16 @@ function TasksPageContent() {
           <p className="pm-page-lede">Everything on the table, threaded by what depends on what.</p>
         </div>
         <div className="pm-page-actions">
+          {INSIGHTS_ENABLED && (
+            <button
+              className={'pm-toolbtn' + (insightsOn ? ' is-active' : '')}
+              onClick={() => setInsightsOn((o) => !o)}
+              title="Toggle AI insights"
+            >
+              <Icons.Spark size={13} />
+              <span>Insights</span>
+            </button>
+          )}
           <button className="btn ghost" onClick={() => setNewTaskOpen(true)}>
             <Icons.Plus size={14} /> New task
           </button>
@@ -288,6 +303,11 @@ function TasksPageContent() {
           </>
         )}
       </div>
+
+      {/* Insights strip — wired to /api/ai/prioritize; only renders when insightsOn */}
+      {INSIGHTS_ENABLED && insightsOn && (
+        <InsightsStrip storageKey="tt:tasks:insightDismissed:v1" />
+      )}
 
       <TasksToolbar
         viewMode={viewMode}

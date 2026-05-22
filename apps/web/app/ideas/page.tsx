@@ -6,6 +6,7 @@ import type { Idea, IdeaStatus, UpdateIdeaInput } from '@task-tree/shared';
 import { Icons } from '@/components/shell/Icons';
 import { StatusPill } from '@/components/shell/StatusPill';
 import { LABELS } from '@/lib/labels';
+import { INSIGHTS_ENABLED } from '@/lib/insights';
 
 const SOURCE_OPTIONS = ['shower', 'walk', 'meeting', 'reading', 'dream', 'other'] as const;
 
@@ -151,6 +152,8 @@ function IdeasPageContent() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [mutationError, setMutationError] = useState<string | null>(null);
   const [filter, setFilter] = useState<IdeaStatus | 'all'>('all');
+  // Insights toggle — flagged off until INSIGHTS_ENABLED; no AI route matches ideas view well
+  const [insightsOn, setInsightsOn] = useState(false);
 
   // Load with stale-guard
   useEffect(() => {
@@ -227,7 +230,18 @@ function IdeasPageContent() {
           <h1>Ideas</h1>
           <p className="pm-page-lede">A net for things you&apos;d otherwise lose. The Processor turns the good ones into real plans.</p>
         </div>
-        <div className="pm-page-actions" />
+        <div className="pm-page-actions">
+          {INSIGHTS_ENABLED && (
+            <button
+              className={'pm-toolbtn' + (insightsOn ? ' is-active' : '')}
+              onClick={() => setInsightsOn((o) => !o)}
+              title="Toggle AI insights"
+            >
+              <Icons.Spark size={13} />
+              <span>Insights</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="pm-page-subhead">
@@ -237,6 +251,17 @@ function IdeasPageContent() {
         <span className="sep">·</span>
         <span>{ideas.filter(i => i.status === 'processed').length} processed</span>
       </div>
+
+      {/* Insights strip — flagged off; no AI route cleanly matches ideas insights */}
+      {INSIGHTS_ENABLED && insightsOn && (
+        <div className="pm-flagged" style={{ marginBottom: 16, position: 'relative' }}>
+          <div className="pm-flagged-icon"><Icons.Spark size={16} /></div>
+          <div className="pm-flagged-body">
+            <h4>Ideas insights</h4>
+            <p>AI insights for ideas are coming soon.</p>
+          </div>
+        </div>
+      )}
 
       {/* Inline capture composer */}
       <CaptureCompose onAdd={handleAdd} />
