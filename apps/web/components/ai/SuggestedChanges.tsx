@@ -62,7 +62,7 @@ export default function SuggestedChanges({
         {onDismiss && (
           <button
             onClick={onDismiss}
-            className="px-3 py-1.5 text-xs font-medium rounded bg-panel text-ink-dim hover:opacity-80"
+            className="px-3 py-1.5 text-xs font-medium rounded bg-panel text-ink-dim hover:bg-paper"
           >
             Dismiss
           </button>

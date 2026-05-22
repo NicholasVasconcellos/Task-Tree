@@ -68,7 +68,7 @@ export default function ArchiveSuggestions({
         </h3>
         <button
           onClick={handleAcceptAll}
-          className="text-sm text-ready hover:opacity-80 font-medium"
+          className="text-sm text-accent hover:opacity-80 font-medium"
         >
           Accept All
         </button>

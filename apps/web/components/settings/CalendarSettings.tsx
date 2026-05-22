@@ -198,7 +198,7 @@ export default function CalendarSettings() {
               onChange={(e) => updateSetting("autoSchedule", e.target.checked)}
               className="peer sr-only"
             />
-            <div className="peer h-6 w-11 rounded-full bg-rule after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-rule after:bg-paper after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-focus:outline-none"></div>
+            <div className="peer h-6 w-11 rounded-full bg-ink-mute after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-rule after:bg-white after:transition-all after:content-[''] peer-checked:bg-accent peer-checked:after:translate-x-full peer-focus:outline-none"></div>
           </label>
         </div>
       </div>
