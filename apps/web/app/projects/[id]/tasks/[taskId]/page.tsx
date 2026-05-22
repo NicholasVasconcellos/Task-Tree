@@ -1,12 +1,11 @@
-import TaskDetail from "@/components/tasks/TaskDetail";
+import { redirect } from 'next/navigation';
 
 interface ProjectTaskPageProps {
   params: Promise<{ id: string; taskId: string }>;
 }
 
-export default async function ProjectTaskPage({
-  params,
-}: ProjectTaskPageProps) {
+// Task detail is now an overlay on /tasks — redirect to it
+export default async function ProjectTaskPage({ params }: ProjectTaskPageProps) {
   const { taskId } = await params;
-  return <TaskDetail taskId={taskId} />;
+  redirect('/tasks?task=' + taskId);
 }

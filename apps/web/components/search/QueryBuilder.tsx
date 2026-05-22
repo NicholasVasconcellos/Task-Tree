@@ -62,13 +62,13 @@ export default function QueryBuilder({
   };
 
   return (
-    <div className="rounded-lg border border-gray-200 p-4">
+    <div className="rounded-lg border border-rule bg-paper p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-medium text-gray-700">Query Builder</h3>
+        <h3 className="text-sm font-medium text-ink">Query Builder</h3>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-500">Combine with:</span>
+          <span className="text-xs text-ink-mute">Combine with:</span>
           <select
-            className="rounded border border-gray-300 px-2 py-1 text-xs"
+            className="rounded border border-rule bg-paper text-ink px-2 py-1 text-xs"
             value={logic}
             onChange={(e) => setLogic(e.target.value as FilterLogic)}
           >
@@ -92,21 +92,21 @@ export default function QueryBuilder({
       <div className="mt-3 flex items-center gap-2">
         <button
           onClick={addCondition}
-          className="rounded bg-gray-100 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-200"
+          className="rounded bg-panel px-3 py-1.5 text-sm text-ink hover:opacity-80"
         >
           Add Condition
         </button>
         {conditions.length > 0 && (
           <button
             onClick={runQuery}
-            className="rounded bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
+            className="rounded bg-accent px-3 py-1.5 text-sm text-white hover:opacity-90"
           >
             Run Query
           </button>
         )}
       </div>
 
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-warn">{error}</p>}
     </div>
   );
 }

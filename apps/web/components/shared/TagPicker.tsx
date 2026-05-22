@@ -29,7 +29,7 @@ export default function TagPicker({
   }, [propTags]);
 
   if (tags.length === 0) {
-    return <p className="text-xs text-gray-400">No tags available.</p>;
+    return <p className="text-xs text-ink-mute">No tags available.</p>;
   }
 
   return (
@@ -43,8 +43,8 @@ export default function TagPicker({
             onClick={() => onToggle(tag.id)}
             className={`rounded-full border px-2 py-0.5 text-xs transition-colors ${
               selected
-                ? "border-blue-400 ring-1 ring-blue-300"
-                : "border-transparent hover:border-gray-300"
+                ? "border-accent ring-1 ring-accent/40"
+                : "border-transparent hover:border-rule"
             }`}
           >
             <TagChip tag={tag} />

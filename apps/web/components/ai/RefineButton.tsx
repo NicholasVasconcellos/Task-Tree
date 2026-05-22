@@ -58,7 +58,7 @@ export default function RefineButton({
       <button
         onClick={() => setIsOpen(true)}
         disabled={loading}
-        className="inline-flex items-center px-3 py-1 text-xs font-medium rounded bg-indigo-100 text-indigo-700 hover:bg-indigo-200 disabled:opacity-50"
+        className="inline-flex items-center px-3 py-1 text-xs font-medium rounded bg-accent/10 text-accent hover:bg-accent/20 disabled:opacity-50"
       >
         {loading ? "Loading..." : "Refine"}
       </button>

@@ -68,11 +68,11 @@ export default function TagManager({ objectId, objectType }: TagManagerProps) {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-700">Tags</span>
+        <span className="text-sm font-medium text-ink">Tags</span>
         <button
           type="button"
           onClick={() => setShowCreate(!showCreate)}
-          className="text-xs text-blue-600 hover:underline"
+          className="text-xs text-accent hover:underline"
         >
           + New Tag
         </button>
@@ -98,7 +98,7 @@ export default function TagManager({ objectId, objectType }: TagManagerProps) {
               key={tag.id}
               type="button"
               onClick={() => handleToggle(tag.id)}
-              className="rounded-full border border-dashed border-gray-300 px-2 py-0.5 text-xs text-gray-500 hover:border-blue-400 hover:text-blue-600"
+              className="rounded-full border border-dashed border-rule px-2 py-0.5 text-xs text-ink-dim hover:border-accent hover:text-accent"
             >
               + {tag.name}
             </button>
@@ -113,20 +113,20 @@ export default function TagManager({ objectId, objectType }: TagManagerProps) {
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Tag name"
-            className="rounded-md border border-gray-300 px-2 py-1 text-sm"
+            className="rounded-md border border-rule bg-paper text-ink px-2 py-1 text-sm"
           />
           <input
             type="color"
             value={newColor}
             onChange={(e) => setNewColor(e.target.value)}
-            className="h-8 w-8 cursor-pointer rounded border border-gray-300"
+            className="h-8 w-8 cursor-pointer rounded border border-rule"
             title="Pick a color"
           />
           <button
             type="button"
             onClick={handleCreate}
             disabled={!newName.trim()}
-            className="rounded-md bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+            className="rounded-md bg-accent px-3 py-1 text-sm text-white hover:opacity-90 disabled:opacity-50"
           >
             Create
           </button>

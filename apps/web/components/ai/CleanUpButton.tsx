@@ -36,11 +36,11 @@ export default function CleanUpButton({ onSuggestions }: CleanUpButtonProps) {
       <button
         onClick={handleCleanUp}
         disabled={loading}
-        className="inline-flex items-center gap-2 rounded-md bg-amber-100 px-4 py-2 text-sm font-medium text-amber-700 hover:bg-amber-200 disabled:opacity-50"
+        className="inline-flex items-center gap-2 rounded-md bg-ready/10 px-4 py-2 text-sm font-medium text-ready hover:bg-ready/20 disabled:opacity-50"
       >
         {loading ? "Running..." : "Clean Up"}
       </button>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-warn">{error}</p>}
     </div>
   );
 }

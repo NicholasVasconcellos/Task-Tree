@@ -67,13 +67,13 @@ export default function SavedFilters({
   };
 
   return (
-    <div className="rounded-lg border border-gray-200 p-4">
+    <div className="rounded-lg border border-rule bg-paper p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-medium text-gray-700">Saved Filters</h3>
+        <h3 className="text-sm font-medium text-ink">Saved Filters</h3>
         {currentConditions.length > 0 && (
           <button
             onClick={() => setShowSave(!showSave)}
-            className="text-sm text-blue-600 hover:text-blue-800"
+            className="text-sm text-accent hover:opacity-80"
           >
             Save Current
           </button>
@@ -84,14 +84,14 @@ export default function SavedFilters({
         <div className="mb-3 flex items-center gap-2">
           <input
             type="text"
-            className="flex-1 rounded border border-gray-300 px-2 py-1.5 text-sm"
+            className="flex-1 rounded border border-rule bg-paper text-ink px-2 py-1.5 text-sm"
             placeholder="Filter name"
             value={saveName}
             onChange={(e) => setSaveName(e.target.value)}
           />
           <button
             onClick={handleSave}
-            className="rounded bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
+            className="rounded bg-accent px-3 py-1.5 text-sm text-white hover:opacity-90"
           >
             Save
           </button>
@@ -99,23 +99,23 @@ export default function SavedFilters({
       )}
 
       {filters.length === 0 ? (
-        <p className="text-sm text-gray-400">No saved filters yet.</p>
+        <p className="text-sm text-ink-mute">No saved filters yet.</p>
       ) : (
         <div className="space-y-1">
           {filters.map((filter) => (
             <div
               key={filter.id}
-              className="flex items-center justify-between rounded px-2 py-1.5 hover:bg-gray-50"
+              className="flex items-center justify-between rounded px-2 py-1.5 hover:bg-panel"
             >
               <button
                 onClick={() => handleSelect(filter)}
-                className="text-sm text-gray-700 hover:text-blue-600"
+                className="text-sm text-ink hover:text-accent"
               >
                 {filter.name}
               </button>
               <button
                 onClick={() => handleDelete(filter.id)}
-                className="text-xs text-red-500 hover:text-red-700"
+                className="text-xs text-warn hover:opacity-80"
               >
                 Delete
               </button>

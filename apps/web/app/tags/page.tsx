@@ -17,8 +17,8 @@ export default function TagsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-gray-900">Tags</h1>
-      <p className="text-sm text-gray-500">
+      <h1 className="text-2xl font-bold text-ink">Tags</h1>
+      <p className="text-sm text-ink-dim">
         View all ideas, projects, and tasks grouped by tag.
       </p>
       <div className="flex flex-wrap gap-2">

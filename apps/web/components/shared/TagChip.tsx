@@ -8,8 +8,9 @@ interface TagChipProps {
 }
 
 export default function TagChip({ tag, onRemove }: TagChipProps) {
-  const backgroundColor = tag.color ? `${tag.color}20` : "#e5e7eb";
-  const color = tag.color ?? "#6b7280";
+  // Use tag's own color if set, else fall back to token vars
+  const backgroundColor = tag.color ? `${tag.color}20` : "var(--tag-bg)";
+  const color = tag.color ?? "var(--tag-ink)";
 
   return (
     <span

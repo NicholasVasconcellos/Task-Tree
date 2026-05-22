@@ -1,0 +1,101 @@
+/* ----- Log — verbatim port from Flow prototype pm.css ----- */
+
+.pm-log-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  overflow: hidden;
+}
+.pm-log-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 110px;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--rule);
+  align-items: flex-start;
+  cursor: default;
+}
+.pm-log-row.is-expandable { cursor: pointer; }
+.pm-log-row:last-child { border-bottom: none; }
+.pm-log-row:hover { background: color-mix(in oklab, var(--panel) 50%, transparent); }
+.pm-log-row .pm-log-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  color: var(--ink-dim);
+}
+.pm-log-row.is-ai .pm-log-avatar {
+  background: color-mix(in oklab, var(--accent) 18%, var(--paper));
+  border-color: color-mix(in oklab, var(--accent) 30%, transparent);
+  color: var(--accent);
+}
+.pm-log-body { min-width: 0; }
+.pm-log-headline {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.pm-log-headline .actor { font-weight: 600; }
+.pm-log-headline .verb { color: var(--ink-dim); }
+.pm-log-headline .verb.type { font-style: italic; }
+.pm-log-headline .target {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.pm-log-time {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+  text-align: right;
+}
+
+/* Diff panel */
+.pm-log-diff {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.pm-log-diff > div {
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-sm);
+  background: color-mix(in oklab, var(--panel) 50%, var(--paper));
+}
+.pm-log-diff .diff-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.pm-log-diff .diff-prev .diff-label { color: var(--warn); }
+.pm-log-diff .diff-next .diff-label { color: var(--check); }
+.pm-log-diff .diff-kv { color: var(--ink); display: block; }
+.pm-log-diff .k { color: var(--ink-mute); }
+
+/* Toolbar filter-group label */
+.pm-log-filter-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-right: 4px;
+}

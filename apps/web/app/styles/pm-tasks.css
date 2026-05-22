@@ -1,0 +1,1353 @@
+/* ============================================================
+   pm-tasks.css — Tasks-view CSS
+   Ported verbatim from Tasks View - Flow (Template)/pm/pm.css.
+   Excludes: pm-shell blocks (pm-main, pm-pill*, pm-due, pm-chip, pm-panel*, pm-table*,
+   pm-progress-mini, pm-dd*, pm-variation-switch, pm-settings-*),
+   row-fill, pm-flagged*, Projects, Planning, Ideas, Log views.
+   ============================================================ */
+
+/* Page header — title + meta + actions in one strip */
+.pm-page-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+.pm-page-head h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 36px;
+  letter-spacing: -0.022em;
+  margin: 0;
+  color: var(--ink);
+}
+.pm-page-head .pm-page-lede {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-dim);
+  font-size: 16px;
+  margin: 0;
+  max-width: 60ch;
+  line-height: 1.45;
+}
+.pm-page-head .pm-page-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.pm-page-subhead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-mute);
+  font-size: 12px;
+  margin: 6px 0 24px;
+  letter-spacing: 0.02em;
+}
+.pm-page-subhead .sep { opacity: 0.5; }
+
+/* Section heads inside pages */
+.pm-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+  margin: 28px 0 16px;
+}
+.pm-section-head h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink);
+}
+.pm-section-head .index {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+/* ----- Toolbars / filter rows ----- */
+.pm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  background: var(--paper);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.pm-toolbar .spacer { flex: 1; }
+
+/* Stacked toolbar — rows for each filter category. Each row wraps
+   internally if there isn't enough horizontal space; rows themselves
+   never collapse onto one another. */
+.pm-toolbar.is-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px 10px;
+}
+.pm-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 30px;
+}
+.pm-toolbar-row .spacer { flex: 1; }
+.pm-toolbar-row + .pm-toolbar-row {
+  border-top: 1px dashed var(--rule);
+  padding-top: 8px;
+}
+.pm-toolbar-row .pm-row-label {
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-right: 4px;
+  flex-shrink: 0;
+  min-width: 52px;
+}
+
+/* Ghost icon button shown inline in the toolbar (Sort, etc.) */
+.pm-toolbtn {
+  appearance: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  padding: 5px 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-dim);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.pm-toolbtn:hover { color: var(--ink); border-color: var(--ink-dim); }
+.pm-toolbtn[aria-pressed="true"],
+.pm-toolbtn.is-active {
+  color: var(--accent);
+  border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  background: color-mix(in oklab, var(--accent) 10%, var(--paper));
+}
+.pm-toolbtn .pm-toolbtn-value {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-mute);
+  border-left: 1px solid var(--rule);
+  padding-left: 7px;
+  margin-left: 1px;
+}
+.pm-toolbtn.is-active .pm-toolbtn-value {
+  color: var(--accent);
+  border-color: color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+/* Segmented control (view switcher, etc.) */
+.pm-seg {
+  display: inline-flex;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 3px;
+  border-radius: var(--rad-pill);
+}
+.pm-seg button {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: var(--rad-pill);
+  padding: 5px 12px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-dim);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pm-seg button:hover { color: var(--ink); }
+.pm-seg button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 1px 4px rgba(0,0,0,0.06);
+}
+.pm-seg button svg { opacity: 0.7; }
+
+/* Select-like dropdowns */
+.pm-select {
+  appearance: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  padding: 6px 28px 6px 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-dim) 50%),
+    linear-gradient(135deg, var(--ink-dim) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 10px) 50%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+.pm-select:hover { border-color: var(--ink-dim); }
+.pm-select:focus { outline: 2px solid color-mix(in oklab, var(--accent) 35%, transparent); outline-offset: 1px; }
+
+.pm-input {
+  appearance: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  padding: 6px 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  min-width: 160px;
+}
+.pm-input::placeholder { color: var(--ink-mute); }
+.pm-input:focus { outline: 2px solid color-mix(in oklab, var(--accent) 35%, transparent); outline-offset: 1px; border-color: var(--accent); }
+
+/* Checkbox cell */
+.pm-check {
+  appearance: none;
+  width: 16px; height: 16px;
+  border: 1.4px solid var(--ink-mute);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: all 120ms ease;
+}
+.pm-check:hover { border-color: var(--ink-dim); }
+.pm-check:checked {
+  background: var(--check);
+  border-color: var(--check);
+}
+.pm-check:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px; top: 1px;
+  width: 5px; height: 9px;
+  border: solid var(--paper);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+[data-theme="cosmos"] .pm-check:checked::after,
+[data-theme="nocturne"] .pm-check:checked::after { border-color: #0c0e16; }
+
+/* ----- Tasks: list view ----- */
+.pm-task-title {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pm-task-title .pm-sub-arrow {
+  font-family: var(--mono);
+  color: var(--ink-mute);
+  font-size: 11px;
+  margin-right: 4px;
+}
+/* IMPORTANT: .pm-cell-title is a <td>. Don't set display:flex on it —
+   that opts the cell out of the table layout's column-width algorithm
+   and the browser ends up rendering it as a free-standing flex box
+   that visually floats slightly off the column rails (most visible on
+   subtask rows with no description, where the cell's natural intrinsic
+   width differs from its column width). Use table-cell layout for the
+   td itself; lay out the inner content with the already-flex
+   .pm-task-title wrapper. */
+.pm-task-row .pm-cell-title {
+  vertical-align: middle;
+}
+.pm-task-row .pm-cell-title > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pm-task-row .pm-cell-title .pm-tree-toggle {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ink-mute);
+  flex-shrink: 0;
+}
+.pm-task-row .pm-cell-title .pm-tree-toggle.is-leaf { visibility: hidden; }
+.pm-task-row .pm-cell-title .pm-tree-toggle svg {
+  transition: transform 140ms ease;
+}
+.pm-task-row .pm-cell-title .pm-tree-toggle.is-open svg { transform: rotate(90deg); }
+.pm-task-row .pm-cell-meta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-mute);
+  margin-left: 26px;
+  margin-top: 2px;
+}
+
+/* ----- Tree view ----- */
+.pm-tree {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  padding: 6px 0;
+}
+.pm-tree-group + .pm-tree-group { border-top: 1px solid var(--rule); }
+.pm-tree-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 18px 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px dashed transparent;
+}
+.pm-tree-row:hover { background: color-mix(in oklab, var(--panel) 50%, transparent); }
+.pm-tree-row.is-active { background: color-mix(in oklab, var(--accent) 8%, var(--paper)); }
+.pm-tree-row.level-0 { padding-left: 12px; }
+.pm-tree-row.level-1 { padding-left: 36px; }
+.pm-tree-row.level-2 { padding-left: 60px; }
+.pm-tree-row.level-3 { padding-left: 84px; }
+.pm-tree-row.is-project {
+  background: color-mix(in oklab, var(--panel) 60%, var(--paper));
+  border-bottom: 1px solid var(--rule);
+  padding-top: 12px; padding-bottom: 12px;
+}
+.pm-tree-row.is-project .pm-tree-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.pm-tree-row.is-milestone {
+  background: color-mix(in oklab, var(--panel) 30%, var(--paper));
+}
+.pm-tree-row.is-milestone .pm-tree-name {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+.pm-tree-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pm-tree-name-cell .pm-tree-toggle {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ink-mute);
+  flex-shrink: 0;
+}
+.pm-tree-name-cell .pm-tree-toggle.is-leaf { visibility: hidden; }
+.pm-tree-name-cell .pm-tree-toggle svg { transition: transform 140ms ease; }
+.pm-tree-name-cell .pm-tree-toggle.is-open svg { transform: rotate(90deg); }
+
+/* ----- Kanban ----- */
+.pm-kanban {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  min-height: 60vh;
+}
+@media (max-width: 1100px) { .pm-kanban { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) { .pm-kanban { grid-template-columns: 1fr; } }
+
+.pm-kcol {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+.pm-kcol.is-drop-target {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 8%, var(--panel));
+}
+.pm-kcol-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+}
+.pm-kcol-head .pm-kcol-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+}
+.pm-kcol-head .pm-kcol-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+}
+.pm-kcol-add {
+  appearance: none;
+  background: transparent;
+  border: 1px dashed var(--rule);
+  color: var(--ink-mute);
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 8px 10px;
+  margin: 0 10px 10px;
+  border-radius: var(--rad-md);
+  cursor: pointer;
+  text-align: left;
+}
+.pm-kcol-add:hover { color: var(--ink); border-color: var(--ink-dim); }
+.pm-kcol-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 10px 12px;
+  flex: 1;
+}
+
+.pm-kcard {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  padding: 11px 12px 10px;
+  cursor: grab;
+  position: relative;
+  transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+}
+.pm-kcard:hover { border-color: var(--ink-dim); }
+.pm-kcard.is-dragging { opacity: 0.4; transform: scale(0.98); }
+.pm-kcard .pm-kcard-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.pm-kcard .pm-kcard-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.pm-kcard .pm-kcard-project {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+}
+
+/* ----- Task detail panel (slide-in) ----- */
+.pm-overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in oklab, var(--bg) 50%, black 50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 200ms ease, backdrop-filter 200ms ease;
+}
+.pm-overlay.is-open { opacity: 0.4; pointer-events: auto; }
+
+/* Backdrop variations — set on the overlay via data-backdrop, picked
+   from the Tweaks panel. The default ("dim") preserves the previous
+   behavior; the others address legibility of the detail panel over
+   the cosmos / nocturne glass themes. */
+.pm-overlay[data-backdrop="blur"].is-open {
+  opacity: 1;
+  background: color-mix(in oklab, black 38%, transparent);
+  backdrop-filter: blur(8px) saturate(0.95);
+  -webkit-backdrop-filter: blur(8px) saturate(0.95);
+}
+.pm-overlay[data-backdrop="frost"].is-open {
+  opacity: 1;
+  background: color-mix(in oklab, black 20%, transparent);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+}
+.pm-overlay[data-backdrop="darken"].is-open {
+  opacity: 1;
+  background: rgba(8, 9, 14, 0.74);
+}
+.pm-overlay[data-backdrop="gradient"].is-open {
+  opacity: 1;
+  background: linear-gradient(
+    to right,
+    rgba(6, 7, 14, 0.35) 0%,
+    rgba(6, 7, 14, 0.55) 40%,
+    rgba(6, 7, 14, 0.85) 100%
+  );
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.pm-detail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(540px, 100vw);
+  background: var(--paper);
+  border-left: 1px solid var(--rule);
+  z-index: 81;
+  transform: translateX(100%);
+  transition: transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px -12px rgba(0,0,0,0.18);
+}
+.pm-detail.is-open { transform: translateX(0); }
+
+/* For glass themes (cosmos/nocturne) the default --paper is translucent.
+   When a backdrop variation is active we want the panel itself to read
+   solidly against whatever's behind it. */
+.pm-detail[data-backdrop="darken"],
+.pm-detail[data-backdrop="gradient"] {
+  background: color-mix(in oklab, var(--paper) 70%, #14181d);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+}
+.pm-detail[data-backdrop="frost"] {
+  backdrop-filter: blur(28px) saturate(1.2);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  background: color-mix(in oklab, var(--paper) 60%, rgba(20, 24, 29, 0.6));
+}
+.pm-detail[data-backdrop="blur"] {
+  backdrop-filter: blur(22px) saturate(1.1);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  background: color-mix(in oklab, var(--paper) 50%, rgba(20, 24, 29, 0.55));
+}
+.pm-detail-head {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pm-detail-head .pm-detail-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+.pm-detail-head h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.pm-detail-head .pm-detail-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pm-detail-close {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  width: 28px; height: 28px;
+  border-radius: var(--rad-md);
+  cursor: pointer;
+  color: var(--ink-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pm-detail-close:hover { color: var(--ink); border-color: var(--ink-dim); }
+.pm-detail-body {
+  padding: 18px 22px 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+.pm-detail-section {
+  margin-bottom: 22px;
+}
+.pm-detail-section h4 {
+  font-family: var(--sans);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-mute);
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.pm-detail-section p { margin: 0; line-height: 1.55; font-family: var(--serif); font-size: 15px; color: var(--ink); }
+.pm-detail-section p.empty { color: var(--ink-mute); font-style: italic; font-family: var(--sans); font-size: 13px; }
+
+.pm-kv {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+}
+.pm-kv dt { color: var(--ink-mute); font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; padding-top: 3px; }
+.pm-kv dd { margin: 0; color: var(--ink); font-family: var(--sans); }
+.pm-kv dd.mono { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+
+/* Project-link dt/dd row inside the task detail KV */
+.pm-kv .pm-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.pm-kv .pm-project-link:hover { text-decoration: underline; }
+.pm-kv .pm-project-link .pm-project-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Dependency chain */
+.pm-deps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pm-dep-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+.pm-dep-row:hover { border-color: var(--ink-dim); }
+.pm-dep-row .pm-dep-arrow {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.pm-dep-row .pm-dep-title {
+  flex: 1;
+  color: var(--ink);
+  font-weight: 500;
+}
+.pm-dep-row .pm-dep-id {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-mute);
+}
+
+/* Inline rich-text editor look (TipTap stand-in) */
+.pm-richtext {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.pm-richtext p { margin: 0 0 0.8em; }
+.pm-richtext code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Updates feed (task detail updates section) */
+.pm-updates {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pm-update {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  padding: 16px 18px;
+}
+.pm-update-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+.pm-update-head .author { color: var(--ink); font-weight: 600; }
+.pm-update-body {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.pm-updates-empty {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-mute);
+  font-size: 13px;
+  padding: 4px 0 6px;
+}
+
+/* ============================================================
+   Update composer (Task detail · Updates section)
+   Mirrors the project update card style. Compose-then-post pattern.
+   ============================================================ */
+.pm-update-composer {
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  background: var(--paper);
+  padding: 12px 14px 10px;
+  margin-bottom: 12px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+/* Active state — clear, emphatic cue that the box is focused. */
+.pm-update-composer:focus-within {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 5%, var(--paper));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent),
+              0 10px 28px -16px color-mix(in oklab, var(--accent) 70%, transparent);
+}
+.pm-update-composer textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  caret-color: var(--accent);
+  resize: none;
+  outline: none;
+  padding: 0;
+  min-height: 24px;
+  transition: font-size 160ms ease, min-height 160ms ease;
+}
+/* Focused — text grows and the box opens up so writing feels deliberate. */
+.pm-update-composer:focus-within textarea {
+  font-size: 15.5px;
+  min-height: 76px;
+}
+.pm-update-composer textarea::placeholder {
+  color: var(--ink-mute);
+  font-style: italic;
+}
+.pm-update-composer:focus-within textarea::placeholder {
+  color: color-mix(in oklab, var(--accent) 55%, var(--ink-mute));
+}
+.pm-update-composer-foot .kbd {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--ink-dim);
+}
+.pm-update-composer-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink-mute);
+}
+.pm-update-composer-foot .spacer { flex: 1; }
+.pm-update-composer-foot button {
+  appearance: none;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  border-radius: var(--rad-sm);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.pm-update-composer-foot button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+[data-theme="cosmos"] .pm-update-composer-foot button,
+[data-theme="nocturne"] .pm-update-composer-foot button {
+  background: color-mix(in oklab, var(--accent) 40%, var(--paper));
+  color: var(--ink);
+  border-color: color-mix(in oklab, var(--accent) 50%, transparent);
+}
+.pm-update.is-task {
+  padding: 12px 14px;
+}
+.pm-update.is-task .pm-update-head {
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+.pm-update.is-task .pm-update-body {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Empty state */
+.pm-empty {
+  padding: 60px 28px;
+  text-align: center;
+  color: var(--ink-mute);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+}
+.pm-empty .pm-empty-glyph {
+  font-family: var(--display);
+  font-size: 56px;
+  color: var(--ink-mute);
+  opacity: 0.4;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+/* Timestamp w/ relative + absolute readout */
+.pm-time-stack {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.01em;
+}
+.pm-time-stack .pm-time-rel {
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+.pm-time-stack .pm-time-sep { opacity: 0.5; }
+.pm-time-stack .pm-time-abs { font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  .pm-time-stack { flex-direction: column; align-items: flex-end; gap: 1px; }
+  .pm-time-stack .pm-time-sep { display: none; }
+}
+
+/* Print niceties */
+@media print {
+  .pm-toolbar, .prefs-btn, .prefs-panel, .pm-detail, .pm-overlay { display: none !important; }
+}
+
+/* ============================================================
+   Sort popover — anchored to a toolbar button (relative parent).
+   Lightweight; uses the existing pm-chip / pm-toolbtn vocabulary.
+   ============================================================ */
+.pm-sort-anchor { position: relative; }
+.pm-sort-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  min-width: 240px;
+  /* Solid paper background — the cosmos/glass themes get their own
+     overrides below that compose backdrop-filter with a more opaque
+     fill so the option list stays legible over the animated bg. */
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  box-shadow: 0 12px 32px -10px rgba(0,0,0,0.25);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+[data-theme="cosmos"] .pm-sort-popover,
+[data-theme="nocturne"] .pm-sort-popover {
+  /* Override the translucent --paper with a near-opaque ink so the
+     popover reads as a proper modal, plus blur the cosmos behind. */
+  background: color-mix(in oklab, #14181d 86%, rgba(255, 255, 255, 0.08));
+  border-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  box-shadow: 0 16px 40px -10px rgba(0,0,0,0.55);
+}
+.pm-sort-popover .pm-sort-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 6px;
+  border-bottom: 1px dashed var(--rule);
+  margin-bottom: 4px;
+}
+.pm-sort-popover .pm-sort-head .label {
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.pm-sort-popover .pm-sort-head .dir {
+  display: inline-flex;
+  gap: 4px;
+}
+.pm-sort-popover .pm-sort-head .dir button {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-sm);
+  padding: 2px 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+.pm-sort-popover .pm-sort-head .dir button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--accent) 14%, var(--paper));
+  color: var(--accent);
+  border-color: color-mix(in oklab, var(--accent) 35%, transparent);
+}
+.pm-sort-option {
+  appearance: none;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--ink);
+  padding: 7px 10px;
+  border-radius: var(--rad-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pm-sort-option:hover { background: color-mix(in oklab, var(--panel) 70%, transparent); }
+.pm-sort-option .check {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  opacity: 0;
+}
+.pm-sort-option[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--accent) 10%, var(--paper));
+  color: var(--accent);
+}
+.pm-sort-option[aria-pressed="true"] .check { opacity: 1; }
+
+/* ============================================================
+   Customizable table columns
+   - Draggable <th> for reorder
+   - Cell helpers used by COLUMN_REGISTRY render functions
+   ============================================================ */
+.pm-th-drag {
+  cursor: grab;
+  user-select: none;
+  position: relative;
+}
+.pm-th-drag:active { cursor: grabbing; }
+.pm-th-drag .pm-th-grip {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 4px;
+  color: var(--ink-mute);
+  opacity: 0;
+  transition: opacity 120ms ease;
+  transform: translateY(-0.5px);
+}
+.pm-th-drag:hover .pm-th-grip { opacity: 0.7; }
+.pm-th-drag.is-dragging {
+  opacity: 0.4;
+}
+.pm-th-drag.is-drop-target {
+  box-shadow: inset 3px 0 0 0 var(--accent);
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+}
+.pm-th-drag.is-drop-target .pm-th-grip { opacity: 1; color: var(--accent); }
+
+/* Column resize handle — sits on the right edge of each <th> with a
+   generous (8px) hit area, cursor:col-resize, and a thin accent bar
+   that fades in on hover/drag. Stops propagation so the header's
+   reorder-drag and the row's open-detail click don't fire. While
+   resizing, `.pm-table.is-resizing` disables hover effects so the
+   table doesn't flicker. */
+.pm-th-resize {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  width: 9px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: none;
+}
+.pm-th-resize-bar {
+  width: 2px;
+  height: 60%;
+  background: var(--accent);
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 120ms ease, height 120ms ease;
+}
+.pm-th-drag:hover .pm-th-resize-bar,
+.pm-th-resize:hover .pm-th-resize-bar {
+  opacity: 0.35;
+}
+.pm-th-resize:hover .pm-th-resize-bar { opacity: 0.7; height: 70%; }
+.pm-th-drag.is-resizing .pm-th-resize-bar {
+  opacity: 1;
+  height: 100%;
+}
+.pm-table.is-resizing { cursor: col-resize; }
+.pm-table.is-resizing tbody tr:hover td { background: inherit; }
+.pm-table.is-resizing thead th { pointer-events: none; }
+.pm-table.is-resizing .pm-th-resize { pointer-events: auto; }
+
+/* Cell helpers used by the registry's render fns. Allow wrapping so
+   long descriptions, project names, and parent titles stay legible
+   rather than clipping with "...". Row height adapts to content; the
+   td padding is tightened above to compensate. */
+.pm-cell-task-desc {
+  color: var(--ink-mute);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  margin-top: 3px;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.pm-cell-mono {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+.pm-cell-text {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-dim);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.4;
+}
+.pm-cell-desc {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.45;
+  display: block;
+}
+.pm-cell-project {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-dim);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.35;
+}
+.pm-cell-project > span:first-child { margin-top: 4px; }
+
+/* Columns toolbar button — extends pm-toolbtn pill, shows count badge. */
+.pm-cols-btn .pm-toolbtn-value {
+  min-width: 18px;
+  text-align: center;
+}
+
+/* ============================================================
+   Modal scrim + chrome shared with the columns picker.
+   Centered, max-width card with header / body / footer rows.
+   ============================================================ */
+.pm-modal-scrim {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in oklab, #0b0e12 55%, transparent);
+  z-index: 80;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8vh 16px 16px;
+  animation: pm-modal-fade 140ms ease;
+}
+[data-theme="paper"] .pm-modal-scrim,
+[data-theme="sepia"] .pm-modal-scrim,
+[data-theme="dawn"] .pm-modal-scrim {
+  background: color-mix(in oklab, #0b0e12 32%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+@keyframes pm-modal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.pm-modal {
+  width: min(560px, 100%);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-lg);
+  box-shadow: 0 24px 60px -16px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+  overflow: hidden;
+  animation: pm-modal-pop 180ms cubic-bezier(.2,.8,.2,1);
+}
+[data-theme="cosmos"] .pm-modal,
+[data-theme="nocturne"] .pm-modal {
+  background: color-mix(in oklab, #14181d 92%, rgba(255, 255, 255, 0.05));
+  border-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  box-shadow: 0 28px 70px -20px rgba(0,0,0,0.7);
+}
+@keyframes pm-modal-pop {
+  from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pm-modal-head {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pm-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pm-modal-title-row h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.pm-modal-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-mute);
+}
+.pm-modal-close {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-sm);
+  width: 26px; height: 26px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-mute);
+  cursor: pointer;
+}
+.pm-modal-close:hover { color: var(--ink); border-color: var(--ink-dim); }
+.pm-modal-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--rad-md);
+  background: color-mix(in oklab, var(--panel) 40%, var(--paper));
+  color: var(--ink-mute);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.pm-modal-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent);
+}
+.pm-modal-search input {
+  appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  flex: 1;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+}
+.pm-modal-search-x {
+  appearance: none; background: transparent; border: none;
+  color: var(--ink-mute);
+  font-family: var(--mono); font-size: 11px; cursor: pointer;
+  padding: 2px 4px;
+}
+.pm-modal-search-x:hover { color: var(--ink); }
+.pm-modal-body {
+  overflow: auto;
+  padding: 8px 8px 10px;
+  flex: 1 1 auto;
+}
+.pm-modal-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-family: var(--serif); font-style: italic;
+  color: var(--ink-mute);
+}
+.pm-modal-foot {
+  padding: 10px 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: color-mix(in oklab, var(--panel) 30%, var(--paper));
+}
+.pm-modal-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+}
+.pm-modal-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-dim);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--rad-md);
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+.pm-modal-btn:hover { border-color: var(--ink-dim); }
+/* Ghost variant explicitly darkens text on hover. Scoped so it
+   doesn't clobber the primary variant's --paper text color
+   (which would turn primary into dark-on-dark / "invisible" /
+   visually-blank — the previously-reported "white button" bug). */
+.pm-modal-btn.ghost:hover { color: var(--ink); }
+.pm-modal-btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.pm-modal-btn.primary:hover {
+  background: color-mix(in oklab, var(--ink) 88%, var(--accent));
+  border-color: color-mix(in oklab, var(--ink) 88%, var(--accent));
+  color: var(--paper);
+}
+.pm-modal-btn.primary:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 50%, transparent);
+  outline-offset: 2px;
+  color: var(--paper);
+}
+/* Glass themes — var(--ink)/var(--paper) collapse to white-on-transparent
+   here, so the modal buttons need an explicit solid treatment. */
+[data-theme="cosmos"] .pm-modal-btn,
+[data-theme="nocturne"] .pm-modal-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+[data-theme="cosmos"] .pm-modal-btn:hover,
+[data-theme="nocturne"] .pm-modal-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+[data-theme="cosmos"] .pm-modal-btn.primary,
+[data-theme="nocturne"] .pm-modal-btn.primary,
+[data-theme="cosmos"] .pm-modal-btn.primary:hover,
+[data-theme="nocturne"] .pm-modal-btn.primary:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c0e16;
+  border-color: rgba(255, 255, 255, 0.92);
+}
+
+/* Columns picker rows */
+.pm-cols-group { margin: 6px 0 10px; }
+.pm-cols-group-head {
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding: 6px 10px 4px;
+  border-bottom: 1px dashed var(--rule);
+  margin-bottom: 2px;
+}
+.pm-cols-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--rad-sm);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.pm-cols-row:hover { background: color-mix(in oklab, var(--panel) 50%, transparent); }
+.pm-cols-row.is-on { background: color-mix(in oklab, var(--accent) 7%, transparent); }
+.pm-cols-row.is-locked { cursor: default; opacity: 0.7; }
+.pm-cols-label {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  flex: 1;
+}
+.pm-cols-key {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-mute);
+  padding: 2px 6px;
+  background: color-mix(in oklab, var(--panel) 50%, transparent);
+  border-radius: 4px;
+}
+.pm-cols-tag {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+

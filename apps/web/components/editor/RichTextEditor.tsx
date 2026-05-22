@@ -26,8 +26,8 @@ function ToolbarButton({
       onClick={onClick}
       className={`px-2 py-1 text-sm rounded ${
         active
-          ? 'bg-gray-700 text-white'
-          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          ? 'bg-ink text-paper'
+          : 'bg-panel text-ink hover:opacity-80'
       }`}
     >
       {children}
@@ -64,9 +64,9 @@ export default function RichTextEditor({
   if (!editor) return null;
 
   return (
-    <div className="border rounded-lg overflow-hidden">
+    <div className="border border-rule rounded-lg overflow-hidden">
       {/* Formatting toolbar */}
-      <div className="flex flex-wrap gap-1 p-2 border-b bg-gray-50">
+      <div className="flex flex-wrap gap-1 p-2 border-b border-rule bg-panel">
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBold().run()}
           active={editor.isActive('bold')}
@@ -80,7 +80,7 @@ export default function RichTextEditor({
           Italic
         </ToolbarButton>
 
-        <span className="w-px bg-gray-300 mx-1" />
+        <span className="w-px bg-rule mx-1" />
 
         <ToolbarButton
           onClick={() =>
@@ -107,7 +107,7 @@ export default function RichTextEditor({
           H3
         </ToolbarButton>
 
-        <span className="w-px bg-gray-300 mx-1" />
+        <span className="w-px bg-rule mx-1" />
 
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBulletList().run()}
@@ -122,7 +122,7 @@ export default function RichTextEditor({
           Numbered List
         </ToolbarButton>
 
-        <span className="w-px bg-gray-300 mx-1" />
+        <span className="w-px bg-rule mx-1" />
 
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleCodeBlock().run()}

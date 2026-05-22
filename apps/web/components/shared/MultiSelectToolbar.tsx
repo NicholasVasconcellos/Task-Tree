@@ -52,8 +52,8 @@ export default function MultiSelectToolbar({
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2">
-      <span className="text-sm font-medium text-blue-700">
+    <div className="flex items-center gap-3 rounded-lg border border-accent/30 bg-accent/5 px-4 py-2">
+      <span className="text-sm font-medium text-accent">
         {selectedIds.length} selected
       </span>
 
@@ -61,13 +61,13 @@ export default function MultiSelectToolbar({
       <button
         type="button"
         onClick={() => setShowTagPicker(!showTagPicker)}
-        className="rounded-md border border-gray-300 bg-white px-3 py-1 text-sm hover:bg-gray-50"
+        className="rounded-md border border-rule bg-paper text-ink px-3 py-1 text-sm hover:bg-panel"
       >
         Assign Tag
       </button>
 
       {showTagPicker && (
-        <div className="absolute mt-24 z-10 rounded-md border bg-white p-2 shadow-lg">
+        <div className="absolute mt-24 z-10 rounded-md border border-rule bg-paper p-2 shadow-card">
           <TagPicker
             selectedTagIds={[]}
             onToggle={handleBulkTagAssign}
@@ -83,7 +83,7 @@ export default function MultiSelectToolbar({
           const status = e.target.value as TaskStatus;
           if (status) handleBulkStatusChange(status);
         }}
-        className="rounded-md border border-gray-300 bg-white px-3 py-1 text-sm"
+        className="rounded-md border border-rule bg-paper text-ink px-3 py-1 text-sm"
       >
         <option value="">Change Status...</option>
         {statusOptions.map((s) => (
@@ -96,7 +96,7 @@ export default function MultiSelectToolbar({
       <button
         type="button"
         onClick={onClear}
-        className="ml-auto text-sm text-gray-500 hover:text-gray-700"
+        className="ml-auto text-sm text-ink-dim hover:text-ink"
       >
         Clear
       </button>

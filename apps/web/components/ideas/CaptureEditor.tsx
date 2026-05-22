@@ -68,25 +68,25 @@ export default function CaptureEditor() {
         <button
           onClick={() => handleSave(false)}
           disabled={saving}
-          className="px-4 py-2 bg-blue-600 text-white text-sm rounded hover:bg-blue-700 disabled:opacity-50"
+          className="px-4 py-2 bg-accent text-white text-sm rounded hover:opacity-90 disabled:opacity-50"
         >Save</button>
         <button
           onClick={() => handleSave(true)}
           disabled={saving}
-          className="px-4 py-2 bg-gray-600 text-white text-sm rounded hover:bg-gray-700 disabled:opacity-50"
+          className="px-4 py-2 bg-ink text-paper text-sm rounded hover:opacity-80 disabled:opacity-50"
         >Save &amp; Close</button>
       </div>
 
       <div className="mt-6 flex gap-2">
         <button
           disabled
-          className="px-3 py-1.5 text-xs border rounded text-gray-400 cursor-not-allowed"
+          className="px-3 py-1.5 text-xs border border-rule rounded text-ink-mute cursor-not-allowed"
         >
           Process with AI (Coming Soon)
         </button>
         <button
           disabled
-          className="px-3 py-1.5 text-xs border rounded text-gray-400 cursor-not-allowed"
+          className="px-3 py-1.5 text-xs border border-rule rounded text-ink-mute cursor-not-allowed"
         >
           Refine with AI (Coming Soon)
         </button>

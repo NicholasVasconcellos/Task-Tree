@@ -1,0 +1,437 @@
+/* ----- Themes -----
+   Each theme defines ink, paper, and an accent in oklch.
+   Shared semantic role: bg / paper / panel / ink / ink-dim / ink-mute /
+                         rule / accent / tag-bg / tag-ink / selection /
+                         code-bg / shadow.
+*/
+[data-theme="paper"] {
+  --bg: #f4ecdc;
+  --paper: #faf3e3;
+  --panel: #f1e8d3;
+  --ink: #2b2520;
+  --ink-dim: #6b5e51;
+  --ink-mute: #8a7e6e;
+  --rule: #d8cbae;
+  --accent: oklch(0.55 0.12 60);
+  --tag-bg: #ebdfc3;
+  --tag-ink: #5a4a36;
+  --check: oklch(0.52 0.13 145);
+  --warn: oklch(0.55 0.16 30);
+  --ready: oklch(0.55 0.16 245);
+  --selection: #e3d3a8;
+  --code-bg: #ece1c5;
+  --shadow: 0 1px 0 rgba(0,0,0,0.04), 0 8px 24px -12px rgba(74,55,30,0.25);
+}
+[data-theme="sepia"] {
+  --bg: #efe2c4;
+  --paper: #f4e8cc;
+  --panel: #e9dab8;
+  --ink: #3a2a18;
+  --ink-dim: #6e553c;
+  --ink-mute: #8d7355;
+  --rule: #d3bf94;
+  --accent: oklch(0.5 0.14 40);
+  --tag-bg: #e2cfa4;
+  --tag-ink: #5b4329;
+  --check: oklch(0.5 0.13 135);
+  --warn: oklch(0.55 0.18 25);
+  --ready: oklch(0.5 0.16 245);
+  --selection: #ddc78d;
+  --code-bg: #e6d6ad;
+  --shadow: 0 1px 0 rgba(0,0,0,0.04), 0 8px 24px -12px rgba(82,55,20,0.3);
+}
+[data-theme="dawn"] {
+  --bg: #ecedf0;
+  --paper: #f6f6f8;
+  --panel: #e7e8ec;
+  --ink: #20232a;
+  --ink-dim: #5b6170;
+  --ink-mute: #828897;
+  --rule: #d2d5dd;
+  --accent: oklch(0.55 0.15 250);
+  --tag-bg: #e0e3eb;
+  --tag-ink: #424857;
+  --check: oklch(0.52 0.13 150);
+  --warn: oklch(0.55 0.18 30);
+  /* Ready: violet — distinct from the blue accent that dominates dawn. */
+  --ready: oklch(0.55 0.16 290);
+  --selection: #c7d3eb;
+  --code-bg: #e4e7ee;
+  --shadow: 0 1px 0 rgba(0,0,0,0.03), 0 8px 24px -12px rgba(20,30,60,0.18);
+}
+[data-theme="dusk"] {
+  --bg: #1e1a18;
+  --paper: #25201d;
+  --panel: #2c2622;
+  --ink: #ede3d3;
+  --ink-dim: #b6a48d;
+  --ink-mute: #7c6e5c;
+  --rule: #3a322c;
+  --accent: oklch(0.78 0.13 60);
+  --tag-bg: #312924;
+  --tag-ink: #d9c6a7;
+  --check: oklch(0.75 0.12 150);
+  --warn: oklch(0.78 0.15 30);
+  --ready: oklch(0.82 0.13 240);
+  --selection: #46382c;
+  --code-bg: #2a2420;
+  --shadow: 0 1px 0 rgba(0,0,0,0.4), 0 12px 30px -12px rgba(0,0,0,0.5);
+}
+[data-theme="night"] {
+  --bg: #0e1115;
+  --paper: #14181d;
+  --panel: #1a1f25;
+  --ink: #e6ebf2;
+  --ink-dim: #97a2b2;
+  --ink-mute: #5e6975;
+  --rule: #242a32;
+  --accent: oklch(0.78 0.14 235);
+  --tag-bg: #1e242d;
+  --tag-ink: #b7c2d2;
+  --check: oklch(0.75 0.13 155);
+  --warn: oklch(0.78 0.15 30);
+  /* Ready: violet — distinct from the blue accent that dominates night. */
+  --ready: oklch(0.82 0.13 285);
+  --selection: #1f3146;
+  --code-bg: #181d23;
+  --shadow: 0 1px 0 rgba(0,0,0,0.4), 0 12px 30px -12px rgba(0,0,0,0.6);
+}
+
+/* Cosmos — glass-on-deep-space. The body background is transparent so
+   the animated <CosmosBackground/> layer shows through. Every surface
+   that defaults to var(--paper) / var(--panel) becomes a frosted pane
+   thanks to the data-theme glass overrides further down. */
+[data-theme="cosmos"] {
+  --bg: transparent;
+  --paper: rgba(255, 255, 255, 0.045);
+  --panel: rgba(255, 255, 255, 0.07);
+  --ink: #eef1f8;
+  --ink-dim: rgba(238, 241, 248, 0.66);
+  --ink-mute: rgba(238, 241, 248, 0.40);
+  --rule: rgba(255, 255, 255, 0.10);
+  --accent: oklch(0.80 0.14 295);
+  --tag-bg: rgba(255, 255, 255, 0.08);
+  --tag-ink: rgba(238, 241, 248, 0.85);
+  --check: oklch(0.82 0.13 165);
+  --warn: oklch(0.78 0.16 25);
+  --ready: oklch(0.82 0.13 240);
+  --selection: rgba(167, 139, 250, 0.35);
+  --code-bg: rgba(255, 255, 255, 0.05);
+  --shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 12px 40px -16px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --glass-blur: 22px;
+  --glass-sat: 1.4;
+}
+
+/* Nocturne — a journaling-tuned sibling of cosmos.
+   Same deep-space backdrop, but pushed further: more frost, less
+   chrome, aurora-violet accent shifted cooler. All surface tokens
+   resolve through CSS variables; the glass overrides below apply to
+   BOTH cosmos and nocturne via [data-theme="cosmos"], [data-theme="nocturne"]
+   selectors so there's a single glass treatment to maintain. */
+[data-theme="nocturne"] {
+  --bg: transparent;
+  --paper: rgba(255, 255, 255, 0.035);
+  --panel: rgba(255, 255, 255, 0.055);
+  --ink: #f1f3fa;
+  --ink-dim: rgba(241, 243, 250, 0.70);
+  --ink-mute: rgba(241, 243, 250, 0.42);
+  --rule: rgba(255, 255, 255, 0.08);
+  --accent: oklch(0.84 0.11 220);
+  --tag-bg: rgba(255, 255, 255, 0.07);
+  --tag-ink: rgba(241, 243, 250, 0.88);
+  --check: oklch(0.84 0.13 170);
+  --warn: oklch(0.80 0.16 25);
+  /* Ready: aurora-violet — distinct from the sky-blue accent. */
+  --ready: oklch(0.84 0.13 290);
+  --selection: rgba(125, 211, 252, 0.30);
+  --code-bg: rgba(255, 255, 255, 0.04);
+  --shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 16px 50px -20px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  --glass-blur: 28px;
+  --glass-sat: 1.5;
+}
+
+/* ===========================================================
+   Cosmos background — fixed, behind everything.
+   Three drifting nebula blobs + canvas-rendered twinkling stars.
+   Hidden unless body[data-theme="cosmos"].
+   =========================================================== */
+.cosmos-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 10%, #0a0a1c 0%, #050610 40%, #02030a 100%);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+[data-theme="cosmos"] .cosmos-bg,
+[data-theme="nocturne"] .cosmos-bg { opacity: 1; }
+[data-theme="cosmos"] body,
+[data-theme="nocturne"] body {
+  background: transparent !important;
+  /* Skip the bg-color transition for glass themes — animating from a
+     paper color to `transparent` can land in a stuck intermediate
+     state on some engines. Snap to transparent so cosmos shows. */
+  transition: color 200ms ease;
+}
+
+/* Nocturne tweaks the nebula palette — cooler, more aurora-like. */
+[data-theme="nocturne"] .cosmos-bg {
+  background:
+    radial-gradient(ellipse at 30% 0%, #060a1a 0%, #03050f 45%, #010208 100%);
+}
+[data-theme="nocturne"] .cosmos-nebula.n1 {
+  background: radial-gradient(circle,
+    oklch(0.60 0.22 250 / 0.50) 0%,
+    oklch(0.50 0.18 220 / 0.28) 35%,
+    transparent 65%);
+}
+[data-theme="nocturne"] .cosmos-nebula.n2 {
+  background: radial-gradient(circle,
+    oklch(0.65 0.18 180 / 0.38) 0%,
+    oklch(0.55 0.15 200 / 0.20) 35%,
+    transparent 65%);
+}
+[data-theme="nocturne"] .cosmos-nebula.n3 {
+  background: radial-gradient(circle,
+    oklch(0.62 0.20 300 / 0.34) 0%,
+    oklch(0.52 0.16 280 / 0.16) 40%,
+    transparent 70%);
+}
+
+.cosmos-nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px) saturate(1.2);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.cosmos-nebula.n1 {
+  width: 80vmax; height: 80vmax;
+  top: -30vmax; left: -25vmax;
+  background: radial-gradient(circle,
+    oklch(0.55 0.22 290 / 0.55) 0%,
+    oklch(0.45 0.18 270 / 0.30) 35%,
+    transparent 65%);
+  animation: nebula1 64s ease-in-out infinite alternate;
+}
+.cosmos-nebula.n2 {
+  width: 70vmax; height: 70vmax;
+  bottom: -25vmax; right: -22vmax;
+  background: radial-gradient(circle,
+    oklch(0.55 0.20 230 / 0.50) 0%,
+    oklch(0.45 0.16 200 / 0.25) 35%,
+    transparent 65%);
+  animation: nebula2 86s ease-in-out infinite alternate;
+}
+.cosmos-nebula.n3 {
+  width: 55vmax; height: 55vmax;
+  top: 30vmax; right: 10vmax;
+  background: radial-gradient(circle,
+    oklch(0.60 0.18 340 / 0.40) 0%,
+    oklch(0.50 0.14 320 / 0.18) 40%,
+    transparent 70%);
+  animation: nebula3 104s ease-in-out infinite alternate;
+}
+@keyframes nebula1 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(8vmax, 6vmax, 0) scale(1.12); }
+}
+@keyframes nebula2 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-10vmax, -4vmax, 0) scale(1.08); }
+}
+@keyframes nebula3 {
+  from { transform: translate3d(0, 0, 0) scale(0.95); }
+  to   { transform: translate3d(-6vmax, 8vmax, 0) scale(1.1); }
+}
+.cosmos-stars { position: absolute; inset: 0; }
+.cosmos-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center,
+    transparent 30%, rgba(0,0,0,0.45) 100%);
+}
+
+/* ===========================================================
+   Glass treatment — applies to BOTH cosmos and nocturne.
+   Surfaces that default to var(--paper) get backdrop-filter so
+   the cosmos shows through with a slight blur. Buttons in their
+   "pressed" state flip to a glass-white pill rather than --ink.
+   =========================================================== */
+[data-theme="cosmos"] .topbar,
+[data-theme="nocturne"] .topbar {
+  background: rgba(6, 8, 16, 0.45);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme="cosmos"] .pane,
+[data-theme="cosmos"] .app-card,
+[data-theme="cosmos"] .demo-tile,
+[data-theme="cosmos"] .type-scale,
+[data-theme="cosmos"] .theme-card,
+[data-theme="cosmos"] .token,
+[data-theme="cosmos"] .prefs-panel,
+[data-theme="cosmos"] .loader-card,
+[data-theme="nocturne"] .pane,
+[data-theme="nocturne"] .app-card,
+[data-theme="nocturne"] .demo-tile,
+[data-theme="nocturne"] .type-scale,
+[data-theme="nocturne"] .theme-card,
+[data-theme="nocturne"] .token,
+[data-theme="nocturne"] .prefs-panel,
+[data-theme="nocturne"] .loader-card {
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 24px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* Glass themes default the prefs panel near-transparent — this floating
+   popup needs an opaque surface so page content doesn't bleed through and
+   the controls stay readable (blur is dropped: nothing shows through). */
+[data-theme="cosmos"] .prefs-panel,
+[data-theme="nocturne"] .prefs-panel {
+  background: #0f121a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-theme="cosmos"] .pane-head,
+[data-theme="cosmos"] .tabs,
+[data-theme="cosmos"] .layout-seg,
+[data-theme="cosmos"] .save-chip,
+[data-theme="cosmos"] .mode-toggle,
+[data-theme="nocturne"] .pane-head,
+[data-theme="nocturne"] .tabs,
+[data-theme="nocturne"] .layout-seg,
+[data-theme="nocturne"] .save-chip,
+[data-theme="nocturne"] .mode-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+[data-theme="cosmos"] .pane-head,
+[data-theme="nocturne"] .pane-head { backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-theme="cosmos"] .badge,
+[data-theme="nocturne"] .badge {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(238, 241, 248, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+[data-theme="cosmos"] .icon-btn,
+[data-theme="nocturne"] .icon-btn {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+[data-theme="cosmos"] .icon-btn:hover,
+[data-theme="nocturne"] .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+[data-theme="cosmos"] .icon-btn[aria-pressed="true"],
+[data-theme="nocturne"] .icon-btn[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c0e16;
+  border-color: rgba(255, 255, 255, 0.92);
+}
+[data-theme="cosmos"] .btn,
+[data-theme="nocturne"] .btn {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c0e16;
+  border-color: rgba(255, 255, 255, 0.92);
+}
+[data-theme="cosmos"] .btn.ghost,
+[data-theme="nocturne"] .btn.ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+[data-theme="cosmos"] .btn.ghost:hover,
+[data-theme="nocturne"] .btn.ghost:hover { background: rgba(255, 255, 255, 0.10); }
+[data-theme="cosmos"] .font-pick[aria-pressed="true"],
+[data-theme="cosmos"] .width-presets button[aria-pressed="true"],
+[data-theme="cosmos"] .layout-seg button[aria-pressed="true"],
+[data-theme="cosmos"] .tabs a.is-active,
+[data-theme="nocturne"] .font-pick[aria-pressed="true"],
+[data-theme="nocturne"] .width-presets button[aria-pressed="true"],
+[data-theme="nocturne"] .layout-seg button[aria-pressed="true"],
+[data-theme="nocturne"] .tabs a.is-active {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c0e16;
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 1px 6px rgba(167, 139, 250, 0.25);
+}
+[data-theme="cosmos"] .mode-toggle button[aria-pressed="true"],
+[data-theme="nocturne"] .mode-toggle button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c0e16;
+}
+[data-theme="cosmos"] .prefs-btn,
+[data-theme="nocturne"] .prefs-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.20) inset,
+    0 10px 30px -8px rgba(0, 0, 0, 0.6),
+    0 0 24px -4px rgba(167, 139, 250, 0.35);
+}
+[data-theme="cosmos"] .reader blockquote,
+[data-theme="nocturne"] .reader blockquote {
+  background: rgba(167, 139, 250, 0.06);
+  border-left-color: var(--accent);
+}
+[data-theme="cosmos"] .reader code,
+[data-theme="cosmos"] .reader pre,
+[data-theme="nocturne"] .reader code,
+[data-theme="nocturne"] .reader pre {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme="cosmos"] input[type="range"]::-webkit-slider-thumb,
+[data-theme="nocturne"] input[type="range"]::-webkit-slider-thumb {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(20, 20, 30, 0.6);
+}
+[data-theme="cosmos"] input[type="range"]::-moz-range-thumb,
+[data-theme="nocturne"] input[type="range"]::-moz-range-thumb {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(20, 20, 30, 0.6);
+}
+[data-theme="cosmos"] .swatch[aria-pressed="true"],
+[data-theme="nocturne"] .swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px rgba(8, 10, 18, 0.9);
+}
+/* Swatches in the theme picker — show their space gradient */
+.swatch[data-theme-id="cosmos"],
+.theme-card[data-theme="cosmos"] .swatch-area {
+  background:
+    radial-gradient(circle at 30% 30%, oklch(0.55 0.22 290 / 0.55), transparent 55%),
+    radial-gradient(circle at 75% 70%, oklch(0.55 0.20 220 / 0.45), transparent 55%),
+    #050610 !important;
+}
+.swatch[data-theme-id="nocturne"],
+.theme-card[data-theme="nocturne"] .swatch-area {
+  background:
+    radial-gradient(circle at 25% 25%, oklch(0.60 0.22 250 / 0.55), transparent 55%),
+    radial-gradient(circle at 75% 75%, oklch(0.62 0.18 180 / 0.38), transparent 55%),
+    #03050f !important;
+}

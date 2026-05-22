@@ -1,0 +1,23 @@
+:root {
+  /* Reading controls — overridden by prefs JS */
+  --r-size: 19px;
+  --r-line: 1.65;
+  --r-width: 720px;
+  --r-body: var(--serif);
+
+  /* Spacing scale (used as needed) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+
+  /* Radii */
+  --rad-sm: 6px;
+  --rad-md: 10px;
+  --rad-lg: 16px;
+  --rad-pill: 99px;
+}
