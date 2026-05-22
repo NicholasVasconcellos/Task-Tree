@@ -298,6 +298,16 @@
     0 0 0 1px rgba(255, 255, 255, 0.02),
     0 24px 60px -24px rgba(0, 0, 0, 0.8);
 }
+
+/* Glass themes default the prefs panel near-transparent — this floating
+   popup needs an opaque surface so page content doesn't bleed through and
+   the controls stay readable (blur is dropped: nothing shows through). */
+[data-theme="cosmos"] .prefs-panel,
+[data-theme="nocturne"] .prefs-panel {
+  background: #0f121a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 [data-theme="cosmos"] .pane-head,
 [data-theme="cosmos"] .tabs,
 [data-theme="cosmos"] .layout-seg,
